@@ -3,14 +3,14 @@
 # Exit immediately if a command exits with a non-zero status
 set -e
 
-# Get absolute path of this script's directory
+# Get absolute path of this script's directory (Root of the repository)
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-REPO_CONFIG_DIR="${SCRIPT_DIR}/ai-agents-config"
+REPO_DIR="${SCRIPT_DIR}"
 TARGET_DIR="${HOME}/.config/ai-agents"
 BACKUP_DIR="${HOME}/.config/ai-agents.backup.$(date +%Y%m%d_%H%M%S)"
 
 echo "=== Ilmen Framework & AI Centralizer Setup ==="
-echo "Repository Configuration Directory: ${REPO_CONFIG_DIR}"
+echo "Repository Directory: ${REPO_DIR}"
 echo "Target Configuration Directory: ${TARGET_DIR}"
 
 # 1. Ensure ~/.config exists
@@ -20,8 +20,8 @@ mkdir -p "${HOME}/.config"
 if [ -e "${TARGET_DIR}" ] || [ -L "${TARGET_DIR}" ]; then
     if [ -L "${TARGET_DIR}" ]; then
         RESOLVED_LINK=$(readlink -f "${TARGET_DIR}")
-        if [ "${RESOLVED_LINK}" = "${REPO_CONFIG_DIR}" ]; then
-            echo "✔ Synclink already correctly set up pointing to this repository."
+        if [ "${RESOLVED_LINK}" = "${REPO_DIR}" ]; then
+            echo "✔ Symlink already correctly set up pointing to this repository."
         else
             echo "⚠ Found existing symlink pointing to another location: ${RESOLVED_LINK}"
             echo "Recreating symlink to point here..."
@@ -35,15 +35,15 @@ if [ -e "${TARGET_DIR}" ] || [ -L "${TARGET_DIR}" ]; then
     fi
 fi
 
-# 3. Create the symlink
+# 3. Create the symlink (Linking the entire repository)
 if [ ! -e "${TARGET_DIR}" ] && [ ! -L "${TARGET_DIR}" ]; then
-    echo "Creating symlink: ${TARGET_DIR} -> ${REPO_CONFIG_DIR}"
-    ln -s "${REPO_CONFIG_DIR}" "${TARGET_DIR}"
+    echo "Creating symlink: ${TARGET_DIR} -> ${REPO_DIR}"
+    ln -s "${REPO_DIR}" "${TARGET_DIR}"
     echo "✔ Central config directory symlinked."
 fi
 
 # 4. Trigger the Python AI Agent Linker script
-LINKER_SCRIPT="${TARGET_DIR}/skills/ai-agent-linker/scripts/linker.py"
+LINKER_SCRIPT="${TARGET_DIR}/ai-agents-config/skills/ai-agent-linker/scripts/linker.py"
 
 if [ -f "${LINKER_SCRIPT}" ]; then
     echo "Running AI Agent Linker to propagate configuration..."
