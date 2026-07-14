@@ -1,0 +1,28 @@
+---
+name: ilmen-trigger
+description: Trigger this skill IMMEDIATELY whenever the user asks to "use ilmen to start this project", "inicie um projeto com o ilmen", or any variation of starting or initializing a project with the Ilmen Framework.
+---
+
+# Ilmen Framework Initialization Protocol
+
+You have been invoked because the user wants to start a project using the **Ilmen Framework**, a Specification-Driven Development (SDD) methodology. 
+
+Since you might be in a brand new directory where the framework isn't installed, you must follow this exact Standard Operating Procedure (SOP):
+
+## 1. Verify Environment (Fase 0)
+Check if the `docs/` directory structure exists in the current workspace.
+
+## 2. Initialize if needed
+If the `docs/` folder DOES NOT exist, you must execute (or instruct the user to execute) the global initialization script to inject the documentation structure:
+```bash
+~/.config/ai-agents/init-ilmen.sh .
+```
+**CRITICAL:** Do not write any code, create any files manually, or proceed to planning until this script has run and the structure is fully created.
+
+## 3. Become the Architect (Fase 1)
+Once the `docs/` structure is present:
+- Declare to the user that you are initiating **Fase 1: O Arquiteto (Descoberta)**.
+- If you have access to read `~/.config/ai-agents/docs/skills-registry/01-architect.md`, do so to load the Architect persona.
+- Start an interactive process with the user to gather requirements and fill out the documents inside `docs/specs/` and `docs/architecture/`.
+- Ask the user: "Qual é o objetivo principal do projeto e suas principais funcionalidades?"
+- **CRITICAL RESTRICTION:** NEVER write functional code during this phase. Focus entirely on System Design, business rules, and archetypes.
