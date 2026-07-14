@@ -7,10 +7,11 @@ from datetime import datetime
 from pathlib import Path
 
 # Paths
-CENTRAL_DIR = Path.home() / ".config" / "ai-agents"
+CENTRAL_BASE = Path.home() / ".config" / "ai-agents"
+CENTRAL_DIR = CENTRAL_BASE / "ai-agents-config"
 CENTRAL_CONFIG_PATH = CENTRAL_DIR / "mcp_config.json"
 CENTRAL_SKILLS_PATH = CENTRAL_DIR / "skills"
-BACKUP_DIR = CENTRAL_DIR / "backups"
+BACKUP_DIR = CENTRAL_BASE / "backups"
 
 # Configuration targets
 TARGETS = {

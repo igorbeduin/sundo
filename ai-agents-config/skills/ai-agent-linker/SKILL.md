@@ -9,7 +9,7 @@ description: >-
 # AI Agent Linker
 
 ## Overview
-This skill consolidates Model Context Protocol (MCP) server definitions and custom agent skills into a single centralized directory (`~/.config/ai-agents/`) and distributes them via symbolic links to all supported AI tools installed on the user's system.
+This skill consolidates Model Context Protocol (MCP) server definitions and custom agent skills into a single centralized directory (`~/.config/ai-agents/ai-agents-config/`) and distributes them via symbolic links to all supported AI tools installed on the user's system.
 
 This solves the problem of maintaining redundant configurations and copying skills manually across different tools (e.g., Antigravity, Cursor, Claude).
 
@@ -20,7 +20,7 @@ None.
 To scan, migrate, and symlink all detected AI configurations, execute the helper script:
 
 ```bash
-/home/igorbeduin/.config/ai-agents/skills/ai-agent-linker/scripts/linker.py
+~/.config/ai-agents/ai-agents-config/skills/ai-agent-linker/scripts/linker.py
 ```
 
 ## Utility Scripts
@@ -29,12 +29,12 @@ The skill relies on a single python CLI utility:
 ### `linker.py`
 This script scans, merges, and links configuration files and skills directories.
 
-- **Central Directory**: `/home/igorbeduin/.config/ai-agents/`
+- **Central Directory**: `~/.config/ai-agents/ai-agents-config/`
 - **Supported Tools**: Antigravity, Cursor, Claude Desktop (Linux/macOS), Claude Code, Codex.
 - **Features**:
   - Automatically merges existing `"mcpServers"` definitions from local files into the centralized configuration.
-  - Automatically migrates existing local skills to the centralized `/home/igorbeduin/.config/ai-agents/skills/` directory before symlinking.
-  - Creates backup files in `/home/igorbeduin/.config/ai-agents/backups/<timestamp>/` prior to any destructive operation or migration.
+  - Automatically migrates existing local skills to the centralized `~/.config/ai-agents/ai-agents-config/skills/` directory before symlinking.
+  - Creates backup files in `~/.config/ai-agents/backups/<timestamp>/` prior to any destructive operation or migration.
   - Skips and warns about tools that are not installed on the current system.
 
 ## Common Mistakes
