@@ -8,19 +8,19 @@ All code changes and plans must align with the living documentation stored in th
 When requested to perform tasks, check which phase of the development lifecycle you are in and adopt the appropriate guidelines:
 
 1. **Architecture & Specifications (The Architect)**
-   - Prompt: `docs/skills-registry/01-architect.md`
+   - Prompt: `~/.config/ai-agents/docs/skills-registry/01-architect.md`
    - Use when defining the domain, tech stack, and writing specs (`docs/specs/`, `docs/architecture/`).
 
 2. **Roadmap & MVP Slicing (The Strategist)**
-   - Prompt: `docs/skills-registry/02-strategist.md`
+   - Prompt: `~/.config/ai-agents/docs/skills-registry/02-strategist.md`
    - Use when slicing the architecture into sequential MVP phases (`docs/planning/01-mvp-scope.md`).
 
 3. **TDD Implementation (The Engineer)**
-   - Prompt: `docs/skills-registry/03-engineer.md`
+   - Prompt: `~/.config/ai-agents/docs/skills-registry/03-engineer.md`
    - Use when writing functional code and automated tests.
 
 4. **Quality Assurance (The QA Orchestrator & Skill Factory)**
-   - Prompts: `docs/skills-registry/05-qa-orchestrator.md` and `docs/skills-registry/04-skill-factory.md`
+   - Prompts: `~/.config/ai-agents/docs/skills-registry/05-qa-orchestrator.md` and `~/.config/ai-agents/docs/skills-registry/04-skill-factory.md`
    - Use to review the code diff against specifications before finalizing.
 
 ## 📁 System Folders
@@ -30,27 +30,29 @@ When requested to perform tasks, check which phase of the development lifecycle 
 - `docs/planning/`: Active MVP checklists and backlogs.
 - `docs/history/`: Error logs and architectural decision logs.
 
+## 🛡️ Global Constraints
+- **Strict Pathing & Agnosticism Rule:** When creating scripts, updating documentation, or saving new skills, NEVER use relative paths (`./` or `../`) for framework files, and NEVER hardcode the OS username. Always use the absolute agnostic path `~/.config/ai-agents/` or `$HOME/.config/ai-agents/`.
+
 ## 🛠 New Skill Sync & Push Rule / Regra de Sincronização de Novas Skills
 
 Whenever a new skill is created, discovered, or added during a task:
 Sempre que uma nova skill for criada, descoberta ou adicionada durante uma tarefa:
 
-1. **Prompt for Confirmation / Confirmar com o Usuário:** 
-   - Ask the user if the new skill should be installed/shared in this centralized configuration repository (`ai-agents-config/skills/`).
-   - Pergunte ao usuário se a nova skill deve ser instalada/compartilhada neste repositório de configuração centralizado (`ai-agents-config/skills/`).
+1. **Prompt for Confirmation / Confirmar com o Usuário:** - Ask the user if the new skill should be installed/shared in the centralized configuration repository.
+   - Pergunte ao usuário se a nova skill deve ser instalada/compartilhada no repositório de configuração centralizado.
 
 2. **Sync, Commit & Push / Sincronizar, Commitar e Fazer Push:**
-   - If the user approves, copy/place the new skill folder inside `ai-agents-config/skills/<skill-name>/`.
-   - Se o usuário aprovar, copie ou coloque a pasta da nova skill dentro de `ai-agents-config/skills/<skill-name>/`.
-   - Run the setup/sync script `./setup.sh` to ensure it is symlinked across all local tools.
-   - Execute o script de sincronização `./setup.sh` para garantir que ela seja vinculada (symlink) em todas as ferramentas locais.
-   - Stage the changes, commit, and push the repository to keep the remote configuration up to date.
-   - Adicione as alterações no git, faça o commit e o push do repositório para manter a configuração remota atualizada.
+   - If the user approves, copy/place the new skill folder inside the global path `~/.config/ai-agents/ai-agents-config/skills/<skill-name>/`.
+   - Se o usuário aprovar, copie/coloque a pasta da nova skill dentro do caminho global `~/.config/ai-agents/ai-agents-config/skills/<skill-name>/`.
+   - Run the global setup script `~/.config/ai-agents/setup.sh` to ensure it is symlinked across all local tools.
+   - Execute o script de setup global `~/.config/ai-agents/setup.sh` para garantir que ela seja vinculada em todas as ferramentas locais.
+   - Change directory to the central config, stage the changes, commit, and push.
+   - Mude o diretório para a configuração central, adicione as alterações, faça o commit e o push.
    
    Example commands / Exemplo de comandos:
    ```bash
+   cd ~/.config/ai-agents
    git add ai-agents-config/skills/<skill-name>
    git commit -m "feat(skills): add <skill-name> skill"
    git push
    ```
-

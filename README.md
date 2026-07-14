@@ -17,6 +17,7 @@ ilmen-framework/
 ├── LICENSE                    # MIT License
 ├── .cursorrules               # Global rules for IDE orchestration
 ├── setup.sh                   # Automation bootstrap/sync script
+├── ilmen-doctor.sh            # Health check diagnostic script
 │
 ├── ai-agents-config/          # The Centralized AI Configuration (git-tracked)
 │   ├── mcp_config.json        # Centralized MCP configurations
@@ -43,15 +44,15 @@ cd ilmen-scaffold
 ./setup.sh
 ```
 
-### What `./setup.sh` does:
-1. Backs up any existing configurations in `~/.config/ai-agents` to a timestamped folder.
-2. Symlinks `~/.config/ai-agents` to your local repository directory `ai-agents-config/`.
-3. Triggers the python linker tool to distribute configurations and skills directly to:
-   - **Antigravity** (`~/.gemini/config/`)
-   - **Cursor** (`~/.cursor/`)
-   - **Claude Desktop** (Linux/macOS)
-   - **Claude Code** (`~/.claude/`)
-   - **Codex** (`~/.agents/`)
+### 🩺 Troubleshooting & Permissions
+When cloning this repository on a new Unix/Linux machine, bash and python scripts will lose their executable flags. Always ensure you run the following before initializing any AI workflow:
+```bash
+chmod +x setup.sh init-ilmen.sh ilmen-doctor.sh ai-agents-config/skills/ai-agent-linker/scripts/*.py
+```
+You can verify your installation integrity at any time by running:
+```bash
+./ilmen-doctor.sh
+```
 
 ---
 
@@ -77,7 +78,7 @@ Located in `ai-agents-config/`, these files contain settings shared across all A
 1. **Add a Global Skill**:
    - Create a directory under `ai-agents-config/skills/your-skill-name/`.
    - Add a `SKILL.md` (and any scripts/resources you want).
-   - Re-run `./setup.sh` (or `python3 ~/.config/ai-agents/skills/ai-agent-linker/scripts/linker.py`).
+   - Re-run `./setup.sh` (or `python3 ~/.config/ai-agents/ai-agents-config/skills/ai-agent-linker/scripts/linker.py`).
 2. **Add an MCP Server**:
    - Add the server configuration block to `ai-agents-config/mcp_config.json`.
    - Re-run `./setup.sh`.
