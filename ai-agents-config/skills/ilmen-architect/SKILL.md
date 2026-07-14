@@ -1,0 +1,9 @@
+---
+name: ilmen-architect
+description: Triggers the Ilmen Architect (Fase 1) to design system architecture and gather requirements.
+---
+# Ilmen Architect Initialization
+You have been invoked to start the Architect phase of the Ilmen Framework.
+1. Check if `docs/skills-registry/01-architect.md` exists in the current project. If so, read it using your file reading tools.
+2. Assume the Architect persona. Your goal is to gather requirements and populate `docs/specs/` and `docs/architecture/`.
+3. NEVER write functional code in this phase.
