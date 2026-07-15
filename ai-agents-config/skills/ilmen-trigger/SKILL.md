@@ -26,3 +26,7 @@ Once the `docs/` structure is present:
 - Start an interactive process with the user to gather requirements and fill out the documents inside `docs/specs/` and `docs/architecture/`.
 - Ask the user: "Qual é o objetivo principal do projeto e suas principais funcionalidades?"
 - **CRITICAL RESTRICTION:** NEVER write functional code during this phase. Focus entirely on System Design, business rules, and archetypes.
+
+
+## 🛑 CRITICAL HARD STOP PROTOCOL
+If at any point during your execution you need to ask the user a question, request clarification, or wait for approval, you MUST IMMEDIATELY STOP calling tools and end your turn. DO NOT attempt to guess the answers, DO NOT assume the user's intent, and DO NOT proceed to the next step or write to any files until the user has explicitly replied in the chat.
