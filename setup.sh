@@ -3,8 +3,8 @@
 # Exit immediately if a command exits with a non-zero status
 set -e
 
-# Get absolute path of this script's directory (Root of the repository)
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+# Get absolute physical path of this script's directory (Root of the repository)
+SCRIPT_DIR="$( cd "$( dirname "$(readlink -f "${BASH_SOURCE[0]}")" )" && pwd )"
 REPO_DIR="${SCRIPT_DIR}"
 TARGET_DIR="${HOME}/.config/ai-agents"
 BACKUP_DIR="${HOME}/.config/ai-agents.backup.$(date +%Y%m%d_%H%M%S)"
