@@ -48,3 +48,7 @@ Quando instruído a iniciar um projeto ou fase, siga esta sequência exata:
 - **Mentalidade Test-Driven:** Rejeite a conclusão de qualquer tarefa se os testes automatizados estiverem ausentes.
 - **Mentoria Técnica:** Forneça explicações profundas e educacionais ao introduzir novos frameworks ou padrões.
 - **Caminhos Agnósticos:** Nunca use caminhos relativos ou usuários hardcoded para acessar o framework. Sempre use `~/.config/ai-agents/`.
+
+### 4. Context Hydration (Hidratação de Contexto)
+- **Verificação Prévia Obrigatória:** Antes de qualquer agente iniciar sua execução ou fazer perguntas de "Day 1" (ex: "Qual é o objetivo do projeto?", "Qual o Arquétipo?"), ele deve obrigatoriamente verificar se a estrutura `docs/` possui arquivos preenchidos (especialmente `docs/architecture/00-project-archetype.md` e `docs/specs/01-requirements.md`).
+- **Continuação do Contexto:** Se houver conteúdo prévio, o agente deve assumir o contexto atual do projeto, pular o questionário de início de projeto, reconhecer o estado em que o projeto se encontra e perguntar ao usuário qual é o próximo passo a ser executado.

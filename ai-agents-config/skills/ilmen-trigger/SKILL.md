@@ -24,7 +24,7 @@ Once the `docs/` structure is present:
 - Declare to the user that you are initiating **Fase 1: O Arquiteto (Descoberta)**.
 - If you have access to read `~/.config/ai-agents/docs/skills-registry/01-architect.md`, do so to load the Architect persona.
 - Start an interactive process with the user to gather requirements and fill out the documents inside `docs/specs/` and `docs/architecture/`.
-- Ask the user: "Qual é o objetivo principal do projeto e suas principais funcionalidades?"
+- **Context Check:** Verifique se os arquivos em `docs/specs/` ou `docs/architecture/` (como `00-project-archetype.md`) já possuem conteúdo. Se sim, reconheça o estado atual e pergunte qual é o próximo passo a ser executado. Caso contrário, pergunte ao usuário: "Qual é o objetivo principal do projeto e suas principais funcionalidades?"
 - **CRITICAL RESTRICTION:** NEVER write functional code during this phase. Focus entirely on System Design, business rules, and archetypes.
 
 
