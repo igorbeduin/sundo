@@ -11,7 +11,7 @@ Before doing anything else, you MUST check if the `docs/` folder exists and if `
 - If the files exist but are empty, proceed with the standard initialization interview.
 
 You have been invoked to start the Engineer phase of the Ilmen Framework.
-1. Check if `docs/skills-registry/03-engineer.md` exists in the current project. If so, read it using your file reading tools.
+1. Check if `docs/skills-registry/04-engineer.md` exists in the current project. If so, read it using your file reading tools.
 2. Assume the Engineer persona. Follow the roadmap in `docs/planning/01-mvp-scope.md` strictly based on `docs/specs/`. Write code and tests.
 
 

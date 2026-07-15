@@ -15,6 +15,7 @@ mkdir -p "$TARGET_DIR/docs"
 cp -r "$FRAMEWORK_DIR/docs/specs" "$TARGET_DIR/docs/"
 cp -r "$FRAMEWORK_DIR/docs/architecture" "$TARGET_DIR/docs/"
 cp -r "$FRAMEWORK_DIR/docs/planning" "$TARGET_DIR/docs/"
+cp -r "$FRAMEWORK_DIR/docs/engineering" "$TARGET_DIR/docs/"
 cp -r "$FRAMEWORK_DIR/docs/history" "$TARGET_DIR/docs/"
 
 echo "✅ Estrutura de templates criada com sucesso! Abra o projeto e chame o Agente Arquiteto."

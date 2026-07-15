@@ -15,12 +15,16 @@ When requested to perform tasks, check which phase of the development lifecycle 
    - Prompt: `~/.config/ai-agents/docs/skills-registry/02-strategist.md`
    - Use when slicing the architecture into sequential MVP phases (`docs/planning/01-mvp-scope.md`).
 
-3. **TDD Implementation (The Engineer)**
-   - Prompt: `~/.config/ai-agents/docs/skills-registry/03-engineer.md`
+3. **Technical Design (The Tech Lead)**
+   - Prompt: `~/.config/ai-agents/docs/skills-registry/03-tech-lead.md`
+   - Use when translating the roadmap into a Low-Level Design (LLD), component trees, and data contracts (`docs/engineering/tech-specs.md`).
+
+4. **TDD Implementation (The Engineer)**
+   - Prompt: `~/.config/ai-agents/docs/skills-registry/04-engineer.md`
    - Use when writing functional code and automated tests.
 
-4. **Quality Assurance (The QA Orchestrator & Skill Factory)**
-   - Prompts: `~/.config/ai-agents/docs/skills-registry/05-qa-orchestrator.md` and `~/.config/ai-agents/docs/skills-registry/04-skill-factory.md`
+5. **Quality Assurance (The QA Orchestrator & Skill Factory)**
+   - Prompts: `~/.config/ai-agents/docs/skills-registry/06-qa-orchestrator.md` and `~/.config/ai-agents/docs/skills-registry/05-skill-factory.md`
    - Use to review the code diff against specifications before finalizing.
 
 ## 📁 System Folders
@@ -28,6 +32,7 @@ When requested to perform tasks, check which phase of the development lifecycle 
 - `docs/specs/`: Requirements, UI/UX guidelines, database schemas, and API contracts.
 - `docs/architecture/`: Stack decisions, diagrams, patterns, and infrastructure details.
 - `docs/planning/`: Active MVP checklists and backlogs.
+- `docs/engineering/`: Low-Level Design (LLD), data contracts, and component trees.
 - `docs/history/`: Error logs and architectural decision logs.
 
 ## 🛡️ Global Constraints

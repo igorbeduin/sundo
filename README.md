@@ -28,6 +28,7 @@ ilmen-framework/
     ├── specs/                 # Functional & UI specs
     ├── architecture/          # Tech stack choices, design patterns, and diagrams
     ├── planning/              # MVP scoping and feature backlog
+    ├── engineering/           # Low-Level Design (LLD), component trees and API contracts
     ├── history/               # Persistent error and decision logging
     └── skills-registry/       # Local AI agent prompts (Architect, Strategist, etc.)
 ```
@@ -62,9 +63,10 @@ You can verify your installation integrity at any time by running:
 Located in `docs/skills-registry/`, these specialized prompts isolate the cognitive load of AI agents during development:
 * **The Architect (`01-architect.md`)**: Interviews you to populate specs and architecture.
 * **The Strategist (`02-strategist.md`)**: Slices architecture into MVP phases.
-* **The Execution Engineer (`03-engineer.md`)**: Writes code and automated tests.
-* **The Skill Factory (`04-skill-factory.md`)**: Generates stack-specific reviewers.
-* **The QA Orchestrator (`05-qa-orchestrator.md`)**: Checks code against specs before manual QA.
+* **The Tech Lead (`03-tech-lead.md`)**: Translates the roadmap into a technical implementation plan (LLD).
+* **The Execution Engineer (`04-engineer.md`)**: Writes code and automated tests.
+* **The Skill Factory (`05-skill-factory.md`)**: Generates stack-specific reviewers.
+* **The QA Orchestrator (`06-qa-orchestrator.md`)**: Checks code against specs before manual QA.
 
 ### 2. The Configuration Centralizer (Global System-Wide)
 Located in `ai-agents-config/`, these files contain settings shared across all AI tools on your operating system:
