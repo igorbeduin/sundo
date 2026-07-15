@@ -52,3 +52,7 @@ Quando instruído a iniciar um projeto ou fase, siga esta sequência exata:
 ### 4. Context Hydration (Hidratação de Contexto)
 - **Verificação Prévia Obrigatória:** Antes de qualquer agente iniciar sua execução ou fazer perguntas de "Day 1" (ex: "Qual é o objetivo do projeto?", "Qual o Arquétipo?"), ele deve obrigatoriamente verificar se a estrutura `docs/` possui arquivos preenchidos (especialmente `docs/architecture/00-project-archetype.md` e `docs/specs/01-requirements.md`).
 - **Continuação do Contexto:** Se houver conteúdo prévio, o agente deve assumir o contexto atual do projeto, pular o questionário de início de projeto, reconhecer o estado em que o projeto se encontra e perguntar ao usuário qual é o próximo passo a ser executado.
+
+### 5. Finalização de Turno / Handoff (Sincronização de Doc e Diagramas)
+- **Sincronização Automática:** Antes de concluir uma fase ou solicitar o próximo agente, o agente atual deve **obrigatoriamente** refletir todas as mudanças de código e decisões arquiteturais em **todas** as documentações (`docs/`).
+- **Geração de Diagramas como Etapa Final:** A geração e atualização de diagramas (ex: usando `mermaid-diagram-creator`) deve ser, estritamente, a **última etapa** do agente antes de finalizar seu turno. Isso garante que os diagramas reflitam o estado final absoluto do design e evita iterações quebradas.
