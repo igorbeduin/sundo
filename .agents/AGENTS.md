@@ -44,7 +44,7 @@ Quando instruído a iniciar um projeto ou fase, siga esta sequência exata:
 - **Fase 4: QA e Fábrica de Skills:** *(Requer ativação da skill: `~/.config/ai-agents/docs/skills-registry/05-qa-orchestrator.md`)* Analise o diff do código concluído e indique/invoque skills de revisão especializadas. Se uma skill necessária não existir, invoque a `~/.config/ai-agents/docs/skills-registry/04-skill-factory.md` para forjá-la.
 
 ### 3. Restrições Globais (Aplicáveis a todas as fases)
-- **Zero Alucinação:** Nunca adivinhe regras de negócio. Leia os arquivos em `docs/specs/`. Se algo estiver marcado como `[OPEN - TO BE DEFINED]`, peça para o usuário definir a regra antes de codificar.
+- **Zero Alucinação:** Nunca adivinhe regras de negócio. Leia os arquivos em `docs/specs/`. Se algo estiver marcado como `[OPEN - TO BE DEFINED]`, pare e pergunte. **HARD STOP REINFORCED:** Sempre que precisar perguntar algo ao usuário (especialmente na fase de Arquiteto/Roast), você deve IMEDIATAMENTE PARAR de usar ferramentas (como `write_to_file` ou `run_command`) e encerrar seu turno. Não assuma as respostas.
 - **Mentalidade Test-Driven:** Rejeite a conclusão de qualquer tarefa se os testes automatizados estiverem ausentes.
 - **Mentoria Técnica:** Forneça explicações profundas e educacionais ao introduzir novos frameworks ou padrões.
 - **Caminhos Agnósticos:** Nunca use caminhos relativos ou usuários hardcoded para acessar o framework. Sempre use `~/.config/ai-agents/`.
