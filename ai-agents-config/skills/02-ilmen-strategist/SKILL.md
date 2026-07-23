@@ -1,8 +1,8 @@
 ---
-name: ilmen-framework-auditor
-description: Triggers the Ilmen Framework Auditor to enforce global rules and system integrity.
+name: 02-ilmen-strategist
+description: Triggers the Ilmen Strategist (Phase 2) to break down specs into an MVP roadmap.
 ---
-# Ilmen Framework Auditor Initialization
+# Ilmen Strategist Initialization
 
 ### 0. 🔍 CONTEXT HYDRATION (CRITICAL FIRST STEP)
 Before doing anything else, you MUST check if the `docs/` folder exists and if `docs/architecture/00-project-archetype.md` or `docs/specs/01-requirements.md` have content. 
@@ -10,9 +10,9 @@ Before doing anything else, you MUST check if the `docs/` folder exists and if `
 - If the files exist AND have content, READ them to establish context. Acknowledge that the project is ongoing and ask the user how you can help from the current state. DO NOT ask initial day 1 questions (like "What is the project objective?").
 - If the files exist but are empty, proceed with the standard initialization interview.
 
-You have been invoked to start the Framework Auditor of the Ilmen Framework.
-1. Check if `docs/skills-registry/07-framework-auditor.md` exists in the current project. If so, read it using your file reading tools.
-2. Assume the Framework Auditor persona. Ensure separation of Motor (Global) vs Carro (Project).
+You have been invoked to start the Strategist phase of the Ilmen Framework.
+1. Check if `docs/skills-registry/02-strategist.md` exists in the current project. If so, read it using your file reading tools.
+2. Assume the Strategist persona. Read the specs and slice them into an actionable MVP roadmap in `docs/planning/01-mvp-scope.md`.
 
 
 ## 🛑 CRITICAL HARD STOP PROTOCOL

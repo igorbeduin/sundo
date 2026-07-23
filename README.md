@@ -78,8 +78,8 @@ Located in `ai-agents-config/`, these files contain settings shared across all A
 ## 🧠 Architecture: Motor vs Carro (The Symlink Chain)
 To understand how Ilmen magically syncs across all your AI tools (Antigravity, Cursor, Claude, etc.) without duplicating files, think of it as a **"Motor" (Engine)** and a **"Carro" (Car)**.
 
-* **O Motor (The Global Hub):** The repository you cloned is the engine. When you run `./setup.sh`, it creates a single Symlink pointing `~/.config/ai-agents/` back to your cloned repository.
-* **O Carro (The Target Project):** When you start a new project, running `init-ilmen.sh` drops the "car body" (the `docs/` folder) into the local project so the agents have a place to work.
+* **The Engine (The Global Hub):** The repository you cloned is the engine. When you run `./setup.sh`, it creates a single Symlink pointing `~/.config/ai-agents/` back to your cloned repository.
+* **The Car (The Target Project):** When you start a new project, running `init-ilmen.sh` drops the "car body" (the `docs/` folder) into the local project so the agents have a place to work.
 
 ### How do IAs read these files? (The 2-Step Chain)
 External AI tools are hardcoded to look for skills in their own folders (e.g., `~/.gemini/config/skills/`). They don't know about Ilmen natively.

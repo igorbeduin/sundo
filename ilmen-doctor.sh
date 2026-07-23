@@ -1,33 +1,33 @@
 #!/bin/bash
 
-echo "🩺 Iniciando Ilmen Health Check..."
+echo "🩺 Starting Ilmen Health Check..."
 echo "----------------------------------------"
 
 TARGET_DIR="${HOME}/.config/ai-agents"
 CONFIG_DIR="${TARGET_DIR}/ai-agents-config"
 LINKER_SCRIPT="${CONFIG_DIR}/skills/ai-agent-linker/scripts/linker.py"
 
-# 1. Checar Symlink
+# 1. Check Symlink
 if [ -L "${TARGET_DIR}" ]; then
-    echo "✅ [Symlink] Diretório base vinculado corretamente."
+    echo "✅ [Symlink] Base directory linked correctly."
 else
-    echo "❌ [Symlink] Falha: ~/.config/ai-agents não é um symlink. Rode ./setup.sh."
+    echo "❌ [Symlink] Failure: ~/.config/ai-agents is not a symlink. Run ./setup.sh."
 fi
 
-# 2. Checar Centralizador
+# 2. Check Centralizer
 if [ -d "${CONFIG_DIR}" ]; then
-    echo "✅ [Config] Diretório do AI Centralizer encontrado."
+    echo "✅ [Config] AI Centralizer directory found."
 else
-    echo "❌ [Config] Falha: Diretório ai-agents-config ausente."
+    echo "❌ [Config] Failure: ai-agents-config directory is missing."
 fi
 
-# 3. Checar Permissões do Linker
+# 3. Check Linker Permissions
 if [ -x "${LINKER_SCRIPT}" ]; then
-    echo "✅ [Permissões] Linker Python possui permissão de execução."
+    echo "✅ [Permissions] Python linker has execute permissions."
 else
-    echo "⚠️ [Permissões] Aviso: linker.py não é executável. Rodando chmod +x..."
-    chmod +x "${LINKER_SCRIPT}" 2>/dev/null || echo "❌ Falha ao aplicar permissão."
+    echo "⚠️ [Permissions] Warning: linker.py is not executable. Running chmod +x..."
+    chmod +x "${LINKER_SCRIPT}" 2>/dev/null || echo "❌ Failed to apply permissions."
 fi
 
 echo "----------------------------------------"
-echo "✅ Health Check concluído."
+echo "✅ Health Check completed."

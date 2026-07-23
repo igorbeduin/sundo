@@ -37,24 +37,21 @@ When requested to perform tasks, check which phase of the development lifecycle 
 
 ## 🛡️ Global Constraints
 - **Strict Pathing & Agnosticism Rule:** When creating scripts, updating documentation, or saving new skills, NEVER use relative paths (`./` or `../`) for framework files, and NEVER hardcode the OS username. Always use the absolute agnostic path `~/.config/ai-agents/` or `$HOME/.config/ai-agents/`.
+- **English-Only Policy:** All documentation, logs, scripts, comments, and communications must be strictly in English. Never generate or translate content into Portuguese or any other language unless explicitly requested.
 
-## 🛠 New Skill Sync & Push Rule / Regra de Sincronização de Novas Skills
+## 🛠 New Skill Sync & Push Rule
 
 Whenever a new skill is created, discovered, or added during a task:
-Sempre que uma nova skill for criada, descoberta ou adicionada durante uma tarefa:
 
-1. **Prompt for Confirmation / Confirmar com o Usuário:** - Ask the user if the new skill should be installed/shared in the centralized configuration repository.
-   - Pergunte ao usuário se a nova skill deve ser instalada/compartilhada no repositório de configuração centralizado.
+1. **Prompt for Confirmation:**
+   - Ask the user if the new skill should be installed/shared in the centralized configuration repository.
 
-2. **Sync, Commit & Push / Sincronizar, Commitar e Fazer Push:**
+2. **Sync, Commit & Push:**
    - If the user approves, copy/place the new skill folder inside the global path `~/.config/ai-agents/ai-agents-config/skills/<skill-name>/`.
-   - Se o usuário aprovar, copie/coloque a pasta da nova skill dentro do caminho global `~/.config/ai-agents/ai-agents-config/skills/<skill-name>/`.
    - Run the global setup script `~/.config/ai-agents/setup.sh` to ensure it is symlinked across all local tools.
-   - Execute o script de setup global `~/.config/ai-agents/setup.sh` para garantir que ela seja vinculada em todas as ferramentas locais.
    - Change directory to the central config, stage the changes, commit, and push.
-   - Mude o diretório para a configuração central, adicione as alterações, faça o commit e o push.
    
-   Example commands / Exemplo de comandos:
+   Example commands:
    ```bash
    cd ~/.config/ai-agents
    git add ai-agents-config/skills/<skill-name>

@@ -1,6 +1,6 @@
 ---
-name: ilmen-trigger
-description: Trigger this skill IMMEDIATELY whenever the user asks to "use ilmen to start this project", "inicie um projeto com o ilmen", or any variation of starting or initializing a project with the Ilmen Framework.
+name: 00-ilmen-trigger
+description: Trigger this skill IMMEDIATELY whenever the user asks to "use ilmen to start this project", "start a project with ilmen", or any variation of starting or initializing a project with the Ilmen Framework.
 ---
 
 # Ilmen Framework Initialization Protocol
@@ -16,7 +16,7 @@ You have been invoked because the user wants to start a project using the **Ilme
 
 Since you might be in a brand new directory where the framework isn't installed, you must follow this exact Standard Operating Procedure (SOP):
 
-## 1. Verify Environment (Fase 0)
+## 1. Verify Environment (Phase 0)
 Check if the `docs/` directory structure exists in the current workspace.
 
 ## 2. Initialize if needed
@@ -26,12 +26,12 @@ If the `docs/` folder DOES NOT exist, you must execute (or instruct the user to 
 ```
 **CRITICAL:** Do not write any code, create any files manually, or proceed to planning until this script has run and the structure is fully created.
 
-## 3. Become the Architect (Fase 1)
+## 3. Become the Architect (Phase 1)
 Once the `docs/` structure is present:
-- Declare to the user that you are initiating **Fase 1: O Arquiteto (Descoberta)**.
+- Declare to the user that you are initiating **Phase 1: The Architect (Discovery)**.
 - If you have access to read `~/.config/ai-agents/docs/skills-registry/01-architect.md`, do so to load the Architect persona.
 - Start an interactive process with the user to gather requirements and fill out the documents inside `docs/specs/` and `docs/architecture/`.
-- **Context Check:** Verifique se os arquivos em `docs/specs/` ou `docs/architecture/` (como `00-project-archetype.md`) já possuem conteúdo. Se sim, reconheça o estado atual e pergunte qual é o próximo passo a ser executado. Caso contrário, pergunte ao usuário: "Qual é o objetivo principal do projeto e suas principais funcionalidades?"
+- **Context Check:** Check if the files in `docs/specs/` or `docs/architecture/` (like `00-project-archetype.md`) already have content. If so, acknowledge the current state and ask what the next step to be executed is. Otherwise, ask the user: "What is the main objective of the project and its core features?"
 - **CRITICAL RESTRICTION:** NEVER write functional code during this phase. Focus entirely on System Design, business rules, and archetypes.
 
 
