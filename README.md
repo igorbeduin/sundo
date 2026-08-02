@@ -100,7 +100,7 @@ Distribution targets are defined in `ai-agents-config/ilmen.config.json`. Defaul
 
 Claude Desktop entries exist in config with `enabled: false` until you opt in.
 
-**Cursor skill paths:** Cursor loads user skills from `~/.cursor/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, and `~/.codex/skills/` at the same time. Ilmen sets `"skills_dir": null` for Cursor in `ilmen.config.json` and syncs skills only to `~/.agents/skills/` so each canonical skill appears once in Cursor (verified on this machine after setup).
+**Cursor skill paths:** Cursor loads user skills from `~/.cursor/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, and `~/.codex/skills/` at the same time. Ilmen sets `"skills_dir": null` for Cursor in `ilmen.config.json` and syncs skills only to `~/.agents/skills/` so each canonical skill appears once in Cursor. This decision is based on Cursor's documented multi-root skill loading; it has **not** been empirically confirmed on this machine (reloading Cursor and visually checking the skills list for duplicates) and no such verification is recorded in this repository.
 
 **Do not modify** `~/.cursor/skills-cursor/` — it is Cursor-managed built-in skills and is outside Ilmen.
 
