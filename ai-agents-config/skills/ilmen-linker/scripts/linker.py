@@ -344,6 +344,7 @@ def run_linker(dry_run: bool = False, only: str | None = None) -> dict[str, dict
     all_rules = load_canonical_rules() if do_rules else []
 
     summary: dict[str, dict[str, int]] = {}
+    failed_tools: list[str] = []
     print("-" * 50)
 
     for tool_id, tool_cfg in config.get("tools", {}).items():
@@ -375,9 +376,20 @@ def run_linker(dry_run: bool = False, only: str | None = None) -> dict[str, dict
             counts["mcp_linked"] = 1 if linked else 0
 
         if do_rules:
-            counts["rules"] = sync_rules(
-                tool_id, rules_adapter, rules_target, all_rules, dry_run
-            )
+            try:
+                counts["rules"] = sync_rules(
+                    tool_id, rules_adapter, rules_target, all_rules, dry_run
+                )
+            except (ValueError, FileNotFoundError) as exc:
+                failed_tools.append(tool_id)
+                print(
+                    f"[Error] {tool_id}: rules sync failed, skipping this tool "
+                    f"and continuing with the rest: {exc}",
+                    file=sys.stderr,
+                )
+                summary[tool_id] = counts
+                print("-" * 50)
+                continue
 
         summary[tool_id] = counts
         print(f"[Success] {tool_id} configured.")
@@ -393,6 +405,14 @@ def run_linker(dry_run: bool = False, only: str | None = None) -> dict[str, dict
         )
     if dry_run:
         print("(dry-run: no files were modified)")
+
+    if failed_tools:
+        print(
+            f"\n❌ Rules sync failed for: {', '.join(failed_tools)}. "
+            "All other tools were still processed; see errors above.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     return summary
 
