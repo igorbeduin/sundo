@@ -4,3 +4,8 @@ backups/
 __pycache__/
 *.py[cod]
 
+# Machine-local MCP secrets/overrides — never commit real tokens.
+# See README > Troubleshooting for the override format.
+ai-agents-config/mcp_config.local.json
+ai-agents-config/.mcp_config.effective.json
+

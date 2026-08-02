@@ -144,6 +144,27 @@ The **ilmen-rules-manager** skill documents editing and validation workflows in 
 1. Add a server entry under `mcpServers` in `ai-agents-config/mcp_config.json`.
 2. Re-run `./setup.sh` or the linker to propagate to each tool’s MCP file configured in `ilmen.config.json`.
 3. Prefer environment variables for secrets rather than committing tokens when possible.
+4. If a server needs a real secret (API token, PAT, etc.), do **not** put the value in `mcp_config.json` — that file is git-tracked. Use the local override file described below instead.
+
+### Local MCP overrides (secrets)
+
+`ai-agents-config/mcp_config.json` is git-tracked and should only ever contain the **structure** of MCP servers, with secret fields left empty (e.g. `"GITHUB_PERSONAL_ACCESS_TOKEN": ""`).
+
+To supply the real values on your machine, create `ai-agents-config/mcp_config.local.json` (already listed in `.gitignore`, never committed) with the same shape, containing only the keys you want to override:
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_your_real_token"
+      }
+    }
+  }
+}
+```
+
+On every sync, `ilmen-linker` deep-merges `mcp_config.local.json` over `mcp_config.json` (the local file wins key-by-key, including nested keys like individual `env` entries) and materializes the result to a generated, gitignored file. Each tool’s MCP file is symlinked to that generated file — never directly to the tracked `mcp_config.json` — so real secrets never need to touch a file that could be committed. Re-run `./setup.sh` after creating or editing `mcp_config.local.json` to propagate it.
 
 ---
 
@@ -181,6 +202,7 @@ Rule body in Markdown.
 - **Broken or dangling symlinks:** usually fixed by re-running `./setup.sh` from the current repo path, or `./uninstall-ilmen.sh` followed by `./setup.sh`.
 - **Tool UI overwrote a symlink:** some IDEs replace symlinks with real folders when you create skills in the UI. Re-run the linker; avoid deleting user-created real files—Ilmen only removes symlinks that point into this repository.
 - **Rules out of date:** edit canonical files under `ai-agents-config/rules/` only, then sync again; do not hand-edit generated Cursor plugin files or ILMEN blocks except for content **outside** the managed markers.
+- **MCP server has an empty token / doesn't authenticate:** the tracked `mcp_config.json` intentionally ships secret fields empty. Create `ai-agents-config/mcp_config.local.json` with the real value (see [Adding an MCP server](#adding-an-mcp-server) → Local MCP overrides) and re-run `./setup.sh`. `ilmen-doctor.sh` only checks that the MCP symlink exists, not whether the underlying secret is populated.
 
 ---
 

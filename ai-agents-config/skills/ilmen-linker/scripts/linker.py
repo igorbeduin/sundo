@@ -22,6 +22,15 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 CENTRAL_DIR = SCRIPT_DIR.parent.parent.parent
 ILMEN_CONFIG_PATH = CENTRAL_DIR / "ilmen.config.json"
 CENTRAL_MCP_PATH = CENTRAL_DIR / "mcp_config.json"
+# Optional, gitignored, machine-local file. Lets a user keep real secrets
+# (e.g. GITHUB_PERSONAL_ACCESS_TOKEN) out of the git-tracked mcp_config.json
+# while still having them synced to every tool. See README "Adding an MCP
+# server" / troubleshooting for the override format.
+CENTRAL_MCP_LOCAL_PATH = CENTRAL_DIR / "mcp_config.local.json"
+# Generated, gitignored materialization of central + local override. This is
+# the file each tool actually gets symlinked to, so the git-tracked
+# mcp_config.json never has to contain real secret values.
+CENTRAL_MCP_EFFECTIVE_PATH = CENTRAL_DIR / ".mcp_config.effective.json"
 CENTRAL_SKILLS_PATH = CENTRAL_DIR / "skills"
 CENTRAL_RULES_PATH = CENTRAL_DIR / "rules"
 # Deliberately kept outside ~/.config/ai-agents: that path is a symlink managed
@@ -125,6 +134,57 @@ def merge_mcp_configs(source_path: Path, dest_path: Path, dry_run: bool) -> int:
     return merged_count
 
 
+def deep_merge(base: dict, override: dict) -> dict:
+    """Recursively merge override into base. Override wins on scalar/list
+    conflicts; dicts are merged key by key so, for example, a single env var
+    in mcp_config.local.json can override just that key without having to
+    repeat the rest of a server's definition."""
+    result = dict(base)
+    for key, value in override.items():
+        if (
+            key in result
+            and isinstance(result[key], dict)
+            and isinstance(value, dict)
+        ):
+            result[key] = deep_merge(result[key], value)
+        else:
+            result[key] = value
+    return result
+
+
+def build_effective_mcp_config(dry_run: bool) -> Path:
+    """Merge the gitignored local MCP override (if present) on top of the
+    git-tracked central MCP config, and materialize the result. Tools are
+    symlinked to the materialized file rather than to mcp_config.json
+    directly, so real secrets never have to be written into a tracked file.
+    """
+    try:
+        with open(CENTRAL_MCP_PATH, encoding="utf-8") as f:
+            effective = json.load(f)
+    except Exception as exc:
+        print(f"Warning: Could not read central MCP config at {CENTRAL_MCP_PATH}: {exc}")
+        effective = {"mcpServers": {}}
+
+    if CENTRAL_MCP_LOCAL_PATH.is_file():
+        try:
+            with open(CENTRAL_MCP_LOCAL_PATH, encoding="utf-8") as f:
+                local_override = json.load(f)
+            effective = deep_merge(effective, local_override)
+            print(f"Applied local MCP override: {CENTRAL_MCP_LOCAL_PATH}")
+        except Exception as exc:
+            print(
+                f"Warning: Could not read local MCP override at "
+                f"{CENTRAL_MCP_LOCAL_PATH}: {exc}"
+            )
+
+    if not dry_run:
+        CENTRAL_MCP_EFFECTIVE_PATH.write_text(
+            json.dumps(effective, indent=2) + "\n", encoding="utf-8"
+        )
+
+    return CENTRAL_MCP_EFFECTIVE_PATH
+
+
 def create_symlink(source_path: Path, target_path: Path, dry_run: bool) -> None:
     """Replace target_path with a symlink pointing to source_path."""
     if target_path.is_symlink():
@@ -221,19 +281,24 @@ def sync_skills(
 
 
 def sync_mcp(mcp_file: Path | None, dry_run: bool) -> tuple[int, bool]:
-    """Merge tool MCP into central and symlink. Returns (merged_count, linked)."""
+    """Merge tool MCP into central, apply local override, and symlink.
+    Returns (merged_count, linked)."""
     if mcp_file is None:
         return 0, False
 
-    if mcp_file.is_symlink() and mcp_file.resolve() == CENTRAL_MCP_PATH.resolve():
+    effective_path = build_effective_mcp_config(dry_run)
+
+    if mcp_file.is_symlink() and mcp_file.resolve() == effective_path.resolve():
         print(f"  MCP: Already linked correctly ({mcp_file.resolve()})")
         return 0, False
 
     merged = 0
     if mcp_file.exists() and not mcp_file.is_symlink():
         merged = merge_mcp_configs(mcp_file, CENTRAL_MCP_PATH, dry_run)
+        if merged and not dry_run:
+            effective_path = build_effective_mcp_config(dry_run)
 
-    create_symlink(CENTRAL_MCP_PATH, mcp_file, dry_run)
+    create_symlink(effective_path, mcp_file, dry_run)
     return merged, True
 
 
