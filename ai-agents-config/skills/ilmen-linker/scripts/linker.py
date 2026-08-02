@@ -24,7 +24,14 @@ ILMEN_CONFIG_PATH = CENTRAL_DIR / "ilmen.config.json"
 CENTRAL_MCP_PATH = CENTRAL_DIR / "mcp_config.json"
 CENTRAL_SKILLS_PATH = CENTRAL_DIR / "skills"
 CENTRAL_RULES_PATH = CENTRAL_DIR / "rules"
-BACKUP_DIR = Path.home() / ".config" / "ai-agents" / "backups"
+# Deliberately kept outside ~/.config/ai-agents: that path is a symlink managed
+# by Ilmen and (on a machine where the hub points at a git clone) resolves
+# straight into the repository's working tree. Backups written there would
+# physically live inside the repo (gitignored, but still on disk in a
+# tracked working tree), which is how a plaintext secret ended up sitting in
+# backups/ after a past MCP merge. ~/.ilmen-backups is never part of any
+# Ilmen-managed symlink chain.
+BACKUP_DIR = Path.home() / ".ilmen-backups"
 
 
 def expand_path(value: str | None) -> Path | None:
