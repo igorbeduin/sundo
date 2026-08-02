@@ -154,6 +154,16 @@ if [ -f "${ILMEN_CONFIG}" ] && python3 -c "import json; json.load(open('${ILMEN_
                                 fail "[${tool_id}] Orphan skill symlink (no longer in repo): ${entry} -> ${resolved}"
                             fi
                         fi
+                    elif [ -d "${entry}" ]; then
+                        # Real (non-symlink) directory in the tool's skills_dir.
+                        # This is normal for tool/user-created local skills, but
+                        # if its name doesn't match anything in the central repo
+                        # and it isn't managed by Ilmen, it may be leftover
+                        # pre-migration content duplicating a renamed/consolidated
+                        # canonical skill (warn only; never auto-delete).
+                        if [ -z "${REPO_SKILLS[${base}]+x}" ]; then
+                            warn "[${tool_id}] Orphan real skill directory (not a symlink, no matching skill in repo): ${entry} — consider removing."
+                        fi
                     fi
                 done
 
