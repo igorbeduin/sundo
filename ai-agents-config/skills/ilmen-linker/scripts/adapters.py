@@ -156,9 +156,22 @@ def adapter_cursor_plugin(rules: list[dict], target_dir: Path) -> None:
     plugin_dir.mkdir(parents=True, exist_ok=True)
     rules_dir.mkdir(parents=True, exist_ok=True)
 
+    # Schema confirmed against the official Cursor plugin manifest reference
+    # (cursor.com/docs/reference/plugins, cursor.com/docs/plugins): "name" is
+    # the only required field, and rule files under rules/ are auto-discovered
+    # without needing an explicit "rules" path. "description" is an optional,
+    # documented field added here for clarity in the plugin listing.
     plugin_json = plugin_dir / "plugin.json"
     plugin_json.write_text(
-        json.dumps({"name": "ilmen-rules"}, indent=2) + "\n", encoding="utf-8"
+        json.dumps(
+            {
+                "name": "ilmen-rules",
+                "description": "Ilmen canonical behavioral rules, rendered as Cursor .mdc rule files.",
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
     )
 
     current_names = {rule["name"] for rule in rules}
