@@ -1,0 +1,44 @@
+{
+  "tools": {
+    "antigravity": {
+      "enabled": true,
+      "base_dir": "~/.gemini/config",
+      "skills_dir": "~/.gemini/config/skills",
+      "mcp_file": "~/.gemini/config/mcp_config.json",
+      "rules_adapter": "managed_markdown",
+      "rules_target": "~/.gemini/config/AGENTS.md"
+    },
+    "cursor": {
+      "enabled": true,
+      "base_dir": "~/.cursor",
+      "skills_dir": "~/.cursor/skills",
+      "mcp_file": "~/.cursor/mcp.json",
+      "rules_adapter": "cursor_plugin",
+      "rules_target": "~/.cursor/plugins/local/ilmen-rules"
+    },
+    "claude-code": {
+      "enabled": true,
+      "base_dir": "~/.claude",
+      "skills_dir": "~/.claude/skills",
+      "mcp_file": null,
+      "rules_adapter": "managed_markdown",
+      "rules_target": "~/.claude/CLAUDE.md"
+    },
+    "codex": {
+      "enabled": true,
+      "base_dir": "~/.agents",
+      "skills_dir": "~/.agents/skills",
+      "mcp_file": "~/.agents/mcp.json",
+      "rules_adapter": "plain_files",
+      "rules_target": "~/.agents/rules"
+    },
+    "claude-desktop": {
+      "enabled": false,
+      "base_dir": "~/.config/Claude",
+      "skills_dir": null,
+      "mcp_file": "~/.config/Claude/claude_desktop_config.json",
+      "rules_adapter": null,
+      "rules_target": null
+    }
+  }
+}

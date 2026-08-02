@@ -1,185 +1,340 @@
 #!/usr/bin/env python3
-import os
-import sys
+"""Sync Ilmen canonical skills, rules, and MCP config to local AI tools."""
+
+from __future__ import annotations
+
+import argparse
 import json
 import shutil
+import sys
 from datetime import datetime
 from pathlib import Path
 
-# Paths
-CENTRAL_BASE = Path.home() / ".config" / "ai-agents"
-CENTRAL_DIR = CENTRAL_BASE / "ai-agents-config"
-CENTRAL_CONFIG_PATH = CENTRAL_DIR / "mcp_config.json"
+from adapters import (
+    adapter_cursor_plugin,
+    adapter_managed_markdown,
+    adapter_plain_files,
+    filter_rules_for_tool,
+    parse_rule,
+)
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+CENTRAL_DIR = SCRIPT_DIR.parent.parent.parent
+ILMEN_CONFIG_PATH = CENTRAL_DIR / "ilmen.config.json"
+CENTRAL_MCP_PATH = CENTRAL_DIR / "mcp_config.json"
 CENTRAL_SKILLS_PATH = CENTRAL_DIR / "skills"
-BACKUP_DIR = CENTRAL_BASE / "backups"
+CENTRAL_RULES_PATH = CENTRAL_DIR / "rules"
+BACKUP_DIR = Path.home() / ".config" / "ai-agents" / "backups"
 
-# Configuration targets
-TARGETS = {
-    "Antigravity": {
-        "config_path": Path.home() / ".gemini" / "config" / "mcp_config.json",
-        "skills_path": Path.home() / ".gemini" / "config" / "skills",
-        "base_dir": Path.home() / ".gemini" / "config"
-    },
-    "Cursor": {
-        "config_path": Path.home() / ".cursor" / "mcp.json",
-        "skills_path": Path.home() / ".cursor" / "skills",
-        "base_dir": Path.home() / ".cursor"
-    },
-    "Claude Desktop (Linux)": {
-        "config_path": Path.home() / ".config" / "Claude" / "claude_desktop_config.json",
-        "skills_path": None,
-        "base_dir": Path.home() / ".config" / "Claude"
-    },
-    "Claude Desktop (macOS)": {
-        "config_path": Path.home() / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json",
-        "skills_path": None,
-        "base_dir": Path.home() / "Library" / "Application Support" / "Claude"
-    },
-    "Claude Code": {
-        "config_path": None,
-        "skills_path": Path.home() / ".claude" / "skills",
-        "base_dir": Path.home() / ".claude"
-    },
-    "Codex": {
-        "config_path": Path.home() / ".agents" / "mcp.json",
-        "skills_path": Path.home() / ".agents" / "skills",
-        "base_dir": Path.home() / ".agents"
-    }
-}
 
-def setup_central_dirs():
-    """Ensure the centralized directories exist and are initialized."""
+def expand_path(value: str | None) -> Path | None:
+    if value is None:
+        return None
+    return Path(value).expanduser()
+
+
+def load_ilmen_config() -> dict:
+    if not ILMEN_CONFIG_PATH.is_file():
+        raise FileNotFoundError(f"Ilmen config not found: {ILMEN_CONFIG_PATH}")
+    with open(ILMEN_CONFIG_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_canonical_rules() -> list[dict]:
+    if not CENTRAL_RULES_PATH.is_dir():
+        return []
+    rules: list[dict] = []
+    for path in sorted(CENTRAL_RULES_PATH.glob("*.md")):
+        rules.append(parse_rule(path))
+    return rules
+
+
+def setup_central_dirs(dry_run: bool) -> None:
+    if dry_run:
+        return
     CENTRAL_DIR.mkdir(parents=True, exist_ok=True)
     CENTRAL_SKILLS_PATH.mkdir(parents=True, exist_ok=True)
-    
-    if not CENTRAL_CONFIG_PATH.exists():
-        with open(CENTRAL_CONFIG_PATH, "w") as f:
-            json.dump({"mcpServers": {}}, f, indent=2)
-        print(f"Initialized central MCP configuration at: {CENTRAL_CONFIG_PATH}")
+    if not CENTRAL_MCP_PATH.exists():
+        CENTRAL_MCP_PATH.write_text(
+            json.dumps({"mcpServers": {}}, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"Initialized central MCP configuration at: {CENTRAL_MCP_PATH}")
     else:
-        print(f"Using existing central configuration at: {CENTRAL_CONFIG_PATH}")
+        print(f"Using existing central configuration at: {CENTRAL_MCP_PATH}")
 
-def backup_path(path: Path):
-    """Back up a file or folder before modifying it."""
-    if not path.exists():
+
+def backup_path(path: Path, dry_run: bool) -> None:
+    if dry_run or not path.exists():
         return
-    
+
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     dest_dir = BACKUP_DIR / timestamp
     dest_dir.mkdir(parents=True, exist_ok=True)
-    
+
     print(f"Creating backup of {path} at {dest_dir}...")
     if path.is_file():
         shutil.copy2(path, dest_dir / path.name)
     elif path.is_dir():
         shutil.copytree(path, dest_dir / path.name, symlinks=True, dirs_exist_ok=True)
 
-def merge_mcp_configs(source_path: Path, dest_path: Path):
-    """Merge the target tool's mcpServers config into the centralized configuration file."""
+
+def merge_mcp_configs(source_path: Path, dest_path: Path, dry_run: bool) -> int:
+    """Merge tool mcpServers into the central file. Returns count of newly merged servers."""
     if not source_path.exists() or source_path.stat().st_size == 0:
-        return
-    
-    try:
-        with open(source_path, "r") as f:
-            source_data = json.load(f)
-    except Exception as e:
-        print(f"Warning: Could not read source MCP config at {source_path}: {e}")
-        return
+        return 0
 
     try:
-        with open(dest_path, "r") as f:
+        with open(source_path, encoding="utf-8") as f:
+            source_data = json.load(f)
+    except Exception as exc:
+        print(f"Warning: Could not read source MCP config at {source_path}: {exc}")
+        return 0
+
+    try:
+        with open(dest_path, encoding="utf-8") as f:
             dest_data = json.load(f)
-    except Exception as e:
-        print(f"Warning: Could not read destination MCP config at {dest_path}: {e}")
+    except Exception as exc:
+        print(f"Warning: Could not read destination MCP config at {dest_path}: {exc}")
         dest_data = {"mcpServers": {}}
 
     source_servers = source_data.get("mcpServers", {})
     dest_servers = dest_data.setdefault("mcpServers", {})
 
-    merged_any = False
+    merged_count = 0
     for server_name, server_config in source_servers.items():
         if server_name not in dest_servers:
             dest_servers[server_name] = server_config
-            merged_any = True
+            merged_count += 1
             print(f"Merged MCP server definition: '{server_name}'")
         else:
-            print(f"MCP Server '{server_name}' already exists in central configuration. Skipping conflict.")
+            print(
+                f"MCP Server '{server_name}' already exists in central configuration. Skipping conflict."
+            )
 
-    if merged_any:
-        with open(dest_path, "w") as f:
-            json.dump(dest_data, f, indent=2)
+    if merged_count and not dry_run:
+        dest_path.write_text(json.dumps(dest_data, indent=2) + "\n", encoding="utf-8")
         print(f"Saved merged configuration to: {dest_path}")
 
-def migrate_skills(source_dir: Path, dest_dir: Path):
-    """Move all files from the local skills directory into the centralized skills directory."""
-    if not source_dir.exists() or not source_dir.is_dir():
-        return
-    
-    print(f"Migrating skills from {source_dir} to {dest_dir}...")
-    for item in source_dir.iterdir():
-        target_path = dest_dir / item.name
-        if target_path.exists():
-            print(f"Skill '{item.name}' already exists in central directory. Skipping.")
-            continue
-        
-        if item.is_file():
-            shutil.move(str(item), str(target_path))
-        elif item.is_dir():
-            shutil.move(str(item), str(target_path))
+    return merged_count
 
-def create_symlink(source_path: Path, target_path: Path, is_directory: bool = False):
-    """Safely replace target_path with a symlink pointing to source_path."""
+
+def create_symlink(source_path: Path, target_path: Path, dry_run: bool) -> None:
+    """Replace target_path with a symlink pointing to source_path."""
     if target_path.is_symlink():
-        # Clean up existing symlink to recreate it correctly
         target_path.unlink()
     elif target_path.exists():
-        backup_path(target_path)
-        if is_directory and target_path.is_dir():
-            shutil.rmtree(target_path)
+        backup_path(target_path, dry_run)
+        if target_path.is_dir():
+            if not dry_run:
+                shutil.rmtree(target_path)
         else:
-            target_path.unlink()
+            if not dry_run:
+                target_path.unlink()
 
-    # Ensure parent directory of the symlink exists
+    if dry_run:
+        print(f"[dry-run] Would link: {target_path} -> {source_path}")
+        return
+
     target_path.parent.mkdir(parents=True, exist_ok=True)
     target_path.symlink_to(source_path)
     print(f"Linked: {target_path} -> {source_path}")
 
-def run_linker():
-    setup_central_dirs()
+
+def sync_skill_symlink(source: Path, target: Path, dry_run: bool) -> bool:
+    """Create or refresh a per-skill symlink. Returns True if linked or refreshed."""
+    if not source.is_dir():
+        return False
+
+    if target.is_symlink():
+        if target.resolve() == source.resolve():
+            if dry_run:
+                print(f"[dry-run] Would refresh skill symlink: {target}")
+            else:
+                target.unlink()
+                target.symlink_to(source)
+                print(f"Refreshed skill symlink: {target} -> {source}")
+            return True
+        backup_path(target, dry_run)
+        if not dry_run:
+            target.unlink()
+    elif target.exists():
+        backup_path(target, dry_run)
+        if target.is_dir():
+            if not dry_run:
+                shutil.rmtree(target)
+        else:
+            if not dry_run:
+                target.unlink()
+
+    if dry_run:
+        print(f"[dry-run] Would link skill: {target} -> {source}")
+        return True
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.symlink_to(source)
+    print(f"Linked skill: {target} -> {source}")
+    return True
+
+
+def sync_skills(
+    tool_id: str, skills_dir: Path | None, dry_run: bool
+) -> int:
+    if skills_dir is None:
+        return 0
+
+    if dry_run:
+        print(f"[dry-run] Would ensure skills directory exists: {skills_dir}")
+    else:
+        skills_dir.mkdir(parents=True, exist_ok=True)
+
+    if not CENTRAL_SKILLS_PATH.is_dir():
+        return 0
+
+    linked = 0
+    for skill_path in sorted(CENTRAL_SKILLS_PATH.iterdir()):
+        if not skill_path.is_dir():
+            continue
+        target = skills_dir / skill_path.name
+        if sync_skill_symlink(skill_path, target, dry_run):
+            linked += 1
+    return linked
+
+
+def sync_mcp(mcp_file: Path | None, dry_run: bool) -> tuple[int, bool]:
+    """Merge tool MCP into central and symlink. Returns (merged_count, linked)."""
+    if mcp_file is None:
+        return 0, False
+
+    if mcp_file.is_symlink() and mcp_file.resolve() == CENTRAL_MCP_PATH.resolve():
+        print(f"  MCP: Already linked correctly ({mcp_file.resolve()})")
+        return 0, False
+
+    merged = 0
+    if mcp_file.exists() and not mcp_file.is_symlink():
+        merged = merge_mcp_configs(mcp_file, CENTRAL_MCP_PATH, dry_run)
+
+    create_symlink(CENTRAL_MCP_PATH, mcp_file, dry_run)
+    return merged, True
+
+
+def sync_rules(
+    tool_id: str,
+    adapter_name: str | None,
+    rules_target: Path | None,
+    all_rules: list[dict],
+    dry_run: bool,
+) -> int:
+    if not adapter_name or rules_target is None:
+        return 0
+
+    tool_rules = filter_rules_for_tool(all_rules, tool_id)
+    if dry_run:
+        print(
+            f"[dry-run] Would render {len(tool_rules)} rule(s) via {adapter_name} -> {rules_target}"
+        )
+        return len(tool_rules)
+
+    if adapter_name == "managed_markdown":
+        adapter_managed_markdown(tool_rules, rules_target)
+    elif adapter_name == "plain_files":
+        manifest_path = rules_target / ".ilmen-manifest.json"
+        adapter_plain_files(tool_rules, rules_target, manifest_path)
+    elif adapter_name == "cursor_plugin":
+        adapter_cursor_plugin(tool_rules, rules_target)
+    else:
+        print(f"Warning: Unknown rules_adapter '{adapter_name}' for tool '{tool_id}'. Skipping.")
+        return 0
+
+    print(f"  Rules: Rendered {len(tool_rules)} rule(s) via {adapter_name} -> {rules_target}")
+    return len(tool_rules)
+
+
+def run_linker(dry_run: bool = False, only: str | None = None) -> dict[str, dict[str, int]]:
+    do_skills = only in (None, "skills")
+    do_rules = only in (None, "rules")
+    do_mcp = only in (None, "mcp")
+
+    setup_central_dirs(dry_run)
+    config = load_ilmen_config()
+    all_rules = load_canonical_rules() if do_rules else []
+
+    summary: dict[str, dict[str, int]] = {}
     print("-" * 50)
 
-    for tool_name, paths in TARGETS.items():
-        base_dir = paths["base_dir"]
-        config_path = paths["config_path"]
-        skills_path = paths["skills_path"]
-
-        # 1. Check if tool base directory exists to assume tool is installed
-        if not base_dir.exists():
-            print(f"[Skip] {tool_name} not detected (base dir {base_dir} does not exist).")
+    for tool_id, tool_cfg in config.get("tools", {}).items():
+        if not tool_cfg.get("enabled", True):
+            print(f"[Skip] {tool_id} is disabled in ilmen.config.json.")
             continue
 
-        print(f"[Configuring] {tool_name}...")
+        base_dir = expand_path(tool_cfg.get("base_dir"))
+        if base_dir is None or not base_dir.exists():
+            print(
+                f"[Skip] {tool_id} not detected (base dir {base_dir} does not exist)."
+            )
+            continue
 
-        # 2. Config linking
-        if config_path:
-            if config_path.is_symlink() and config_path.resolve() == CENTRAL_CONFIG_PATH.resolve():
-                print(f"  Config: Already linked correctly ({config_path.resolve()})")
-            else:
-                if config_path.exists() and not config_path.is_symlink():
-                    merge_mcp_configs(config_path, CENTRAL_CONFIG_PATH)
-                create_symlink(CENTRAL_CONFIG_PATH, config_path, is_directory=False)
+        print(f"[Configuring] {tool_id}...")
+        counts = {"skills": 0, "rules": 0, "mcp_merged": 0, "mcp_linked": 0}
 
-        # 3. Skills linking
-        if skills_path:
-            if skills_path.is_symlink() and skills_path.resolve() == CENTRAL_SKILLS_PATH.resolve():
-                print(f"  Skills: Already linked correctly ({skills_path.resolve()})")
-            else:
-                if skills_path.exists() and not skills_path.is_symlink():
-                    migrate_skills(skills_path, CENTRAL_SKILLS_PATH)
-                create_symlink(CENTRAL_SKILLS_PATH, skills_path, is_directory=True)
-                
-        print(f"[Success] {tool_name} configured.")
+        skills_dir = expand_path(tool_cfg.get("skills_dir"))
+        mcp_file = expand_path(tool_cfg.get("mcp_file"))
+        rules_adapter = tool_cfg.get("rules_adapter")
+        rules_target = expand_path(tool_cfg.get("rules_target"))
+
+        if do_skills:
+            counts["skills"] = sync_skills(tool_id, skills_dir, dry_run)
+
+        if do_mcp:
+            merged, linked = sync_mcp(mcp_file, dry_run)
+            counts["mcp_merged"] = merged
+            counts["mcp_linked"] = 1 if linked else 0
+
+        if do_rules:
+            counts["rules"] = sync_rules(
+                tool_id, rules_adapter, rules_target, all_rules, dry_run
+            )
+
+        summary[tool_id] = counts
+        print(f"[Success] {tool_id} configured.")
         print("-" * 50)
 
+    print("\n=== Sync summary ===")
+    for tool_id, counts in summary.items():
+        print(
+            f"  {tool_id}: skills={counts['skills']}, "
+            f"rules={counts['rules']}, "
+            f"mcp_merged={counts['mcp_merged']}, "
+            f"mcp_linked={counts['mcp_linked']}"
+        )
+    if dry_run:
+        print("(dry-run: no files were modified)")
+
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Sync Ilmen skills, rules, and MCP configuration to local AI tools."
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print planned actions without writing files or creating symlinks.",
+    )
+    parser.add_argument(
+        "--only",
+        choices=("skills", "rules", "mcp"),
+        default=None,
+        help="Run only one sync phase (skills, rules, or mcp).",
+    )
+    args = parser.parse_args()
+
+    try:
+        run_linker(dry_run=args.dry_run, only=args.only)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(1)
+
+
 if __name__ == "__main__":
-    run_linker()
+    main()
