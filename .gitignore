@@ -1,4 +1,6 @@
 # Ilmen Scaffold Ignores
 *-consolidated.md
 backups/
+__pycache__/
+*.py[cod]
 

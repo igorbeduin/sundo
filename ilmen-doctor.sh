@@ -42,7 +42,7 @@ expand_tilde() {
 
 path_under_repo() {
     local resolved="$1"
-    [[ "${resolved}" == "${REPO_DIR}"* ]]
+    [[ "${resolved}" == "${REPO_DIR}" || "${resolved}" == "${REPO_DIR}/"* ]]
 }
 
 echo "🩺 Ilmen Health Check"
@@ -276,7 +276,7 @@ cfg = json.loads(Path("${ILMEN_CONFIG}").read_text())
 for tool_id, t in cfg.get("tools", {}).items():
     print(
         tool_id,
-        t.get("enabled", False),
+        t.get("enabled", True),
         t.get("base_dir") or "",
         t.get("skills_dir") or "",
         t.get("mcp_file") or "",

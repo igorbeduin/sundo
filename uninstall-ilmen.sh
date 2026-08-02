@@ -28,7 +28,7 @@ expand_tilde() {
 
 path_under_repo() {
     local resolved="$1"
-    [[ "${resolved}" == "${REPO_DIR}"* ]]
+    [[ "${resolved}" == "${REPO_DIR}" || "${resolved}" == "${REPO_DIR}/"* ]]
 }
 
 materialize_mcp_symlink() {

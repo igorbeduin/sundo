@@ -145,6 +145,12 @@ def sync_skill_symlink(source: Path, target: Path, dry_run: bool) -> bool:
     if not source.is_dir():
         return False
 
+    try:
+        if target.exists() and target.resolve() == source.resolve():
+            return True
+    except OSError:
+        pass
+
     if target.is_symlink():
         if target.resolve() == source.resolve():
             if dry_run:
@@ -180,6 +186,13 @@ def sync_skills(
     tool_id: str, skills_dir: Path | None, dry_run: bool
 ) -> int:
     if skills_dir is None:
+        return 0
+
+    if skills_dir.is_symlink():
+        print(
+            f"  ERROR [{tool_id}]: skills_dir is a legacy whole-directory symlink "
+            f"({skills_dir}). Remove it (uninstall-ilmen.sh) and re-run setup."
+        )
         return 0
 
     if dry_run:
