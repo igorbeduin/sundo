@@ -11,7 +11,7 @@
     "cursor": {
       "enabled": true,
       "base_dir": "~/.cursor",
-      "skills_dir": "~/.cursor/skills",
+      "skills_dir": null,
       "mcp_file": "~/.cursor/mcp.json",
       "rules_adapter": "cursor_plugin",
       "rules_target": "~/.cursor/plugins/local/ilmen-rules"

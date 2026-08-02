@@ -94,13 +94,13 @@ Distribution targets are defined in `ai-agents-config/ilmen.config.json`. Defaul
 | Tool | Skills → | Rules → | MCP → |
 | --- | --- | --- | --- |
 | Antigravity | `~/.gemini/config/skills/` | managed block in `~/.gemini/config/AGENTS.md` | `~/.gemini/config/mcp_config.json` |
-| Cursor | `~/.cursor/skills/` (see duplicate note below) | local plugin `~/.cursor/plugins/local/ilmen-rules/rules/*.mdc` | `~/.cursor/mcp.json` |
+| Cursor | *(none — uses `~/.agents/skills/` via Cursor’s multi-root load; see note below)* | local plugin `~/.cursor/plugins/local/ilmen-rules/rules/*.mdc` | `~/.cursor/mcp.json` |
 | Claude Code | `~/.claude/skills/` | managed block in `~/.claude/CLAUDE.md` | — |
 | Codex / `.agents` | `~/.agents/skills/` | `~/.agents/rules/*.md` (best-effort) | `~/.agents/mcp.json` |
 
 Claude Desktop entries exist in config with `enabled: false` until you opt in.
 
-**Cursor skill paths:** Cursor can load skills from several user directories at once. Link only the paths Ilmen configures so the same skill is not registered multiple times.
+**Cursor skill paths:** Cursor loads user skills from `~/.cursor/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, and `~/.codex/skills/` at the same time. Ilmen sets `"skills_dir": null` for Cursor in `ilmen.config.json` and syncs skills only to `~/.agents/skills/` so each canonical skill appears once in Cursor (verified on this machine after setup).
 
 **Do not modify** `~/.cursor/skills-cursor/` — it is Cursor-managed built-in skills and is outside Ilmen.
 

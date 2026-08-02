@@ -72,7 +72,7 @@ if begin in text and end in text:
     print(f"  ✔ Removed ILMEN managed block from {path}")
 elif begin not in text and end not in text:
     print(f"  ⏭ No ILMEN block in {path}")
-else
+else:
     print(f"  ⚠ Corrupted ILMEN markers in {path}; left unchanged")
 PY
 }
@@ -139,6 +139,10 @@ fi
 echo "1. Removing Ilmen-managed tool integrations..."
 while IFS=$'\t' read -r tool_id base_dir skills_dir mcp_file rules_adapter rules_target; do
     [ -n "${tool_id}" ] || continue
+    [ "${skills_dir}" = "-" ] && skills_dir=""
+    [ "${mcp_file}" = "-" ] && mcp_file=""
+    [ "${rules_adapter}" = "-" ] && rules_adapter=""
+    [ "${rules_target}" = "-" ] && rules_target=""
     echo "  • ${tool_id}"
 
     if [ -n "${skills_dir}" ] && [ "${skills_dir}" != "null" ]; then
@@ -170,14 +174,20 @@ done < <(python3 - <<PY
 import json
 from pathlib import Path
 cfg = json.loads(Path("${ILMEN_CONFIG}").read_text())
+
+def _field(value) -> str:
+    if value is None or value == "":
+        return "-"
+    return str(value)
+
 for tool_id, t in cfg.get("tools", {}).items():
     print(
         tool_id,
-        t.get("base_dir") or "",
-        t.get("skills_dir") or "",
-        t.get("mcp_file") or "",
-        t.get("rules_adapter") or "",
-        t.get("rules_target") or "",
+        _field(t.get("base_dir")),
+        _field(t.get("skills_dir")),
+        _field(t.get("mcp_file")),
+        _field(t.get("rules_adapter")),
+        _field(t.get("rules_target")),
         sep="\t",
     )
 PY

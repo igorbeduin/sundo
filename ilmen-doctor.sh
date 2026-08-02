@@ -94,6 +94,10 @@ SKILL_COUNT="${#REPO_SKILLS[@]}"
 if [ -f "${ILMEN_CONFIG}" ] && python3 -c "import json; json.load(open('${ILMEN_CONFIG}'))" 2>/dev/null; then
     while IFS=$'\t' read -r tool_id enabled base_dir skills_dir mcp_file rules_adapter rules_target; do
         [ -n "${tool_id}" ] || continue
+        [ "${skills_dir}" = "-" ] && skills_dir=""
+        [ "${mcp_file}" = "-" ] && mcp_file=""
+        [ "${rules_adapter}" = "-" ] && rules_adapter=""
+        [ "${rules_target}" = "-" ] && rules_target=""
 
         if [ "${enabled}" != "True" ]; then
             echo "⏭️  [${tool_id}] Skipped (enabled=false in ilmen.config.json)."
@@ -109,7 +113,7 @@ if [ -f "${ILMEN_CONFIG}" ] && python3 -c "import json; json.load(open('${ILMEN_
         echo "🔧 [${tool_id}] Checking..."
 
         # Skills: per-skill symlinks
-        if [ -n "${skills_dir}" ] && [ "${skills_dir}" != "null" ]; then
+        if [ -n "${skills_dir}" ] && [ "${skills_dir}" != "null" ] && [ "${skills_dir}" != "-" ]; then
             skills_path="$(expand_tilde "${skills_dir}")"
             if [ -L "${skills_path}" ]; then
                 resolved_skills_root="$(readlink -f "${skills_path}" 2>/dev/null || true)"
@@ -176,7 +180,7 @@ if [ -f "${ILMEN_CONFIG}" ] && python3 -c "import json; json.load(open('${ILMEN_
         fi
 
         # MCP file
-        if [ -n "${mcp_file}" ] && [ "${mcp_file}" != "null" ]; then
+        if [ -n "${mcp_file}" ] && [ "${mcp_file}" != "null" ] && [ "${mcp_file}" != "-" ]; then
             mcp_path="$(expand_tilde "${mcp_file}")"
             if [ -L "${mcp_path}" ]; then
                 mcp_resolved="$(readlink -f "${mcp_path}" 2>/dev/null || true)"
@@ -196,7 +200,7 @@ if [ -f "${ILMEN_CONFIG}" ] && python3 -c "import json; json.load(open('${ILMEN_
         fi
 
         # Rules adapters
-        if [ -n "${rules_adapter}" ] && [ "${rules_adapter}" != "null" ] && [ -n "${rules_target}" ] && [ "${rules_target}" != "null" ]; then
+        if [ -n "${rules_adapter}" ] && [ "${rules_adapter}" != "null" ] && [ "${rules_adapter}" != "-" ] && [ -n "${rules_target}" ] && [ "${rules_target}" != "null" ] && [ "${rules_target}" != "-" ]; then
             rules_path="$(expand_tilde "${rules_target}")"
             case "${rules_adapter}" in
                 managed_markdown)
@@ -273,15 +277,20 @@ PY
 import json
 from pathlib import Path
 cfg = json.loads(Path("${ILMEN_CONFIG}").read_text())
+def _field(value) -> str:
+    if value is None or value == "":
+        return "-"
+    return str(value)
+
 for tool_id, t in cfg.get("tools", {}).items():
     print(
         tool_id,
         t.get("enabled", True),
-        t.get("base_dir") or "",
-        t.get("skills_dir") or "",
-        t.get("mcp_file") or "",
-        t.get("rules_adapter") or "",
-        t.get("rules_target") or "",
+        _field(t.get("base_dir")),
+        _field(t.get("skills_dir")),
+        _field(t.get("mcp_file")),
+        _field(t.get("rules_adapter")),
+        _field(t.get("rules_target")),
         sep="\t",
     )
 PY
