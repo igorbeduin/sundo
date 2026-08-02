@@ -14,7 +14,7 @@ Ilmen centralizes three kinds of agent configuration:
 - **Skills** — reusable `SKILL.md` packages with optional scripts, following the open Agent Skills layout.
 - **MCP servers** — JSON definitions merged from `ai-agents-config/mcp_config.json` into each tool’s MCP file.
 
-Ilmen is **not** a project-scaffolding or multi-agent SDD workflow. It only manages global AI configuration and keeps it consistent across IDEs.
+Ilmen is **not** a project-scaffolding or multi-agent specification workflow. It only manages global AI configuration and keeps it consistent across IDEs.
 
 ---
 
