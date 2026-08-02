@@ -1,103 +1,189 @@
-# ✨ Ilmen Framework & AI Centralizer
+# Ilmen — AI Rules & Skills Hub
 
-> *"May it be a light to you in dark places, when all other lights go out."*
+**Ilmen** is a shared hub for **rules**, **skills**, and **Model Context Protocol (MCP) server** definitions. One git-tracked tree under `ai-agents-config/` is synced to Antigravity, Cursor, Claude Code, Codex (`.agents`), and related tools on your machine.
 
-**Ilmen** is a unified, agentic AI development ecosystem. It acts as both a **Specification-Driven Development (SDD)** workflow for complex software projects and a **Centralizer** for all your AI settings, global skills, and Model Context Protocol (MCP) server definitions.
-
-By combining these two functions, you can bootstrap a completely configured, standardized AI development environment on any new machine with a single command.
+Clone the repository, run `./setup.sh` once (and again after you add tools or move the repo), and your editors read the same canonical content through native paths on disk.
 
 ---
 
-## 📁 Repository Structure
+## What Ilmen is
+
+Ilmen centralizes three kinds of agent configuration:
+
+- **Rules** — behavioral instructions for agents (question UX, link validation, diagrams, shell token savings, etc.).
+- **Skills** — reusable `SKILL.md` packages with optional scripts, following the open Agent Skills layout.
+- **MCP servers** — JSON definitions merged from `ai-agents-config/mcp_config.json` into each tool’s MCP file.
+
+Ilmen is **not** a project-scaffolding or multi-agent SDD workflow. It only manages global AI configuration and keeps it consistent across IDEs.
+
+---
+
+## Repository structure
 
 ```text
-ilmen-framework/
+ilmen-scaffold/
+├── README.md
+├── CHANGELOG.md
+├── LICENSE
+├── .gitignore
+├── setup.sh                        # bootstrap + sync
+├── ilmen-doctor.sh                 # health check
+├── uninstall-ilmen.sh              # revert symlinks and generated rules
 │
-├── README.md                  # This document (The Codex)
-├── LICENSE                    # MIT License
-├── .cursorrules               # Global rules for IDE orchestration
-├── setup.sh                   # Automation bootstrap/sync script
-├── ilmen-doctor.sh            # Health check diagnostic script
-│
-├── ai-agents-config/          # The Centralized AI Configuration (git-tracked)
-│   ├── mcp_config.json        # Centralized MCP configurations
-│   └── skills/                # Global skills shared across all tools
-│       └── ai-agent-linker/   # Automates linking to Cursor, Claude, Antigravity, etc.
-│
-└── docs/                      # SDD Framework template (Living Documentation)
-    ├── specs/                 # Functional & UI specs
-    ├── architecture/          # Tech stack choices, design patterns, and diagrams
-    ├── planning/              # MVP scoping and feature backlog
-    ├── engineering/           # Low-Level Design (LLD), component trees and API contracts
-    ├── history/               # Persistent error and decision logging
-    └── skills-registry/       # Local AI agent prompts (Architect, Strategist, etc.)
+└── ai-agents-config/
+    ├── ilmen.config.json           # tool map (data-driven destinations)
+    ├── mcp_config.json             # canonical MCP servers
+    ├── rules/                      # canonical rules (Markdown + YAML front matter)
+    │   ├── ask-question-tool.md
+    │   ├── web-link-validation.md
+    │   ├── mermaid-diagrams.md
+    │   └── rtk-token-killer.md
+    └── skills/
+        ├── ilmen-linker/           # sync engine (skills + MCP + rules)
+        │   ├── SKILL.md
+        │   └── scripts/
+        │       ├── linker.py
+        │       └── adapters.py
+        ├── ilmen-rules-manager/    # helper for editing rules and re-syncing
+        │   └── SKILL.md
+        └── mermaid-diagram-creator/
+            └── SKILL.md
 ```
 
 ---
 
-## 🚀 Getting Started (Bootstrap a New Machine)
-
-To clone your custom AI configurations and establish all symlinks for your installed editors and tools, run the following:
+## Getting started
 
 ```bash
-git clone https://github.com/[your-user]/ilmen-scaffold.git
+git clone https://github.com/igorbeduin/ilmen-scaffold.git
 cd ilmen-scaffold
+chmod +x setup.sh ilmen-doctor.sh uninstall-ilmen.sh \
+  ai-agents-config/skills/ilmen-linker/scripts/*.py
 ./setup.sh
 ```
 
-### 🩺 Troubleshooting & Permissions
-When cloning this repository on a new Unix/Linux machine, bash and python scripts will lose their executable flags. Always ensure you run the following before initializing any AI workflow:
-```bash
-chmod +x setup.sh init-ilmen.sh ilmen-doctor.sh ai-agents-config/skills/ai-agent-linker/scripts/*.py
-```
-You can verify your installation integrity at any time by running:
+Verify installation:
+
 ```bash
 ./ilmen-doctor.sh
 ```
 
 ---
 
-## ⚙️ Core Modules
+## How the symlink chain works
 
-### 1. The SDD Framework (Local Project-Scoped)
-Located in `docs/skills-registry/`, these specialized prompts isolate the cognitive load of AI agents during development:
-* **The Architect (`01-architect.md`)**: Interviews you to populate specs and architecture.
-* **The Strategist (`02-strategist.md`)**: Slices architecture into MVP phases.
-* **The Tech Lead (`03-tech-lead.md`)**: Translates the roadmap into a technical implementation plan (LLD).
-* **The Execution Engineer (`04-engineer.md`)**: Writes code and automated tests.
-* **The Skill Factory (`05-skill-factory.md`)**: Generates stack-specific reviewers.
-* **The QA Orchestrator (`06-qa-orchestrator.md`)**: Checks code against specs before manual QA.
+AI tools look in **their own** directories (for example `~/.gemini/config/skills/`). They do not read your clone path directly. Ilmen connects them in two steps:
 
-### 2. The Configuration Centralizer (Global System-Wide)
-Located in `ai-agents-config/`, these files contain settings shared across all AI tools on your operating system:
-* **MCP configurations**: Edit `mcp_config.json` to add model-context servers globally.
-* **Global Agent Skills**: Place any system-wide agent skill under `skills/` (for example, `ai-agent-linker`). They will be immediately shared and symlinked to all supported tools.
+1. **Hub symlink:** `./setup.sh` links `~/.config/ai-agents` → your cloned repository (or its `ai-agents-config` root, depending on layout).
+2. **Per-skill symlinks:** `ilmen-linker` creates **one symlink per skill** inside each tool’s skills folder, pointing at `ai-agents-config/skills/<name>/`. The tool directory stays a real folder so locally created skills are not wiped.
 
----
+Example chain for Antigravity skills:
 
-## 🧠 Architecture: Motor vs Carro (The Symlink Chain)
-To understand how Ilmen magically syncs across all your AI tools (Antigravity, Cursor, Claude, etc.) without duplicating files, think of it as a **"Motor" (Engine)** and a **"Carro" (Car)**.
+`~/.gemini/config/skills/<skill-name>` → `…/ai-agents-config/skills/<skill-name>/` → your git clone
 
-* **The Engine (The Global Hub):** The repository you cloned is the engine. When you run `./setup.sh`, it creates a single Symlink pointing `~/.config/ai-agents/` back to your cloned repository.
-* **The Car (The Target Project):** When you start a new project, running `init-ilmen.sh` drops the "car body" (the `docs/` folder) into the local project so the agents have a place to work.
+**When to re-run setup:** after moving the repository, installing a new AI tool, adding a new skill directory in the hub, or changing rules/MCP and needing a fresh sync. Editing an **existing** skill file in the repo is visible immediately through symlinks; adding a **new** skill name requires another linker pass.
 
-### How do IAs read these files? (The 2-Step Chain)
-External AI tools are hardcoded to look for skills in their own folders (e.g., `~/.gemini/config/skills/`). They don't know about Ilmen natively.
-That's why `setup.sh` runs the **AI Agent Linker**. It creates a *second* Symlink inside the AI's native folder pointing to the Hub:
-
-`~/.gemini/config/skills/` ➔ `~/.config/ai-agents/ai-agents-config/skills/` ➔ `~/Coding/ilmen-scaffold/...`
-
-**Why this matters:**
-You **never** need to re-run the setup script just to update or create new skills. Because it's a symlink chain, any `.md` file you edit or new folder you create in your original repository is **instantly** visible to all your AI agents in real-time. You only need to run setup again if you move the original repository to a new folder, or if you install a brand-new AI IDE on your machine.
+MCP files and rendered rules are updated by the linker rather than a single directory symlink.
 
 ---
 
-## 🛠 Adding Custom Skills & MCPs
+## Supported tools
 
-1. **Add a Global Skill**:
-   - Create a directory under `ai-agents-config/skills/your-skill-name/`.
-   - Add a `SKILL.md` (and any scripts/resources you want).
-   - Re-run `./setup.sh` (or `python3 ~/.config/ai-agents/ai-agents-config/skills/ai-agent-linker/scripts/linker.py`).
-2. **Add an MCP Server**:
-   - Add the server configuration block to `ai-agents-config/mcp_config.json`.
-   - Re-run `./setup.sh`.
+Distribution targets are defined in `ai-agents-config/ilmen.config.json`. Default mapping:
+
+| Tool | Skills → | Rules → | MCP → |
+| --- | --- | --- | --- |
+| Antigravity | `~/.gemini/config/skills/` | managed block in `~/.gemini/config/AGENTS.md` | `~/.gemini/config/mcp_config.json` |
+| Cursor | `~/.cursor/skills/` (see duplicate note below) | local plugin `~/.cursor/plugins/local/ilmen-rules/rules/*.mdc` | `~/.cursor/mcp.json` |
+| Claude Code | `~/.claude/skills/` | managed block in `~/.claude/CLAUDE.md` | — |
+| Codex / `.agents` | `~/.agents/skills/` | `~/.agents/rules/*.md` (best-effort) | `~/.agents/mcp.json` |
+
+Claude Desktop entries exist in config with `enabled: false` until you opt in.
+
+**Cursor skill paths:** Cursor can load skills from several user directories at once. Link only the paths Ilmen configures so the same skill is not registered multiple times.
+
+**Do not modify** `~/.cursor/skills-cursor/` — it is Cursor-managed built-in skills and is outside Ilmen.
+
+---
+
+## How rules work
+
+**Skills** use a shared on-disk layout, so Ilmen can symlink skill folders directly.
+
+**Rules** do not: each product expects a different format and location.
+
+- Antigravity and Claude Code: a **managed Markdown block** between `<!-- ILMEN:BEGIN -->` and `<!-- ILMEN:END -->` inside `AGENTS.md` / `CLAUDE.md`, preserving your manual content outside the block.
+- Cursor: global user rules are **not** read from arbitrary files on disk. Ilmen renders a **local Cursor plugin** under `~/.cursor/plugins/local/ilmen-rules/` with `.mdc` rule files generated from the canonical rules.
+- Codex / `.agents`: plain `.md` files under `~/.agents/rules/` (best-effort; not formally documented by all clients).
+
+The linker’s **adapters** (`adapters.py`) render each canonical rule from `ai-agents-config/rules/` into the native shape per tool. Edit rules only in the canonical files, then re-run sync.
+
+---
+
+## Adding a rule
+
+1. Create `ai-agents-config/rules/<slug>.md` using the [canonical rule format](#canonical-rule-format) below. The `name` field must match the filename stem.
+2. Set `targets` if the rule should not apply to every tool.
+3. Re-run `./setup.sh` or `python3 ai-agents-config/skills/ilmen-linker/scripts/linker.py`.
+4. For Cursor, restart the IDE if new `.mdc` files do not appear immediately.
+
+The **ilmen-rules-manager** skill documents editing and validation workflows in more detail.
+
+---
+
+## Adding a skill
+
+1. Create `ai-agents-config/skills/<skill-name>/` with a `SKILL.md` (and any scripts or assets).
+2. Re-run `./setup.sh` or the linker script so **new per-skill symlinks** are created for each enabled tool.
+3. Confirm with `./ilmen-doctor.sh`.
+
+---
+
+## Adding an MCP server
+
+1. Add a server entry under `mcpServers` in `ai-agents-config/mcp_config.json`.
+2. Re-run `./setup.sh` or the linker to propagate to each tool’s MCP file configured in `ilmen.config.json`.
+3. Prefer environment variables for secrets rather than committing tokens when possible.
+
+---
+
+## Canonical rule format
+
+File: `ai-agents-config/rules/<slug>.md`
+
+```markdown
+---
+name: example-rule
+description: When this rule applies; used in Cursor .mdc metadata.
+always_apply: true
+targets: [antigravity, cursor, claude-code, codex]
+globs: []
+---
+
+Rule body in Markdown.
+```
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `name` | yes | Lowercase slug with hyphens; must match the filename |
+| `description` | yes | When the rule applies; used in Cursor `.mdc` |
+| `always_apply` | yes | `true` / `false`; maps to Cursor `alwaysApply` and inclusion in managed Markdown blocks |
+| `targets` | no | Tools to receive the rule; omit for all enabled tools |
+| `globs` | no | File globs; used by the Cursor adapter when relevant |
+
+---
+
+## Troubleshooting
+
+- **Permission denied on scripts:** after clone, run  
+  `chmod +x setup.sh ilmen-doctor.sh uninstall-ilmen.sh ai-agents-config/skills/ilmen-linker/scripts/*.py`
+- **Health check:** `./ilmen-doctor.sh` validates the hub symlink, config JSON, skill symlinks, rule outputs, and common failure modes. Exit code `0` means all checks passed.
+- **Broken or dangling symlinks:** usually fixed by re-running `./setup.sh` from the current repo path, or `./uninstall-ilmen.sh` followed by `./setup.sh`.
+- **Tool UI overwrote a symlink:** some IDEs replace symlinks with real folders when you create skills in the UI. Re-run the linker; avoid deleting user-created real files—Ilmen only removes symlinks that point into this repository.
+- **Rules out of date:** edit canonical files under `ai-agents-config/rules/` only, then sync again; do not hand-edit generated Cursor plugin files or ILMEN blocks except for content **outside** the managed markers.
+
+---
+
+## License
+
+See [LICENSE](LICENSE).

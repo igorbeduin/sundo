@@ -1,5 +1,14 @@
 # Changelog & Decision Log
 
+## [v2.0.0] — Rules & Skills Hub
+
+- **Breaking:** Removed the Specification-Driven Development (SDD) subsystem (`docs/` agent templates, `init-ilmen.sh`, and related framework prompts). Ilmen is now solely a shared hub for rules, skills, and MCP configuration.
+- **Feature:** Canonical rules in `ai-agents-config/rules/` with linker **adapters** that render native formats per tool (managed Markdown blocks, Cursor local plugin `.mdc`, Codex plain files).
+- **Feature:** **Per-skill symlinks** instead of replacing entire skills directories, so tool-local skills and UI-created folders are preserved.
+- **Feature:** **Data-driven** tool destinations via `ai-agents-config/ilmen.config.json`; linker renamed to `ilmen-linker` with MCP and rules sync alongside skills.
+- **Feature:** Imported existing MCP server definitions and migrated Antigravity / RTK rules into the canonical rule set (English).
+- **Docs:** README rewritten for the v2 hub model; troubleshooting and symlink chain documentation updated.
+
 ## [v1.2.0] - The Tech Lead Update
 - **Feature:** Introduced "Phase 3: The Tech Lead" (Skill 03) to bridge the gap between Strategist and Engineer.
 - **Refactor:** Shifted existing skill indexes (Engineer to 04, Skill Factory to 05, QA to 06, Auditor to 07, Maintainer to 08).
