@@ -1,12 +1,12 @@
 ---
-name: ai-agent-linker
+name: ilmen-linker
 description: >-
   Centralizes and links Model Context Protocol (MCP) configuration files and
   custom agent skills across multiple AI tools such as Antigravity, Cursor,
   Claude Desktop, and Codex.
 ---
 
-# AI Agent Linker
+# Ilmen Linker
 
 ## Overview
 This skill consolidates Model Context Protocol (MCP) server definitions and custom agent skills into a single centralized directory (`~/.config/ai-agents/ai-agents-config/`) and distributes them via symbolic links to all supported AI tools installed on the user's system.
@@ -20,7 +20,7 @@ None.
 To scan, migrate, and symlink all detected AI configurations, execute the helper script:
 
 ```bash
-~/.config/ai-agents/ai-agents-config/skills/ai-agent-linker/scripts/linker.py
+~/.config/ai-agents/ai-agents-config/skills/ilmen-linker/scripts/linker.py
 ```
 
 ## Utility Scripts
