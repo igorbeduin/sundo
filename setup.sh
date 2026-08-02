@@ -9,7 +9,7 @@ REPO_DIR="${SCRIPT_DIR}"
 TARGET_DIR="${HOME}/.config/ai-agents"
 BACKUP_DIR="${HOME}/.config/ai-agents.backup.$(date +%Y%m%d_%H%M%S)"
 
-echo "=== Ilmen Framework & AI Centralizer Setup ==="
+echo "=== Ilmen — AI Rules & Skills Hub Setup ==="
 echo "Repository Directory: ${REPO_DIR}"
 echo "Target Configuration Directory: ${TARGET_DIR}"
 
@@ -42,14 +42,22 @@ if [ ! -e "${TARGET_DIR}" ] && [ ! -L "${TARGET_DIR}" ]; then
     echo "✔ Central config directory symlinked."
 fi
 
-# 4. Trigger the Python AI Agent Linker script
-LINKER_SCRIPT="${TARGET_DIR}/ai-agents-config/skills/ai-agent-linker/scripts/linker.py"
+# 4. Make ilmen-linker Python scripts executable, then run the linker
+LINKER_SCRIPTS_DIR="${REPO_DIR}/ai-agents-config/skills/ilmen-linker/scripts"
+LINKER_SCRIPT="${LINKER_SCRIPTS_DIR}/linker.py"
+
+if [ -d "${LINKER_SCRIPTS_DIR}" ]; then
+    for py_script in "${LINKER_SCRIPTS_DIR}"/*.py; do
+        if [ -f "${py_script}" ]; then
+            chmod +x "${py_script}"
+        fi
+    done
+fi
 
 if [ -f "${LINKER_SCRIPT}" ]; then
-    echo "Running AI Agent Linker to propagate configuration..."
-    chmod +x "${LINKER_SCRIPT}"
+    echo "Running ilmen-linker to propagate configuration..."
     python3 "${LINKER_SCRIPT}"
-    echo "✔ AI Agent Linker finished successfully."
+    echo "✔ ilmen-linker finished successfully."
 else
     echo "❌ Error: Linker script not found at ${LINKER_SCRIPT}."
     exit 1
