@@ -74,7 +74,7 @@ Verify installation:
 
 AI tools look in **their own** directories (for example `~/.gemini/config/skills/`). They do not read your clone path directly. Ilmen connects them in two steps:
 
-1. **Hub symlink:** `./setup.sh` links `~/.config/ai-agents` → your cloned repository (or its `ai-agents-config` root, depending on layout).
+1. **Hub symlink:** `./setup.sh` links `~/.config/ai-agents` → the root of your cloned repository.
 2. **Per-skill symlinks:** `ilmen-linker` creates **one symlink per skill** inside each tool’s skills folder, pointing at `ai-agents-config/skills/<name>/`. The tool directory stays a real folder so locally created skills are not wiped.
 
 Example chain for Antigravity skills:
