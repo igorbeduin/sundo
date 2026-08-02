@@ -138,7 +138,12 @@ def adapter_plain_files(
         filename = f"{rule['name']}.md"
         generated_files.append(filename)
         out_path = target_dir / filename
-        out_path.write_text(_rule_to_markdown(rule), encoding="utf-8")
+        new_content = _rule_to_markdown(rule)
+        # Skip the write when content is unchanged so setup.sh does not bump
+        # mtimes (and, by extension, generate diff noise in tools that watch
+        # this directory) on every run.
+        if not out_path.is_file() or out_path.read_text(encoding="utf-8") != new_content:
+            out_path.write_text(new_content, encoding="utf-8")
 
     manifest = {"version": 1, "generated_files": generated_files}
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
