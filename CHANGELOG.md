@@ -2,6 +2,7 @@
 
 ## [Unreleased] — Post-migration audit remediation
 
+- **Rules:** Promoted three cross-tool preferences from Claude Code's project memory to canonical rules so every tool follows them: `times-in-local-brt`, `drafts-no-colons`, `browser-chrome-devtools-mcp`.
 - **Rule:** Added `ilmen-hub-first`: new skills, cross-tool rules and MCP servers are created in the hub and synced with the linker, never only in one tool's directory; lists what stays out of the hub (project-specific instructions, third-party and tool-managed skills).
 - **Fix (MCP drift):** On 2026-10-21 an Antigravity agent edited `~/.gemini/config/mcp_config.json`, which is a symlink to the generated `.mcp_config.effective.json`, adding `chrome-devtools`. `cloudflare` and `cloudflare-builds` were also removed from the generated file by an unidentified writer. The next full sync would have reverted both. `mcp_config.json` now matches the live set (adds `chrome-devtools`, drops the two Cloudflare servers; `cloudflare-docs` stays), and the regenerated file is identical in content.
 - **Feature (doctor):** `ilmen-doctor.sh` now fails when the generated MCP file differs from `mcp_config.json` deep-merged with `mcp_config.local.json`, naming only the servers involved (never values). Claude Code's reserved `~/.claude/skills/synced/` is no longer flagged, and the warning for unmanaged real skill directories no longer recommends removing them (third-party installs are expected).
