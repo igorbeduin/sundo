@@ -46,6 +46,8 @@ ilmen-scaffold/
         │       └── adapters.py
         ├── ilmen-rules-manager/    # helper for editing rules and re-syncing
         │   └── SKILL.md
+        ├── ilmen-skill-creator/    # forge new Agent Skills / Gem-style packages
+        │   └── SKILL.md
         └── mermaid-diagram-creator/
             └── SKILL.md
 ```
