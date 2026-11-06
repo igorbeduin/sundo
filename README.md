@@ -36,6 +36,7 @@ ilmen-scaffold/
     ├── rules/                      # canonical rules (Markdown + YAML front matter)
     │   ├── ask-question-tool.md
     │   ├── english-rule-skill-bodies.md
+    │   ├── ilmen-hub-first.md
     │   ├── mermaid-diagrams.md
     │   ├── respond-in-portuguese.md
     │   ├── rtk-token-killer.md
