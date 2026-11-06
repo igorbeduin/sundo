@@ -1,15 +1,15 @@
 ---
-name: ilmen-skill-creator
+name: sundo-skill-creator
 description: >-
   Design and forge new Agent Skills (Gemini Gem-style reusable packages) for the
-  Ilmen hub. Use when the user wants to create, draft, improve, or scaffold a
+  Sundo hub. Use when the user wants to create, draft, improve, or scaffold a
   new skill/gem — including interviewing for purpose, writing SKILL.md, optional
-  scripts, and syncing via ilmen-linker.
+  scripts, and syncing via sundo-linker.
 ---
 
-# Ilmen Skill Creator
+# Sundo Skill Creator
 
-This skill describes how to design, write, refine, and remove **Agent Skills** (open `SKILL.md` packages) in the Ilmen hub. Treat a skill like a Gemini Gem: one clear job, trigger-rich discovery text, an executable workflow, and guardrails — not a vague prompt dump.
+This skill describes how to design, write, refine, and remove **Agent Skills** (open `SKILL.md` packages) in the Sundo hub. Treat a skill like a Gemini Gem: one clear job, trigger-rich discovery text, an executable workflow, and guardrails — not a vague prompt dump.
 
 For design depth (Gem mapping, body template, progressive disclosure, optional frontmatter, quality checklist), read [`references/skill-design.md`](references/skill-design.md).
 
@@ -26,21 +26,21 @@ If the repository is checked out locally instead of via the hub symlink, use tha
 After **creating or renaming** a skill directory, sync per-skill symlinks:
 
 ```bash
-~/.config/ai-agents/ai-agents-config/skills/ilmen-linker/scripts/linker.py --only=skills
+~/.config/ai-agents/ai-agents-config/skills/sundo-linker/scripts/linker.py --only=skills
 ```
 
-From a checkout: `python3 ai-agents-config/skills/ilmen-linker/scripts/linker.py --only=skills`.
+From a checkout: `python3 ai-agents-config/skills/sundo-linker/scripts/linker.py --only=skills`.
 
-Then verify with `~/.config/ai-agents/ilmen-doctor.sh` (or `./ilmen-doctor.sh` from the scaffold root).
+Then verify with `~/.config/ai-agents/sundo-doctor.sh` (or `./sundo-doctor.sh` from the scaffold root).
 
 Editing files inside an **existing** skill directory is live through symlinks; no linker pass is required unless the folder name changes.
 
 ## Skills vs rules
 
-| Concept | Role | Ilmen location |
+| Concept | Role | Sundo location |
 | --- | --- | --- |
 | **Skill / Gem** | On-demand specialist; loaded when `description` matches | `skills/<name>/SKILL.md` |
-| **Rule** | Always-on or targeted behavior | `rules/<slug>.md` — use **ilmen-rules-manager** |
+| **Rule** | Always-on or targeted behavior | `rules/<slug>.md` — use **sundo-rules-manager** |
 | **MCP** | Server wiring | `mcp_config.json` — out of scope |
 
 Do not put always-on policy in a skill when a rule fits. Never edit `~/.cursor/skills-cursor/`.
@@ -105,7 +105,7 @@ Show the planned `SKILL.md` (full or preview) and get confirmation when the skil
 2. Write lean `SKILL.md` (`name` matches folder).
 3. Add `references/` and/or `scripts/` when detail or automation warrants it; link them from the workflow.
 4. Run the linker with `--only=skills`.
-5. Run `ilmen-doctor.sh` when available.
+5. Run `sundo-doctor.sh` when available.
 6. Note that tools already pointed at the hub pick up the new symlink; reload the IDE if the skill does not appear.
 
 ### 4. Improve
@@ -116,13 +116,13 @@ Edit only the canonical hub copy. Strengthen `description`, workflow, and mistak
 
 1. Confirm the slug.
 2. Delete the canonical skill directory (not ad-hoc IDE copies).
-3. **Prune stale symlinks manually** in each tool `skills_dir` (for example under `~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`). `ilmen-linker` creates/refreshes links for skills that still exist; it does **not** remove orphans after a delete.
+3. **Prune stale symlinks manually** in each tool `skills_dir` (for example under `~/.gemini/config/skills/`, `~/.claude/skills/`, `~/.agents/skills/`). `sundo-linker` creates/refreshes links for skills that still exist; it does **not** remove orphans after a delete.
 4. Do not delete real (non-symlink) skills that exist only inside a tool directory unless the user explicitly asks.
 
 ## Scope
 
-- **In scope:** create, draft, refine, and remove Agent Skills under Ilmen `ai-agents-config/skills/`; optional local-only folders when the user opts out of the hub; sync via `ilmen-linker`.
-- **Out of scope:** canonical rules (`ilmen-rules-manager`); MCP entries; Cursor built-ins under `~/.cursor/skills-cursor/`; the removed SDD multi-agent lifecycle.
+- **In scope:** create, draft, refine, and remove Agent Skills under Sundo `ai-agents-config/skills/`; optional local-only folders when the user opts out of the hub; sync via `sundo-linker`.
+- **Out of scope:** canonical rules (`sundo-rules-manager`); MCP entries; Cursor built-ins under `~/.cursor/skills-cursor/`; the removed SDD multi-agent lifecycle.
 
 ## Common Mistakes
 

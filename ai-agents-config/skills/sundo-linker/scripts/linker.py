@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync Ilmen canonical skills, rules, and MCP config to local AI tools."""
+"""Sync Sundo canonical skills, rules, and MCP config to local AI tools."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from adapters import (
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 CENTRAL_DIR = SCRIPT_DIR.parent.parent.parent
-ILMEN_CONFIG_PATH = CENTRAL_DIR / "ilmen.config.json"
+SUNDO_CONFIG_PATH = CENTRAL_DIR / "sundo.config.json"
 CENTRAL_MCP_PATH = CENTRAL_DIR / "mcp_config.json"
 # Optional, gitignored, machine-local file. Lets a user keep real secrets
 # (e.g. GITHUB_PERSONAL_ACCESS_TOKEN) out of the git-tracked mcp_config.json
@@ -34,13 +34,13 @@ CENTRAL_MCP_EFFECTIVE_PATH = CENTRAL_DIR / ".mcp_config.effective.json"
 CENTRAL_SKILLS_PATH = CENTRAL_DIR / "skills"
 CENTRAL_RULES_PATH = CENTRAL_DIR / "rules"
 # Deliberately kept outside ~/.config/ai-agents: that path is a symlink managed
-# by Ilmen and (on a machine where the hub points at a git clone) resolves
+# by Sundo and (on a machine where the hub points at a git clone) resolves
 # straight into the repository's working tree. Backups written there would
 # physically live inside the repo (gitignored, but still on disk in a
 # tracked working tree), which is how a plaintext secret ended up sitting in
-# backups/ after a past MCP merge. ~/.ilmen-backups is never part of any
-# Ilmen-managed symlink chain.
-BACKUP_DIR = Path.home() / ".ilmen-backups"
+# backups/ after a past MCP merge. ~/.sundo-backups is never part of any
+# Sundo-managed symlink chain.
+BACKUP_DIR = Path.home() / ".sundo-backups"
 
 
 def expand_path(value: str | None) -> Path | None:
@@ -49,10 +49,10 @@ def expand_path(value: str | None) -> Path | None:
     return Path(value).expanduser()
 
 
-def load_ilmen_config() -> dict:
-    if not ILMEN_CONFIG_PATH.is_file():
-        raise FileNotFoundError(f"Ilmen config not found: {ILMEN_CONFIG_PATH}")
-    with open(ILMEN_CONFIG_PATH, encoding="utf-8") as f:
+def load_sundo_config() -> dict:
+    if not SUNDO_CONFIG_PATH.is_file():
+        raise FileNotFoundError(f"Sundo config not found: {SUNDO_CONFIG_PATH}")
+    with open(SUNDO_CONFIG_PATH, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -258,7 +258,7 @@ def sync_skills(
     if skills_dir.is_symlink():
         print(
             f"  ERROR [{tool_id}]: skills_dir is a legacy whole-directory symlink "
-            f"({skills_dir}). Remove it (uninstall-ilmen.sh) and re-run setup."
+            f"({skills_dir}). Remove it (uninstall-sundo.sh) and re-run setup."
         )
         return 0
 
@@ -322,7 +322,7 @@ def sync_rules(
     if adapter_name == "managed_markdown":
         adapter_managed_markdown(tool_rules, rules_target)
     elif adapter_name == "plain_files":
-        manifest_path = rules_target / ".ilmen-manifest.json"
+        manifest_path = rules_target / ".sundo-manifest.json"
         adapter_plain_files(tool_rules, rules_target, manifest_path)
     elif adapter_name == "cursor_plugin":
         adapter_cursor_plugin(tool_rules, rules_target)
@@ -340,7 +340,7 @@ def run_linker(dry_run: bool = False, only: str | None = None) -> dict[str, dict
     do_mcp = only in (None, "mcp")
 
     setup_central_dirs(dry_run)
-    config = load_ilmen_config()
+    config = load_sundo_config()
     all_rules = load_canonical_rules() if do_rules else []
 
     summary: dict[str, dict[str, int]] = {}
@@ -349,7 +349,7 @@ def run_linker(dry_run: bool = False, only: str | None = None) -> dict[str, dict
 
     for tool_id, tool_cfg in config.get("tools", {}).items():
         if not tool_cfg.get("enabled", True):
-            print(f"[Skip] {tool_id} is disabled in ilmen.config.json.")
+            print(f"[Skip] {tool_id} is disabled in sundo.config.json.")
             continue
 
         base_dir = expand_path(tool_cfg.get("base_dir"))
@@ -419,7 +419,7 @@ def run_linker(dry_run: bool = False, only: str | None = None) -> dict[str, dict
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Sync Ilmen skills, rules, and MCP configuration to local AI tools."
+        description="Sync Sundo skills, rules, and MCP configuration to local AI tools."
     )
     parser.add_argument(
         "--dry-run",
