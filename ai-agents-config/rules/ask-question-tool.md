@@ -8,7 +8,7 @@ globs: []
 
 # Interactive Question Tool Guidelines
 
-Use the interactive question tool (`ask_question` in Antigravity, `AskQuestion` in Cursor) strictly when user input, decisions, or disambiguation are genuinely required.
+Use the interactive question tool (`ask_question` in Antigravity, `AskQuestion` in Cursor, `AskUserQuestion` in Claude Code) strictly when user input, decisions, or disambiguation are genuinely required.
 
 ## When NOT to Use Interactive Questions
 1. **No forced greetings or menus:** DO NOT force greeting menus, service lists, or unsolicited questions when starting a conversation or when greeting the user.
