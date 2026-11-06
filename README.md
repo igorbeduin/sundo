@@ -35,11 +35,14 @@ ilmen-scaffold/
     ├── mcp_config.json             # canonical MCP servers
     ├── rules/                      # canonical rules (Markdown + YAML front matter)
     │   ├── ask-question-tool.md
+    │   ├── browser-chrome-devtools-mcp.md
+    │   ├── drafts-no-colons.md
     │   ├── english-rule-skill-bodies.md
     │   ├── ilmen-hub-first.md
     │   ├── mermaid-diagrams.md
     │   ├── respond-in-portuguese.md
     │   ├── rtk-token-killer.md
+    │   ├── times-in-local-brt.md
     │   └── web-link-validation.md
     └── skills/
         ├── apartamento-502/        # personal: apartment facts via Notion
