@@ -5,11 +5,15 @@ description: >-
   Sargento Wolf, QI 25, Guará II, Brasília/DF) by reading the live Notion page
   "Apartamento", which is the single source of truth, and flags any information
   that is not recorded there so the user can go get it. Also records new facts
-  or documents back into Notion. Use when the user asks about "meu apartamento",
-  "apto 502", "Sargento Wolf", endereço/CEP para entrega, matrícula, escritura,
-  IPTU, TLP, ITBI, inscrição do imóvel, financiamento Caixa, contrato, parcela,
-  amortização, seguro residencial, condomínio, Neoenergia, CAESB, documentos ou
-  tarefas do apartamento, or asks to add/update apartment information.
+  or documents back into Notion. Use when the user asks about the apartment's
+  address, registry deed, property tax, financing, insurance, condo, utilities,
+  documents or tasks, including Portuguese trigger phrases such as
+  "meu apartamento", "apto 502", "Sargento Wolf", "endereço/CEP para entrega",
+  "matrícula", "escritura", "IPTU", "TLP", "ITBI", "inscrição do imóvel",
+  "financiamento Caixa", "contrato", "parcela", "amortização",
+  "seguro residencial", "condomínio", "Neoenergia", "CAESB",
+  "documentos ou tarefas do apartamento", or asks to add/update apartment
+  information.
 ---
 
 # Apartamento 502 (Notion lookup)

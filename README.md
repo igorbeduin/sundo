@@ -35,10 +35,14 @@ ilmen-scaffold/
     ├── mcp_config.json             # canonical MCP servers
     ├── rules/                      # canonical rules (Markdown + YAML front matter)
     │   ├── ask-question-tool.md
-    │   ├── web-link-validation.md
+    │   ├── english-rule-skill-bodies.md
     │   ├── mermaid-diagrams.md
-    │   └── rtk-token-killer.md
+    │   ├── respond-in-portuguese.md
+    │   ├── rtk-token-killer.md
+    │   └── web-link-validation.md
     └── skills/
+        ├── apartamento-502/        # personal: apartment facts via Notion
+        ├── blind-council/          # multi-agent blind council for hard decisions
         ├── ilmen-linker/           # sync engine (skills + MCP + rules)
         │   ├── SKILL.md
         │   └── scripts/
@@ -48,7 +52,9 @@ ilmen-scaffold/
         │   └── SKILL.md
         ├── ilmen-skill-creator/    # forge new Agent Skills / Gem-style packages
         │   └── SKILL.md
-        └── mermaid-diagram-creator/
+        ├── mermaid-diagram-creator/
+        │   └── SKILL.md
+        └── notion-community-solutions/
             └── SKILL.md
 ```
 
@@ -87,6 +93,8 @@ Example chain for Antigravity skills:
 
 MCP files and rendered rules are updated by the linker rather than a single directory symlink.
 
+**Do not edit a tool's MCP file directly.** Each tool's MCP file (for example `~/.gemini/config/mcp_config.json`) is a symlink to the generated `ai-agents-config/.mcp_config.effective.json`. An edit made there, by you, by an agent, or through a tool screen such as Antigravity's "View raw config", lands in the generated file and works until the next MCP sync, which rebuilds it from `mcp_config.json` and silently drops the edit. Put MCP changes in `mcp_config.json` (secrets in `mcp_config.local.json`) and re-sync. `./ilmen-doctor.sh` fails when the generated file has drifted from its sources and names the servers involved.
+
 ---
 
 ## Supported tools
@@ -102,7 +110,7 @@ Distribution targets are defined in `ai-agents-config/ilmen.config.json`. Defaul
 
 Claude Desktop entries exist in config with `enabled: false` until you opt in.
 
-**Cursor skill paths:** Cursor loads user skills from `~/.cursor/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, and `~/.codex/skills/` at the same time. Ilmen sets `"skills_dir": null` for Cursor in `ilmen.config.json` and syncs skills only to `~/.agents/skills/` so each canonical skill appears once in Cursor. This decision is based on Cursor's documented multi-root skill loading; it has **not** been empirically confirmed on this machine (reloading Cursor and visually checking the skills list for duplicates) and no such verification is recorded in this repository.
+**Cursor skill paths:** Cursor loads user skills from `~/.cursor/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, and `~/.codex/skills/` at the same time. Ilmen sets `"skills_dir": null` for Cursor in `ilmen.config.json` so it does not add a third copy under `~/.cursor/skills/`. This does **not** guarantee that each canonical skill appears once: the `codex` entry links every skill into `~/.agents/skills/` and the `claude-code` entry links the same skills into `~/.claude/skills/`, and Cursor reads both. Cursor's docs do not say how it handles duplicate skill names, and no check of Cursor's skills list on this machine is recorded in this repository.
 
 **Do not modify** `~/.cursor/skills-cursor/` — it is Cursor-managed built-in skills and is outside Ilmen.
 
@@ -204,7 +212,7 @@ Rule body in Markdown.
 - **Broken or dangling symlinks:** usually fixed by re-running `./setup.sh` from the current repo path, or `./uninstall-ilmen.sh` followed by `./setup.sh`.
 - **Tool UI overwrote a symlink:** some IDEs replace symlinks with real folders when you create skills in the UI. Re-run the linker; avoid deleting user-created real files—Ilmen only removes symlinks that point into this repository.
 - **Rules out of date:** edit canonical files under `ai-agents-config/rules/` only, then sync again; do not hand-edit generated Cursor plugin files or ILMEN blocks except for content **outside** the managed markers.
-- **MCP server has an empty token / doesn't authenticate:** the tracked `mcp_config.json` intentionally ships secret fields empty. Create `ai-agents-config/mcp_config.local.json` with the real value (see [Adding an MCP server](#adding-an-mcp-server) → Local MCP overrides) and re-run `./setup.sh`. `ilmen-doctor.sh` only checks that the MCP symlink exists, not whether the underlying secret is populated.
+- **MCP server has an empty token / doesn't authenticate:** the tracked `mcp_config.json` intentionally ships secret fields empty. Create `ai-agents-config/mcp_config.local.json` with the real value (see [Adding an MCP server](#adding-an-mcp-server) → Local MCP overrides) and re-run `./setup.sh`. `ilmen-doctor.sh` checks that the MCP symlink exists and that the generated file matches `mcp_config.json` plus the local override, but not whether the secret value itself is valid.
 
 ---
 

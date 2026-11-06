@@ -156,13 +156,18 @@ if [ -f "${ILMEN_CONFIG}" ] && python3 -c "import json; json.load(open('${ILMEN_
                         fi
                     elif [ -d "${entry}" ]; then
                         # Real (non-symlink) directory in the tool's skills_dir.
-                        # This is normal for tool/user-created local skills, but
-                        # if its name doesn't match anything in the central repo
-                        # and it isn't managed by Ilmen, it may be leftover
+                        # This is normal for tool/user-created local skills and
+                        # third-party installs. If its name doesn't match anything
+                        # in the central repo, it may also be leftover
                         # pre-migration content duplicating a renamed/consolidated
                         # canonical skill (warn only; never auto-delete).
+                        # Claude Code reserves synced/ (claude.ai skills) in
+                        # ~/.claude/skills; never flag it.
+                        if [ "${tool_id}" = "claude-code" ] && [ "${base}" = "synced" ]; then
+                            continue
+                        fi
                         if [ -z "${REPO_SKILLS[${base}]+x}" ]; then
-                            warn "[${tool_id}] Orphan real skill directory (not a symlink, no matching skill in repo): ${entry} — consider removing."
+                            warn "[${tool_id}] Real skill directory not managed by Ilmen (OK unless it duplicates a repo skill): ${entry}"
                         fi
                     fi
                 done
@@ -309,6 +314,63 @@ for tool_id, t in cfg.get("tools", {}).items():
     )
 PY
 )
+fi
+
+# --- MCP content drift ---
+# Tool MCP files are symlinks to the generated effective file, so a tool UI or
+# agent editing its MCP file writes straight into it. The next sync rebuilds it
+# from mcp_config.json + mcp_config.local.json and silently drops those edits.
+if [ -f "${CENTRAL_MCP_EFFECTIVE}" ]; then
+    drift="$(python3 - <<PY
+import json
+from pathlib import Path
+
+def deep_merge(base, override):
+    # Same semantics as linker.py deep_merge.
+    result = dict(base)
+    for key, value in override.items():
+        if key in result and isinstance(result[key], dict) and isinstance(value, dict):
+            result[key] = deep_merge(result[key], value)
+        else:
+            result[key] = value
+    return result
+
+try:
+    expected = json.loads(Path("${CENTRAL_MCP}").read_text())
+    local = Path("${CONFIG_DIR}/mcp_config.local.json")
+    if local.is_file():
+        expected = deep_merge(expected, json.loads(local.read_text()))
+    actual = json.loads(Path("${CENTRAL_MCP_EFFECTIVE}").read_text())
+except Exception:
+    print("invalid")
+    raise SystemExit(0)
+
+if expected == actual:
+    print("ok")
+else:
+    # Server names only; never print values (they may hold secrets).
+    exp = expected.get("mcpServers", {})
+    act = actual.get("mcpServers", {})
+    parts = []
+    added = sorted(set(act) - set(exp))
+    removed = sorted(set(exp) - set(act))
+    changed = sorted(k for k in set(exp) & set(act) if exp[k] != act[k])
+    if added:
+        parts.append("only in effective: " + ", ".join(added))
+    if removed:
+        parts.append("missing from effective: " + ", ".join(removed))
+    if changed:
+        parts.append("differs: " + ", ".join(changed))
+    print("drift:" + ("; ".join(parts) or "top-level keys differ"))
+PY
+)"
+    if [ "${drift}" = "ok" ]; then
+        ok "[MCP] Effective config matches mcp_config.json + local override."
+    elif [[ "${drift}" == drift:* ]]; then
+        fail "[MCP] Effective config drifted from mcp_config.json (${drift#drift:}). A tool or agent likely edited its MCP file through the symlink; copy the change into mcp_config.json before the next sync, or it will be lost."
+    else
+        fail "[MCP] Could not parse mcp_config.json, mcp_config.local.json or $(basename "${CENTRAL_MCP_EFFECTIVE}")."
+    fi
 fi
 
 # --- Linker script ---
