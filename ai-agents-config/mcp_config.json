@@ -9,6 +9,24 @@
       "env": {
         "GITHUB_PERSONAL_ACCESS_TOKEN": ""
       }
+    },
+    "notion": {
+      "url": "https://mcp.notion.com/mcp"
+    },
+    "cloudflare": {
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "cloudflare-docs": {
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    "cloudflare-builds": {
+      "url": "https://builds.mcp.cloudflare.com/mcp"
+    },
+    "freecad": {
+      "command": "/home/igorbeduin/.local/bin/uvx",
+      "args": [
+        "freecad-mcp"
+      ]
     }
   }
 }

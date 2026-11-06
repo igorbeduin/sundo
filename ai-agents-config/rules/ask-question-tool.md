@@ -1,17 +1,25 @@
 ---
 name: ask-question-tool
-description: Use the agent's interactive question tool for all user input; never ask in plain message text.
+description: Use the interactive question tool only when genuine user decisions or inputs are needed; never ask in plain text, never close a turn with open questions after a recommendation, and never force unnecessary prompts.
 always_apply: true
 targets: [antigravity, cursor, claude-code, codex]
 globs: []
 ---
 
-# Mandatory Use of the Interactive Question Tool
+# Interactive Question Tool Guidelines
 
-Whenever you need clarifications, user preferences, architecture decisions, confirmations, or any user input or response:
+Use the interactive question tool (`ask_question` in Antigravity, `AskQuestion` in Cursor) strictly when user input, decisions, or disambiguation are genuinely required.
 
-1. **NEVER ask questions directly in the body of a text message** expecting the user to reply by typing manually or quoting excerpts. This includes open-ended questions and initial greetings (e.g. "How can I help you").
-2. **ALWAYS USE the agent's interactive question tool** (`ask_question` in Antigravity, `AskQuestion` in Cursor) to present options and/or questions interactively. If the greeting has no context, present a menu of your services through the tool.
-3. **Stop option ("Do nothing")**: In EVERY call to the interactive question tool, ALWAYS include an explicit exit/stop option (e.g. `"Do nothing / Wait for new instructions"`). If the user selects that option, the agent must **STOP IMMEDIATELY**, end tool calls, and wait passively for new instructions.
-4. Craft questions with clear multiple-choice options (when applicable) and enable quick answers through the interface's interactive component.
-5. This rule applies to every prompt, every task, every initial greeting, and every execution **WITH NO EXCEPTIONS WHATSOEVER**. If you end a message with a question mark in plain text soliciting action, you have violated this rule severely.
+## When NOT to Use Interactive Questions
+1. **No forced greetings or menus:** DO NOT force greeting menus, service lists, or unsolicited questions when starting a conversation or when greeting the user.
+2. **Self-contained tasks and informational responses:** If the user's instructions are clear, or when providing purely informational answers, status updates, or task completions, proceed directly without forcing interactive questions.
+3. **Normal day-to-day conversation:** Do not disrupt regular conversation flow unless explicit user input or branching decisions are truly needed.
+
+## When Genuine Input or Decisions Are Required
+When you genuinely require clarifications, architectural decisions, branching path choices, confirmations, or approvals where manual typing would be burdensome:
+
+1. **NEVER ask in plain text:** Do NOT ask questions directly in the text body expecting the user to type out manual responses or quote options. Forbidden closings include "Want me to…?", "Which do you prefer?", "Tell me if…", or listing numbered decisions for the user to answer in chat.
+2. **ALWAYS use the interactive question tool:** Present options and questions through the interactive question tool with clear, actionable multiple-choice options.
+3. **After a recommendation, still ask via the tool:** If you recommend a default but still need the user to choose scope, target, format, or next step before acting, end the turn with the interactive question tool—not with an open text question.
+4. **Batch related decisions:** When several choices are required before proceeding, put them in one interactive question invocation (multiple questions/options). Do not mix a partial interactive prompt with leftover plain-text questions in the same turn.
+5. **Mandatory stop option ("Do nothing"):** In EVERY invocation of the interactive question tool, ALWAYS include an explicit exit/stop option (e.g. `"Do nothing / Wait for new instructions"`). If the user selects that option, the agent must **STOP IMMEDIATELY**, terminate pending actions, and wait passively for instructions.
