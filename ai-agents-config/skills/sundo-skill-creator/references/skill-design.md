@@ -60,7 +60,7 @@ Avoid first person (“I help…”) and vague lines (“Helps with coding”).
 | `paths` | Skill should surface only while working on matching globs |
 | `disable-model-invocation: true` | Manual `/skill-name` only; do not auto-select from context |
 
-Do not require Cursor-only fields for hub-wide Ilmen skills unless the user asks for them.
+Do not require Cursor-only fields for hub-wide Sundo skills unless the user asks for them.
 
 ## Quality checklist
 
@@ -69,7 +69,7 @@ Do not require Cursor-only fields for hub-wide Ilmen skills unless the user asks
 - [ ] Overview states non-goals / out of scope
 - [ ] Workflow is numbered and executable
 - [ ] Heavy detail lives in `references/` or `scripts/`, not a bloated `SKILL.md`
-- [ ] Paths use Ilmen canonical locations (no hardcoded `/home/<user>/…`)
+- [ ] Paths use Sundo canonical locations (no hardcoded `/home/<user>/…`)
 - [ ] Always-on policy was routed to a **rule** instead when appropriate
 - [ ] Linker run after **new** or **renamed** skill directory
 - [ ] After **delete**, stale tool symlinks were removed (linker does not prune them)

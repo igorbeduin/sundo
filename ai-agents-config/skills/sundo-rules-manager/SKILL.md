@@ -1,15 +1,15 @@
 ---
-name: ilmen-rules-manager
+name: sundo-rules-manager
 description: >-
-  Manage shared behavioral rules and guidelines stored in the Ilmen canonical
+  Manage shared behavioral rules and guidelines stored in the Sundo canonical
   rules directory, and sync them to supported IDEs (Cursor, Antigravity, Claude,
-  Codex) via the ilmen-linker. Use when the user asks to list, add, edit, or
+  Codex) via the sundo-linker. Use when the user asks to list, add, edit, or
   remove global or shared agent rules.
 ---
 
-# Ilmen Rules Manager
+# Sundo Rules Manager
 
-This skill describes how to inspect, create, update, and remove **canonical rules** that Ilmen distributes across AI tools.
+This skill describes how to inspect, create, update, and remove **canonical rules** that Sundo distributes across AI tools.
 
 ## Canonical rules source
 
@@ -19,13 +19,13 @@ All shared rules live as Markdown files under:
 
 Each file is the source of truth for one rule (typically `<slug>.md`). Do not hardcode IDE-specific paths when editing rules; change files in this directory only.
 
-After any change to canonical rules (or when the user asks to refresh IDE copies), run the Ilmen sync:
+After any change to canonical rules (or when the user asks to refresh IDE copies), run the Sundo sync:
 
 ```bash
-~/.config/ai-agents/ai-agents-config/skills/ilmen-linker/scripts/linker.py
+~/.config/ai-agents/ai-agents-config/skills/sundo-linker/scripts/linker.py
 ```
 
-If the repository is checked out locally instead of installed under `~/.config/ai-agents/`, run the linker from that checkout (for example `python3 ai-agents-config/skills/ilmen-linker/scripts/linker.py` from the Ilmen scaffold root).
+If the repository is checked out locally instead of installed under `~/.config/ai-agents/`, run the linker from that checkout (for example `python3 ai-agents-config/skills/sundo-linker/scripts/linker.py` from the Sundo scaffold root).
 
 ## Operations
 
@@ -54,6 +54,6 @@ If the repository is checked out locally instead of installed under `~/.config/a
 
 ## Scope
 
-- **In scope:** canonical rules under `ai-agents-config/rules/`, and triggering sync via `ilmen-linker`.
+- **In scope:** canonical rules under `ai-agents-config/rules/`, and triggering sync via `sundo-linker`.
 - **Out of scope:** Cursor built-in skills under `~/.cursor/skills-cursor/` (managed by Cursor; never write there).
-- **Skills:** Custom skills remain under `~/.config/ai-agents/ai-agents-config/skills/`; use `ilmen-linker` to sync skills and MCP config, not this skill alone.
+- **Skills:** Custom skills remain under `~/.config/ai-agents/ai-agents-config/skills/`; use `sundo-linker` to sync skills and MCP config, not this skill alone.

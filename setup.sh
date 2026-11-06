@@ -9,7 +9,7 @@ REPO_DIR="${SCRIPT_DIR}"
 TARGET_DIR="${HOME}/.config/ai-agents"
 BACKUP_DIR="${HOME}/.config/ai-agents.backup.$(date +%Y%m%d_%H%M%S)"
 
-echo "=== Ilmen — AI Rules & Skills Hub Setup ==="
+echo "=== Sundo — AI Rules & Skills Hub Setup ==="
 echo "Repository Directory: ${REPO_DIR}"
 echo "Target Configuration Directory: ${TARGET_DIR}"
 
@@ -42,8 +42,8 @@ if [ ! -e "${TARGET_DIR}" ] && [ ! -L "${TARGET_DIR}" ]; then
     echo "✔ Central config directory symlinked."
 fi
 
-# 4. Make ilmen-linker Python scripts executable, then run the linker
-LINKER_SCRIPTS_DIR="${REPO_DIR}/ai-agents-config/skills/ilmen-linker/scripts"
+# 4. Make sundo-linker Python scripts executable, then run the linker
+LINKER_SCRIPTS_DIR="${REPO_DIR}/ai-agents-config/skills/sundo-linker/scripts"
 LINKER_SCRIPT="${LINKER_SCRIPTS_DIR}/linker.py"
 
 if [ -d "${LINKER_SCRIPTS_DIR}" ]; then
@@ -55,9 +55,9 @@ if [ -d "${LINKER_SCRIPTS_DIR}" ]; then
 fi
 
 if [ -f "${LINKER_SCRIPT}" ]; then
-    echo "Running ilmen-linker to propagate configuration..."
+    echo "Running sundo-linker to propagate configuration..."
     python3 "${LINKER_SCRIPT}"
-    echo "✔ ilmen-linker finished successfully."
+    echo "✔ sundo-linker finished successfully."
 else
     echo "❌ Error: Linker script not found at ${LINKER_SCRIPT}."
     exit 1

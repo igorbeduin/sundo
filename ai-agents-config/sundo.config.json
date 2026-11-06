@@ -14,7 +14,7 @@
       "skills_dir": null,
       "mcp_file": "~/.cursor/mcp.json",
       "rules_adapter": "cursor_plugin",
-      "rules_target": "~/.cursor/plugins/local/ilmen-rules"
+      "rules_target": "~/.cursor/plugins/local/sundo-rules"
     },
     "claude-code": {
       "enabled": true,
