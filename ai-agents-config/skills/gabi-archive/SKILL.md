@@ -43,7 +43,7 @@ comments are in Portuguese too (identifiers in English).
 | Agent run playbooks | `.claude/commands/work-next-issue.md` (remote), `work-next-issue-local.md`, `publicar-lote.md` |
 | Architecture decisions | `docs/architecture/` (ADRs 001-016; 016 = security invariants) |
 | Deploy topology, URLs, secrets | `docs/deploy/README.md` |
-| Issue graph dashboard + agent clock | trama (`igorbeduin/trama`, `~/Coding/trama`, Worker `trama.beduinigor.workers.dev`, tab "Agente") |
+| Issue graph dashboard + agent clock | trama (`igorbeduin/trama`, `~/Coding/trama`, Worker `trama.beduinigor.workers.dev`, tab "Agente"); load the `trama` skill when the work touches it |
 | Production site | `gabi-archive.beduinigor.workers.dev` (the old `gabi-archive.pages.dev` serves a stale build; never judge regressions there, see #82) |
 
 ## Workflow
