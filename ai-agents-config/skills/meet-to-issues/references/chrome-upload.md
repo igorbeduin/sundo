@@ -4,8 +4,8 @@ GitHub has no API for issue attachments. The skill uses the owner's logged-in
 Chrome through the `chrome-devtools` MCP. Load the tools first with
 ToolSearch: `select:mcp__chrome-devtools__list_pages,mcp__chrome-devtools__new_page,mcp__chrome-devtools__navigate_page,mcp__chrome-devtools__take_snapshot,mcp__chrome-devtools__upload_file,mcp__chrome-devtools__evaluate_script,mcp__chrome-devtools__close_page`.
 
-1. Use the run's dedicated tab (opened in preflight). Navigate it to
-   `https://github.com/igorbeduin/gabi.archive/issues/N`. Before each action,
+1. Use the run's dedicated tab for this repo (opened in preflight; one tab per
+   repo). Navigate it to `https://github.com/<repo>/issues/N`. Before each action,
    confirm the tab's URL is that issue.
 2. Find the comment box: `evaluate_script` scrolls to the "Add a comment"
    heading; then `take_snapshot` (save to a file and grep) and find
@@ -50,17 +50,17 @@ ToolSearch: `select:mcp__chrome-devtools__list_pages,mcp__chrome-devtools__new_p
    ```bash
    python3 -I <skill-dir>/scripts/fill_images.py body.md body-final.md \
      '[["01:10, página Archive, mouse no canto inferior direito:", "<url>", 848, 690, "<alt>"]]'
-   gh api -X PATCH repos/igorbeduin/gabi.archive/issues/N -F body=@body-final.md
+   gh api -X PATCH repos/<repo>/issues/N -F body=@body-final.md
    ```
 
    The script refuses a body without exactly one placeholder or without the
    `src=` marker.
-7. At the end of the run, close the dedicated tab.
+7. At the end of the run, close the dedicated tabs.
 
 Facts: the attachment URL returns 404 without auth and 200 with
 `Authorization: token $(gh auth token)`, so agents with the token can fetch the
 images. Uploaded files that end up unused stay on GitHub, unlinked.
 
-Failure signals: title without `igorbeduin/gabi.archive` (logged out), the
+Failure signals: title without `<repo>` (logged out), the
 upload button missing from the snapshot, no `user-attachments` URL after 30 s,
 or the MCP not responding.

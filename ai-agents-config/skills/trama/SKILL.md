@@ -95,6 +95,7 @@ gh api 'repos/igorbeduin/trama/issues?labels=agent-lote&state=open'      --jq '.
 | One specific issue, interactively | `docs/agents/fluxo-de-desenvolvimento.md`: worktree, test that fails without the fix, code review + security review by fresh subagents pinned to the reviewed sha (`agent:risk`, `agent:checks`, `agent:quality`), PR with `Closes #N`, squash-merge yourself when CI is green, check `main` CI, delete worktree and branch. |
 | Triage / unblock issues | Per issue: plain-language summary, code check, decision via the question tool; record the decision in the issue at once. The owner can also triage in the trama Triagem tab. |
 | Framework / process change | Decisions live in #141 (ADR 010), not in sibling issues. Do not involve `igorbeduin/sundo` in the framework design (owner decision in #141). |
+| A Meet recording to issues, or a meeting to index | Use the `meet-to-issues` skill (its project profile `references/projects/trama.md` is the copy it reads). Meetings are indexed in the Notion database "Reuniões de projeto" (Dashboard → Projetos). |
 | "publicar" | Only on that explicit order in this chat: `.claude/commands/publicar-lote.md`. |
 | A hard decision or "conselho" | Use the `blind-council` skill. |
 | Several trama/gabi chats at once | Act as coordinator: `ListAgents`, transcripts in `~/.claude/projects/*/`, `SendMessage` with self-contained briefs. Plan, priority and `.github/workflows/` questions from worker sessions go to the coordinator; publishing, tokens/secrets and invariant changes go to the owner. |

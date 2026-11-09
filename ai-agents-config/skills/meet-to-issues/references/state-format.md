@@ -6,8 +6,12 @@ Write it before every GitHub write and right after it.
 
 ```json
 {
+  "schema": 2,
+  "mode": "issues | index_only",
   "doc_id": "1bfUVYig…",
-  "meeting": {"code": "npj-gcyn-vgo", "date": "2026-11-06T14:32-03:00", "folder": "npj-gcyn-vgo - 2026/11/06 14:32 GMT-03:00"},
+  "meeting": {"code": "npj-gcyn-vgo", "date": "2026-11-06T14:32-03:00", "folder": "npj-gcyn-vgo - 2026/11/06 14:32 GMT-03:00", "folder_id": "1mShj0gO…"},
+  "project": {"slugs": ["gabi-archive"], "confirmed_by": "owner | argument | legacy", "evidence": ["falas: 'contato', 'site da Gabi'"], "decision": "issues | index_only | none"},
+  "notion": {"page_id": "41329160-…", "synced_at": "2026-11-09", "pending": false},
   "status": "waiting | extracting | frames | creating | linking | done",
   "transcript": {"shape": "tab | separate", "end": 286, "offset": 0, "uncovered": []},
   "video": {"source": "rclone | local", "path": "…/video/…", "duration": 286.3},
@@ -16,6 +20,7 @@ Write it before every GitHub write and right after it.
   "items": [
     {
       "id": "1bfUVYig…@149",
+      "repo": "igorbeduin/gabi.archive",
       "title": "fix: …",
       "type": "bug",
       "speaker": "Igor Beduin",
@@ -46,3 +51,17 @@ Rules:
   becomes `created` (crash after create). An item in state with an issue number
   that no longer exists or was closed by the owner as not planned becomes
   `deleted_by_owner: true` and is never re-created.
+- **Schema 2 (2026-11-09, multi-project):** `project`, `notion`, `mode`,
+  `meeting.folder_id` and per-item `repo` were added. An item without `repo`
+  inherits the only slug in `project.slugs`; with several slugs, every item must
+  carry its own `repo`.
+- **Legacy rule:** a state without `project` (any schema) is gabi.archive,
+  board 1 (`confirmed_by: legacy`), because the v1 skill could target nothing
+  else. On the first v2 write (including an index-only backfill), write
+  `schema: 2`, `project {slugs:["gabi-archive"], confirmed_by:"legacy"}` and
+  `repo` on every item, before anything else. Never ask the owner about a
+  legacy state.
+- `project.decision: "none"` (owner chose not to associate the meeting) means
+  nothing is written to GitHub or Notion and the run is not asked again.
+- A meeting without transcript has no `doc_id`; its run directory and state use
+  the Drive folder id instead.

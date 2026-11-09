@@ -92,7 +92,7 @@ gh api 'repos/igorbeduin/gabi.archive/issues?labels=needs-triage&state=open'    
 | One specific issue, interactively | `AGENTS.md` "Como executar uma issue": worktree, test that fails without the fix, code review + security review by fresh subagents, PR "Por quê / O que muda / Validação" + `Closes #N`, squash-merge yourself when CI is green, check `main` CI, remove the worktree. Invariant changes (ADR 016) are merged by the owner, not by you. |
 | Triage / "me entreviste" / unblock issues | Per issue: plain-language summary first, then code verification, then the decision via the question tool. Write each decision into the issue (body or comment) immediately. |
 | File an issue | Self-contained (problem, acceptance, decisions, deps, file paths, what not to do). Labels per `triage-labels.md`; add to Project 1 with `gh project item-add 1 --owner igorbeduin --url <url>`. `ready-for-human` needs the `<!-- notify -->` block. |
-| A Meet recording to issues | Use the `meet-to-issues` skill. |
+| A Meet recording to issues, or a meeting to index | Use the `meet-to-issues` skill (its project profile `references/projects/gabi-archive.md` is the copy it reads). Meetings are indexed in the Notion database "Reuniões de projeto" (Dashboard → Projetos). |
 | "publicar" | Only on that explicit order in this chat: `.claude/commands/publicar-lote.md`. |
 | A hard decision or "conselho" | Use the `blind-council` skill. |
 | Several gabi chats at once | Act as coordinator: find them with `ListAgents` and transcripts in `~/.claude/projects/*/`, brief each with `SendMessage` so they do not collide (worktrees, `agent-wip`, order). |
