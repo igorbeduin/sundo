@@ -21,6 +21,7 @@ local_reference_paths:
   - ~/.var/app/org.telegram.desktop/data/TelegramDesktop/tdata/temp_data/   # Gabi's portfolio PDF ("portfoliodigital 2.pdf"; contact card "Let's talk!" = page 16)
   - ~/Downloads/
 confirm: always
+legacy_default: true             # run states from before 2026-11-09 have no project field and belong here
 ---
 
 # gabi.archive
@@ -44,6 +45,9 @@ Gabi's digital portfolio (public site + media admin). Context skill:
   deleted in #82). A "regression" seen there is not evidence of a bug in
   production; check `gabi-archive.beduinigor.workers.dev` before filing, and
   comment on #82 instead (done on 2026-11-06 for the vanished prancheta).
+- **Legacy runs:** the skill served only gabi.archive until 2026-11-09, so a
+  run state without a `project` field belongs to this project
+  (`legacy_default: true`). The two runs of 2026-11-06 were already migrated.
 - **Vocabulary:** use the repo's `CONTEXT.md` terms (prancheta, bandeja, peça,
   Acervo, Showcase, halo…). Known mishearings: "relo" → halo, "faturas" →
   features, "pênndice" → referências.

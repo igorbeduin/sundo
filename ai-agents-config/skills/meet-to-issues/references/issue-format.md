@@ -3,7 +3,7 @@
 The repo's own rules win: re-read `docs/agents/issue-tracker.md`,
 `docs/agents/triage-labels.md` and `.github/ISSUE_TEMPLATE/*.yml` of the
 target repo on every run (they also say how to create issues: `gh issue create`
-in gabi.archive, REST in trama). This file only fixes what the skill adds.
+or REST). This file only fixes what the skill adds.
 `<repo>` and `<board>` come from the project profile
 (`references/projects/<slug>.md`); every command names the repo explicitly.
 
@@ -13,7 +13,7 @@ in gabi.archive, REST in trama). This file only fixes what the skill adds.
 <!-- meet-to-issues src=<docId> item=<docId>@<seconds> -->
 ## Contexto
 <what is wrong / wanted, in the repo's CONTEXT.md terms>
-<the profile's speaker label, e.g. "Pedido da Gabi.", when a known non-owner speaker made the request>
+<the profile's speaker label (profile `speakers`), when a known non-owner speaker made the request>
 
 <profile quote_line> (Meet, <dd/mm/aaaa>, <mm:ss>–<mm:ss>):
 
@@ -73,10 +73,10 @@ The issues listing also returns PRs; ignore items with `pull_request`.
 ## Create, board, update
 
 ```bash
-# gabi.archive style
+# when the repo's issue-tracker.md uses gh issue create
 url=$(gh issue create --repo <repo> --title "…" --body-file body.md \
   --label needs-triage --label bug)
-# trama style (REST, as its issue-tracker.md prescribes)
+# when the repo's issue-tracker.md prescribes REST creation
 url=$(gh api -X POST repos/<repo>/issues -f title="…" -F body=@body.md \
   -f 'labels[]=needs-triage' -f 'labels[]=bug' --jq .html_url)
 gh project item-add <board> --owner igorbeduin --url "$url"   # gh 2.63: no --project flag
