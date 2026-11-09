@@ -13,7 +13,7 @@ PLACEHOLDER = "<!-- meet-to-issues:images -->"
 MARKER = "meet-to-issues src="
 
 src, dst, items = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
-lines = ["**Quadros da gravação** (vídeo 720p, recortado na área do site):", ""]
+lines = ["**Quadros da gravação** (vídeo 720p, recortado na tela compartilhada):", ""]
 for caption, url, width, height, alt in items:
     lines += [caption, "", f'<img width="{width}" height="{height}" alt="{alt}" src="{url}" />', ""]
 body = open(src, encoding="utf-8").read()

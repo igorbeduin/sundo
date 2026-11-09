@@ -40,3 +40,18 @@ To switch to an own client_id (one-time, ~15 min), follow rclone's guide
    `rclone config create gdrive-ro drive client_id=… client_secret=… scope=drive.readonly`,
    authorize it in the browser, and replace `gdrive:` with `gdrive-ro:` in the
    skill.
+
+## Notion index (one-time, done on 2026-11-09)
+
+The database "Reuniões de projeto" exists (ids and schema in
+`notion-index.md`), inside the "Projetos" toggle of the owner's Dashboard page.
+Notion does not allow a database directly inside a toggle heading block through
+the API: create it on the Dashboard page and move its tag into the toggle with
+`update_content`. Recreate only with the owner's OK.
+
+## Adding a project
+
+Follow the checklist in `projects/_template.md` (profile file, Notion option and
+view, hub PR, sundo-doctor). During a run, the "nenhum destes / criar projeto
+novo" option of the identification question walks the owner through the same
+steps (`identify-project.md`).
