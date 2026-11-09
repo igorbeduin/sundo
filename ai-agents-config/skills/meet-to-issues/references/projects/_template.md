@@ -13,10 +13,11 @@ hosts_weak:                      # github.com/<repo> and localhost ports (can co
   - github.com/igorbeduin/example
   - localhost:5173
 aliases: ["example", "nome falado do projeto"]   # spoken names and product words
-speakers: {}                     # known non-owner speakers, e.g. {Gabi: "Pedido da Gabi."}
+speakers: {}                     # known non-owner speakers, e.g. {Nome: "Pedido de Nome."}
 quote_line: "Pedido na gravação de revisão do projeto"
 local_reference_paths: []        # where owner-machine references usually live
 confirm: always                  # always | on_doubt (on_doubt only by owner decision)
+legacy_default: false            # true only for the project that owns pre-multi-project states (one profile at most)
 ---
 
 # <name>

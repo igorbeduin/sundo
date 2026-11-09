@@ -16,6 +16,7 @@ speakers: {}
 quote_line: "Pedido na gravação de revisão da trama"
 local_reference_paths: []
 confirm: always
+legacy_default: false
 ---
 
 # trama

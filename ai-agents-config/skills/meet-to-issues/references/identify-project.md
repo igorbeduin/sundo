@@ -8,9 +8,10 @@ recording.
 
 Checked in this order; the first that applies decides:
 
-1. `state.json` has `project` (resume). If a v1 state (no `project`) is found,
-   it is legacy gabi.archive: write `project {slugs:[gabi-archive],
-   confirmed_by: legacy}` and `repo` on every item before anything else.
+1. `state.json` has `project` (resume). A state without `project` predates the
+   multi-project skill: it belongs to the profile with `legacy_default: true`.
+   Write `project {slugs:[<that slug>], confirmed_by: legacy}` and `repo` on
+   every item before anything else. Never ask the owner about it.
 2. `src=<docId>` markers already exist on GitHub: they must all be in one
    registered repo, equal to the state's. Markers in a different repo → stop
    and ask the owner.
@@ -28,15 +29,16 @@ Collect, per candidate project in `references/projects/`:
 - meeting title and Gemini notes (weak: whoever creates the meeting picks the
   title).
 
-Never evidence: issue numbers or titles mentioned or shown on screen (trama
-renders gabi.archive issues).
+Never evidence: issue numbers or titles mentioned or shown on screen (an app
+can render another project's issues; concrete cases are in the profiles'
+"Project-only rules").
 
 ## The question (always, unless phase A decided)
 
 One `AskUserQuestion` call, in Portuguese. Text written before the tool is often
 hidden from the owner, so the evidence goes **inside** the question and option
-descriptions, e.g. "Falas: 'colagens', 'prancheta' (00:03, 00:57); título:
-'…'". Options:
+descriptions, e.g. "Falas: '<alias>', '<termo do CONTEXT.md>' (00:03, 00:57);
+título: '…'". Options:
 
 1. `<recommended project> (recomendado)` with its evidence;
 2. each other registered project;

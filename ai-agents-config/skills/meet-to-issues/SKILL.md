@@ -2,8 +2,8 @@
 name: meet-to-issues
 description: >-
   Turns a recorded Google Meet walkthrough (shared screen + voice) of one of the
-  owner's projects (registered in references/projects/: gabi.archive, trama, or
-  a project created on the spot) into self-contained GitHub issues in that
+  owner's projects (registered in references/projects/, or a project created on
+  the spot) into self-contained GitHub issues in that
   project's repo, each grounded in a transcript quote and illustrated with
   frames cropped from the recording and attached natively through Chrome, and
   indexes every project meeting in the Notion database "Reuniões de projeto"
@@ -12,7 +12,7 @@ description: >-
   owner before any write. Idempotent and resumable. Use when the user runs
   /meet-to-issues, or asks to "criar issues da gravação", "transformar a call
   em issues", "processar a gravação do Meet", "issues a partir do vídeo",
-  "gravação da trama", "gravação do gabi", "indexar a reunião no Notion",
+  "gravação de um projeto", "indexar a reunião no Notion",
   "registrar a reunião", "reindexar as gravações", or turn a Meet recording,
   transcript or walkthrough into issues or a Notion index entry.
 ---
@@ -22,7 +22,7 @@ description: >-
 ## Overview
 
 One command turns a Meet recording in which the owner (sometimes with a
-client, e.g. Gabi) walks through a project and says what to change into GitHub
+client) walks through a project and says what to change into GitHub
 issues, created directly with `needs-triage`, and into one page of the Notion
 index of project meetings. The owner's triage is the review step.
 
@@ -76,7 +76,7 @@ Portuguese.
 /meet-to-issues npj-gcyn-vgo           # meeting code
 /meet-to-issues <Drive folder or doc URL>
 /meet-to-issues ~/Downloads/call.mp4   # local video (doc still read from Drive)
-/meet-to-issues --project trama <code> # project named up front (still guarded)
+/meet-to-issues --project <slug> <code> # project named up front (still guarded)
 /meet-to-issues --index-only <code>    # Notion only: no video, no GitHub writes
 /meet-to-issues --index-only --all     # backfill every run in ~/.cache/meet-to-issues/runs/
 ```
@@ -147,7 +147,7 @@ step 12 (index-only path).
    stale. Read the clone as is; never pull, switch branches or edit it.
 3. Read the conventions **now, from the repo** (never from memory):
    `AGENTS.md`, `docs/agents/issue-tracker.md` (it wins on how to create and
-   list issues; trama prescribes REST creation), `docs/agents/triage-labels.md`,
+   list issues, e.g. `gh issue create` or REST), `docs/agents/triage-labels.md`,
    `CONTEXT.md`, `.github/ISSUE_TEMPLATE/*.yml`.
 4. Chrome: open `https://github.com/<repo>/issues` in a **new dedicated tab**
    (background); the title must contain `<repo>` (private repo, so this proves
@@ -180,7 +180,7 @@ images first (step 11).
    - Merge repeats (keep all timestamps); a later correction or retraction wins.
    - Ignore off-topic talk and thinking aloud. A known non-owner speaker
      (profile `speakers`) merely agreeing is not a request; a request they make
-     gets the profile's label (e.g. "Pedido da Gabi."), otherwise "Pedido de
+     gets the profile's label (profile `speakers`), otherwise "Pedido de
      <nome>.".
    - Keep the original quote. Fix a misrecognized word only when a frame or the
      project's vocabulary (`CONTEXT.md`, component and route names via `rg` in
@@ -299,7 +299,8 @@ everything and say what remains. Close the dedicated tabs.
 
 1. Writing to any repo or to Notion before the owner confirmed the project.
 2. Treating issue numbers, titles or `github.com/<repo>` pages on screen as
-   project evidence (trama shows gabi.archive issues and links).
+   project evidence (an app can show another project's issues and links; the
+   concrete cases are in the project profiles).
 3. A `gh` call without an explicit repo (it falls back to the cwd's repo).
 4. Writing an issue from the Gemini summary alone (it paraphrases; quotes come
    from the transcript).

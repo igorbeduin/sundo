@@ -11,8 +11,8 @@ to Notion.
 - Data source: `collection://7a5200b3-6a08-4703-b42c-f61ebc1dcf8c`
 - Placed inside the "Projetos" toggle of the owner's page "Dashboard"
   (`39c2916085e1801e9f31db71c719f054`), next to "Ideias".
-- Views: default table, plus one filtered view per project ("gabi.archive",
-  "trama"), sorted by Data descending. Add a view when a project is added
+- Views: default table, plus one filtered view per registered project (named
+  after the profile `name`), sorted by Data descending. Add a view when a project is added
   (`notion-create-view`, `FILTER "Projeto" = "<name>"; SORT BY "Data" DESC`).
 
 If the database is missing (fetch fails), search Notion for "Reuniões de
