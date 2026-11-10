@@ -29,6 +29,15 @@
         "chrome-devtools-mcp@latest",
         "--autoConnect"
       ]
+    },
+    "blender": {
+      "command": "/home/igorbeduin/.local/bin/uvx",
+      "args": [
+        "mcp-for-blender@2.2.7"
+      ],
+      "env": {
+        "DISABLE_TELEMETRY": "true"
+      }
     }
   }
 }
