@@ -134,7 +134,8 @@ this skill comes from them yet.
 - Frida Ramstedt, *The Interior Design Handbook* (best fit for a
   non-professional).
 - Ellen S. Fisher (NYSID), *Home: The Foundations of Enduring Spaces*.
-- YouTube: pending the owner's separate research (Gemini Deep Research).
+- YouTube: `video-library.md` (channels and video titles verified; video
+  content from a Gemini Deep Research report, unverified).
 - For maintaining this skill: Anthropic, Skill authoring best practices,
   https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 

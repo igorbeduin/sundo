@@ -190,6 +190,7 @@ position) and add what was learned to the profile.
 | `references/brazil-context.md` | Standards map, Brasília climate and sun, Brazilian flat features, glossary |
 | `references/deliverable-templates.md` | Profile, style DNA card, clearance report, lighting schedule, proposal block, phasing |
 | `references/sources.md` | Tag meanings, precedence, every source and what is still unverified |
+| `references/video-library.md` | The person asks for videos to learn from; a lead to verify before adding a number |
 
 `evals/evals.md` holds the scenarios to run after changing this skill.
 
