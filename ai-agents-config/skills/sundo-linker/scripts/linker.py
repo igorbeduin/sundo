@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from datetime import datetime
@@ -277,7 +278,34 @@ def sync_skills(
         target = skills_dir / skill_path.name
         if sync_skill_symlink(skill_path, target, dry_run):
             linked += 1
+    prune_stale_skill_symlinks(tool_id, skills_dir, dry_run)
     return linked
+
+
+def prune_stale_skill_symlinks(tool_id: str, skills_dir: Path, dry_run: bool) -> None:
+    """Remove broken symlinks that point into the hub's skills folder.
+
+    A skill renamed or deleted in the hub leaves its old link behind in every
+    tool. Only links whose target is inside CENTRAL_SKILLS_PATH and no longer
+    exists are removed; anything else (real folders, links elsewhere) is kept.
+    """
+    if not skills_dir.is_dir():
+        return
+    central = CENTRAL_SKILLS_PATH.resolve()
+    for entry in sorted(skills_dir.iterdir()):
+        if not entry.is_symlink() or entry.exists():
+            continue
+        raw = Path(os.readlink(entry))
+        target = raw if raw.is_absolute() else (entry.parent / raw)
+        try:
+            target.resolve(strict=False).relative_to(central)
+        except ValueError:
+            continue
+        if dry_run:
+            print(f"[dry-run] [{tool_id}] Would remove stale skill link: {entry}")
+        else:
+            entry.unlink()
+            print(f"  [{tool_id}] Removed stale skill link: {entry.name}")
 
 
 def sync_mcp(mcp_file: Path | None, dry_run: bool) -> tuple[int, bool]:
