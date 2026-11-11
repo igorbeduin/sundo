@@ -210,6 +210,12 @@ Rule body in Markdown.
 
 ---
 
+## Tracking work
+
+Work on Sundo is tracked as GitHub issues (every PR closes one with `Closes #N`) and followed in the owner's trama dashboard, with the same labels and issue-graph model as trama and gabi.archive. See [docs/issues.md](docs/issues.md).
+
+---
+
 ## Troubleshooting
 
 - **Permission denied on scripts:** after clone, run  
