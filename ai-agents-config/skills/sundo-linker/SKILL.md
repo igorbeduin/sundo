@@ -10,7 +10,7 @@ description: >-
 
 ## Overview
 
-This skill keeps a single canonical copy of MCP servers, rules, and skills under the Sundo central directory and syncs them to each installed AI tool. Skills are linked **one symlink per skill** (the tool’s skills folder stays a real directory). Rules are **rendered** into each tool’s native format via adapters (managed markdown blocks, plain files, or a Cursor local plugin)—they are not symlinked.
+This skill keeps a single canonical copy of MCP servers, rules, and skills under the Sundo central directory and syncs them to each installed AI tool. Skills are linked **one symlink per skill** (the tool’s skills folder stays a real directory). A skill renamed or deleted in the hub has its broken link removed from each tool on the next skills sync; links pointing elsewhere are kept. Rules are **rendered** into each tool’s native format via adapters (managed markdown blocks, plain files, or a Cursor local plugin)—they are not symlinked.
 
 Configuration is data-driven: `sundo.config.json` in the central `ai-agents-config/` directory defines enabled tools, paths, and which rules adapter to use.
 
