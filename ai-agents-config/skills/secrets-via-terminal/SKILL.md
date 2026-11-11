@@ -47,6 +47,13 @@ is no `jq` and no clipboard CLI; use `python3` for JSON.
      command arguments (argv is visible in `ps`).
    - Filter every command output that could echo the secret (`bw create`,
      `bw get item`) through `python3` printing only non-secret fields.
+   - **Naming a new item:** suggest a searchable name
+     (`<project> - <service> <kind> (<where it is used>)`, for example
+     `gabi.archive - Google OAuth (Cloudflare Access)`) and prompt with it
+     pre-filled (`read -r -e -i "$SUGGESTED_NAME"`), so the owner presses
+     Enter to accept or edits it. Print the final name in the success line,
+     and give the suggested name in the chat instructions too, so the owner
+     knows what to search for later.
    - End with a clear success line the owner can recognise.
    - Put multi-line Python in a quoted heredoc
      (`python3 <(cat <<'PY' … PY)`, stdin stays free for the `bw` pipe),

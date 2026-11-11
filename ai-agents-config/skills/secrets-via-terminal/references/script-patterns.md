@@ -23,7 +23,11 @@ bw list items --search "<name>" \
 ## 1. Store a new secret (login item)
 
 ```bash
-NAME="<item name>"; USERNAME="<public id or username>"; URI="<console url>"
+SUGGESTED_NAME="<project> - <service> <kind> (<where it is used>)"
+USERNAME="<public id or username>"; URI="<console url>"
+echo "Item name in the vault (Enter accepts the suggestion, or edit it):"
+read -r -e -i "$SUGGESTED_NAME" -p "> " NAME
+NAME="${NAME:-$SUGGESTED_NAME}"
 if bw list items --search "$NAME" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin) else 1)'; then
   echo "An item named \"$NAME\" already exists; nothing saved."; exit 1
 fi
@@ -33,7 +37,7 @@ read -r -s -p "Paste it again to confirm: " SECRET2; echo
 unset SECRET2
 export SECRET NAME USERNAME URI
 python3 - <<'PY' | bw encode | bw create item \
-  | python3 -c 'import json,sys; print("Saved in Bitwarden. Item id:", json.load(sys.stdin)["id"])'
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print("Saved in Bitwarden as \"%s\" (id %s)" % (d["name"], d["id"]))'
 import json, os
 print(json.dumps({"type": 1, "name": os.environ["NAME"], "notes": "",
   "login": {"username": os.environ["USERNAME"], "password": os.environ["SECRET"],
