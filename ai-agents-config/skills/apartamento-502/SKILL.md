@@ -12,6 +12,7 @@ description: >-
   the apartment, "meu apartamento", "apê", "apto 502", "Sargento Wolf",
   "endereço/CEP para entrega", "matrícula", "escritura", "IPTU", "ITBI",
   "financiamento", "parcela", "amortização", "condomínio", "seguro",
+  "boleto", "comprovante", "contrato", "o que diz a escritura",
   "planta", "medidas do cômodo", "cabe na sala?", "decoração", "ideia de
   decoração", "tinta", "cor da parede", "móvel", "render", "Blender",
   "lista de compras do apê", "o que falta comprar", "radar de compras",
@@ -100,6 +101,8 @@ loading; do not dump the snapshot.
 | The owner wants | Do this |
 | --- | --- |
 | A fact (CEP, matrícula, parcela, boleto, contato) | Answer from the Ficha/Painel/database read in step 1. Quote values exactly; add the source in one short phrase ("Ficha › Financiamento"). |
+| What a document says (a clause of the escritura, contract terms, a receipt's value, a boleto's barcode or due date) | Find the row in Documentos (or the ITBI table), then open the file itself: the Notion attachment (`notion-get-file-download-urls` / `notion-download-attachment`) or, if not attached, the original at the row's `iCloud` path under the read-only mount `~/iCloudDrive/Documents/Apartamento 502/`. Read the PDF and quote the exact passage, with the document name and page. The document counts as a source because Notion points to it. If the row says `Falta`, say the document is not on file. |
+| A boleto or bill that is not in Notion yet (this month's condomínio, a new charge) | Search Gmail (condomínio boletos come from BRCondomínio / the administradora; see Ficha › Contas for senders). Answer with what the e-mail or its PDF says, label it "do e-mail de <data>, ainda não registrado no Notion", and offer to record it (Ficha line, Documentos row or Tarefa). Bills that never arrive by e-mail (Neoenergia, per the Ficha) cannot be found this way; say so. Never pay anything. |
 | "Cabe?" / furniture or layout question | Use the room's measurements from Planta. State width × depth and what is on each wall (windows, doors). If the Decoração row exists, update `Medidas` and `Cabe?`. For a measurement that is not recorded, ask the owner to measure with a sketch marking each span by letter (see Owner rules). |
 | Add a decoration idea, paint, furniture | New row in Decoração (Ideia, Ambiente, Tipo, Status `Ideia`, Medidas, Preço, Link, Notas; attach images ≤ 5 MB). Check the room's measurements and set `Cabe?` only when verified. |
 | Add something to buy / track a price | New row in Radar de Compras with `Contexto` = Apartamento (Modelo, Codigo, Loja, Meta, Link da Oferta, Voltagem 220V when relevant). If it needs research, create or update a dossier page under Compras. |
@@ -116,8 +119,12 @@ Notion link.
 
 ## Owner rules (from past chats)
 
-- **Notion only.** Answer only with what was read from Notion in this turn.
-  Never fill a gap with estimates, web lookups or recalled values.
+- **Notion first, plus its documents and Gmail.** Answer with what was read in
+  this turn from Notion, from a document that Notion points to (attachment or
+  iCloud original), or from the owner's Gmail (boletos, bills, alerts); always
+  say which of the three it came from. Never fill a gap with estimates, web
+  lookups or recalled values. Anything found only in Gmail is offered for
+  recording in Notion.
 - **Say what is missing.** If the information is not in Notion, write "Isso
   não está registrado no Notion.", list exactly what is missing, suggest where
   the owner can find it (labeled as a suggestion), and offer to record it.
@@ -139,14 +146,16 @@ Notion link.
 
 1. Answering from this file, memory or an earlier turn without re-reading
    Notion.
-2. Ignoring the Compras page because it is outside Apartamento: apartment
+2. Answering a question about a document's content from the Documentos row
+   alone (title, Notas) instead of opening the PDF.
+3. Ignoring the Compras page because it is outside Apartamento: apartment
    purchases live there, filtered by `Contexto` = Apartamento.
-3. Treating a Decoração idea as approved, or `Cabe?` as checked, without
+4. Treating a Decoração idea as approved, or `Cabe?` as checked, without
    reading its Status and the room's measurements.
-4. Rendering in Blender while the owner is working (the machine is weak) or
+5. Rendering in Blender while the owner is working (the machine is weak) or
    inside the GUI instead of headless.
-5. Forgetting to mirror a new document in both Notion and iCloud.
-6. Leaving the Painel date stale after a status change.
+6. Forgetting to mirror a new document in both Notion and iCloud.
+7. Leaving the Painel date stale after a status change.
 
 ## Scope
 
