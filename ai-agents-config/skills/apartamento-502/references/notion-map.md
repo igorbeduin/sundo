@@ -58,7 +58,7 @@ Useful queries:
 
 ## Files outside Notion
 
-- Originals: iCloud Drive `Documents/Apartamento 502/` (01 Compra e Venda · 02 Financiamento Caixa · 03 Cartorio e Matricula · 04 ITBI · 05 IPTU-TLP · 06 Seguros · 07 Conversas · _revisar). Each Documentos row stores its exact iCloud path in the `iCloud` column.
+- Originals: iCloud Drive `Documents/Apartamento 502/` (01 Compra e Venda · 02 Financiamento Caixa · 03 Cartorio e Matricula · 04 ITBI · 05 IPTU-TLP · 06 Seguros · 07 Conversas · 08 Condominio · 09 Energia Neoenergia · _revisar; list the folder, new ones may appear). Each Documentos row stores its exact iCloud path in the `iCloud` column.
 - Read-only local mount: `~/iCloudDrive/Documents/Apartamento 502/`. Writes go through `~/.local/bin/rclone` to the `icloud:` remote, after the user confirms.
 
 - Floor plan and 3D (local only): `~/Courses/planta-apartamento/` (FreeCAD `ape_502.FCStd`, `README.md`, `blender/ape_502.blend`, `blender/previews/`, `fotos/`).
