@@ -48,7 +48,8 @@ written in Portuguese too.
 | Amortization plan | Notion › Apartamento › Plano de amortização |
 | Floor plan, room measurements, doors/windows, open survey items | Notion › Apartamento › Planta do apartamento |
 | Decoration ideas, paints, furniture to test | Notion › Planta do apartamento › Decoração (one row per idea) |
-| Shopping lists and price alerts | Notion › Compras › Radar de Compras & Alertas de Preço (filter `Contexto` = Apartamento) and the dossier pages under Compras (e.g. Radar Black Friday — Máquinas de Lavar, which holds the lava e seca buy plan at the top) |
+| Shopping list (everything to buy) | Notion › Apartamento › Lista de compras do apartamento |
+| Price alerts (items with a target price) | Notion › Compras › Radar de Compras & Alertas de Preço (filter `Contexto` = Apartamento) and the dossier pages under Compras (e.g. Radar Black Friday — Máquinas de Lavar, which holds the lava e seca buy plan at the top) |
 | Editable floor plan model | `~/Courses/planta-apartamento/ape_502.FCStd` (repo `igorbeduin/planta-ape-502`, `README.md` has wall codes P1…P39 and the area table) |
 | 3D scene and renders | `~/Courses/planta-apartamento/blender/ape_502.blend`, previews in `blender/previews/`; driven through the `blender` MCP |
 | Photos of the rooms (before/after painting) | `~/Courses/planta-apartamento/fotos/` (README maps original names) |
@@ -59,6 +60,12 @@ Exact IDs and data-source URLs: `references/notion-map.md`.
 ## Workflow
 
 ### 1. Load the context (always, at invocation, before answering)
+
+This step is mandatory even when the invocation already carries a request
+(e.g. `/apartamento-502 adicione ...`): the owner invokes the skill to have
+the whole context loaded, and a write often depends on it (room measurements,
+existing items, open tasks). Do not shortcut to the one database the request
+names.
 
 Read live, in parallel where possible:
 
@@ -72,6 +79,8 @@ Read live, in parallel where possible:
    - Documentos: `Situação` IN ('Falta', 'Pendente de terceiros').
    - Decoração: all rows with `Status` != 'Descartado' (Ideia, Testando,
      Aprovado), with Ambiente, Tipo, Medidas, Preço, `Cabe?`.
+   - Lista de compras: `Status` IN ('Quero comprar', 'Pesquisando'), with
+     Cômodo, Prioridade, Preço estimado, Medidas.
    - Radar de Compras: `Contexto` = 'Apartamento' AND `Situacao` = 'Monitorando',
      with Meta, Menor Preco Hoje, Status do Alerta, Ultima Checagem.
 4. If the question is about the lava e seca or a specific purchase dossier,
@@ -89,7 +98,8 @@ Summarize in a few short blocks, dates as written in Notion:
 - **Documentos faltando** (if any).
 - **Projetos**: open items of "Pendências da planta"; decoração in
   Testando/Aprovado per room.
-- **Compras**: items being monitored, current price against the target, any
+- **Compras**: what is still to buy (Lista de compras, by room and priority);
+  items being monitored in the Radar, current price against the target, any
   "Bateu a Meta"; the lava e seca deadline if still open.
 - End with **what is waiting on the owner** (decisions, measurements, buying).
 
@@ -105,7 +115,9 @@ loading; do not dump the snapshot.
 | A boleto or bill that is not in Notion yet (this month's condomínio, a new charge) | Search Gmail (condomínio boletos come from BRCondomínio / the administradora; see Ficha › Contas for senders). Answer with what the e-mail or its PDF says, label it "do e-mail de <data>, ainda não registrado no Notion", and offer to record it (Ficha line, Documentos row or Tarefa). Bills that never arrive by e-mail (Neoenergia, per the Ficha) cannot be found this way; say so. Never pay anything. |
 | "Cabe?" / furniture or layout question | Use the room's measurements from Planta. State width × depth and what is on each wall (windows, doors). If the Decoração row exists, update `Medidas` and `Cabe?`. For a measurement that is not recorded, ask the owner to measure with a sketch marking each span by letter (see Owner rules). |
 | Add a decoration idea, paint, furniture | New row in Decoração (Ideia, Ambiente, Tipo, Status `Ideia`, Medidas, Preço, Link, Notas; attach images ≤ 5 MB). Check the room's measurements and set `Cabe?` only when verified. |
-| Add something to buy / track a price | New row in Radar de Compras with `Contexto` = Apartamento (Modelo, Codigo, Loja, Meta, Link da Oferta, Voltagem 220V when relevant). If it needs research, create or update a dossier page under Compras. |
+| Add something to buy | New row in **Lista de compras do apartamento** (Item, Status `Quero comprar`, Cômodo, Prioridade if given, Preço estimado, Loja, Link, Notas). Check the room in Planta when size matters and fill `Medidas`. Never put a plain to-buy item in the Radar. |
+| Track a price / set a target | Only on the owner's request: new row in Radar de Compras with `Contexto` = Apartamento (Modelo, Codigo, Loja, Meta, Link da Oferta, Voltagem 220V when relevant), set the Lista row to `Pesquisando` and mention the Radar row in its Notas. If it needs research, create or update a dossier page under Compras. |
+| Mark something as bought | Lista row: Status `Comprado`, Preço pago, Comprado em, Loja; if it was in the Radar, set its Situacao to `Descartado` with a note. |
 | "Como estão as ofertas?" (lava e seca) | Follow the buy plan at the top of the lava e seca dossier: Gmail price alerts since the last check, verify any hit live on the store page (220V, seller, coupon, total), compare against the trigger table, then update `Menor Preco Hoje`, `Status do Alerta` and `Ultima Checagem`. |
 | A new to-do | Card in Tarefas do Apartamento (Tarefa, Status, Categoria, Prazo, Notas). Every later action the owner must take becomes a card, never only a chat line. |
 | A new document or evidence | Row in Documentos (Situação, Categoria, Tipo, Data, iCloud, Link, Notas; attach if ≤ 5 MB, compress scans first) and file the original in iCloud `Documents/Apartamento 502/<numbered folder>` via `~/.local/bin/rclone` to the `icloud:` remote, after the owner confirms. |
@@ -140,7 +152,11 @@ Notion link.
   Apartamento or Planta pages (it wipes embedded databases and subpages).
 - **External actions need confirmation:** buying anything, sending messages,
   iCloud writes, deleting Notion rows or files.
-- **Decisions go through the question tool** with a "do nothing" option.
+- **Decisions go through the question tool** with a "do nothing" option. This
+  includes an ambiguous request (which "pia"? which room?) and a select or
+  status option that does not exist in the database: ask whether to create
+  the option, leave the field empty, or stop. Never drop a field silently, and
+  never close with a plain-text "se for X, eu corrijo" or "se quiser, eu crio".
 
 ## Common Mistakes
 
@@ -148,8 +164,10 @@ Notion link.
    Notion.
 2. Answering a question about a document's content from the Documentos row
    alone (title, Notas) instead of opening the PDF.
-3. Ignoring the Compras page because it is outside Apartamento: apartment
-   purchases live there, filtered by `Contexto` = Apartamento.
+3. Mixing the two shopping places: plain items go to the Lista de compras;
+   the Radar (under Compras, filtered by `Contexto` = Apartamento) is only for
+   items with a price target and alerts. Its defaults ("Monitorando", "Acima
+   da Meta") are wrong for an item with no target.
 4. Treating a Decoração idea as approved, or `Cabe?` as checked, without
    reading its Status and the room's measurements.
 5. Rendering in Blender while the owner is working (the machine is weak) or
