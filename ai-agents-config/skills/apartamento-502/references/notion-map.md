@@ -57,6 +57,34 @@ Useful queries:
 - Apartment shopping list: `Contexto` = 'Apartamento' AND `Situacao` = 'Monitorando' in Radar.
 - Document by topic: filter `Categoria` (Compra e Venda, Financiamento Caixa, Cartório e Matrícula, ITBI, IPTU/TLP, Protocolo Receita DF, Seguros, Condomínio e Serviços, Conversas).
 
+## Design proposal → Decoração
+
+`home-interior-design` emits neutral "Design proposal" blocks. Map them here
+before writing (after the owner approves the write):
+
+| Proposal field | Decoração column |
+| --- | --- |
+| item | Ideia (title) |
+| room | Ambiente (multi-select; ask before creating a new room option) |
+| type | Tipo: furniture → Móvel; layout → Layout; paint and colour → Pintura e cor; lighting → Iluminação; rug and textile → Tapete e têxtil; plants → Plantas; object and art → Objeto e quadro; joinery → Marcenaria; curtain and blind → Cortina e persiana |
+| dimensions | Medidas |
+| price | Preço |
+| link | Link |
+| notes | Notas (reason, rule and source, alternatives) |
+| fit | `Cabe?` checked only when fit is "yes" against the Planta measurements; "tight" goes in Notas with the clearance level reached |
+
+| Proposal status | Decoração Status |
+| --- | --- |
+| proposal | Ideia (Testando while a sample, tape outline or trial is under way) |
+| approved | Aprovado |
+| bought by person | Aprovado; the purchase goes to Lista de compras as `Comprado` |
+| installed | Aprovado, with "instalado em <data>" in Notas (no Instalado option exists; ask before creating one) |
+| discarded | Descartado |
+
+The design profile and style DNA card are not stored yet; when the owner
+first completes them, ask where to keep them (suggestion: a "Perfil de design"
+section on the Planta do apartamento page) before writing.
+
 ## Files outside Notion
 
 - Originals: iCloud Drive `Documents/Apartamento 502/` (01 Compra e Venda · 02 Financiamento Caixa · 03 Cartorio e Matricula · 04 ITBI · 05 IPTU-TLP · 06 Seguros · 07 Conversas · 08 Condominio · 09 Energia Neoenergia · _revisar; list the folder, new ones may appear). Each Documentos row stores its exact iCloud path in the `iCloud` column.
