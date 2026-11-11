@@ -8,7 +8,6 @@ board_title: gabi.archive
 hosts_strong:
   - gabi-archive.beduinigor.workers.dev     # production site
   - gabi-archive-admin.pages.dev            # admin panel
-  - gabi-archive.pages.dev                  # legacy Pages build (stale, see rules)
 hosts_weak:
   - github.com/igorbeduin/gabi.archive
   - localhost:4321                          # site dev
@@ -41,10 +40,11 @@ Gabi's digital portfolio (public site + media admin). Context skill:
   Chrome's PDF viewer in a new tab and screenshot. Crop the relevant part and
   attach it under "Referência", naming file and page. Only if it cannot be found
   now → `needs-info` asking for it.
-- **Legacy build:** `gabi-archive.pages.dev` serves a stale build (it will be
-  deleted in #82). A "regression" seen there is not evidence of a bug in
-  production; check `gabi-archive.beduinigor.workers.dev` before filing, and
-  comment on #82 instead (done on 2026-11-06 for the vanished prancheta).
+- **Legacy build (gone):** recordings made before 2026-11-11 may show
+  `gabi-archive.pages.dev`, a stale static build deleted that day (#82). A
+  "regression" seen on that host is not evidence of a bug in production; check
+  `gabi-archive.beduinigor.workers.dev` before filing (the 2026-11-06 vanished
+  prancheta was this case).
 - **Legacy runs:** the skill served only gabi.archive until 2026-11-09, so a
   run state without a `project` field belongs to this project
   (`legacy_default: true`). The two runs of 2026-11-06 were already migrated.
