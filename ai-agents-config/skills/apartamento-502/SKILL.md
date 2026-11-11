@@ -1,78 +1,156 @@
 ---
 name: apartamento-502
 description: >-
-  Answers questions about the user's apartment (Apto 502, Bloco D, Condomínio
-  Sargento Wolf, QI 25, Guará II, Brasília/DF) by reading the live Notion page
-  "Apartamento", which is the single source of truth, and flags any information
-  that is not recorded there so the user can go get it. Also records new facts
-  or documents back into Notion. Use when the user asks about the apartment's
-  address, registry deed, property tax, financing, insurance, condo, utilities,
-  documents or tasks, including Portuguese trigger phrases such as
-  "meu apartamento", "apto 502", "Sargento Wolf", "endereço/CEP para entrega",
-  "matrícula", "escritura", "IPTU", "TLP", "ITBI", "inscrição do imóvel",
-  "financiamento Caixa", "contrato", "parcela", "amortização",
-  "seguro residencial", "condomínio", "Neoenergia", "CAESB",
-  "documentos ou tarefas do apartamento", or asks to add/update apartment
-  information.
+  Loads the whole working context of the owner's apartment (Apto 502, Bloco D,
+  Condomínio Sargento Wolf, QI 25, Guará II, Brasília/DF) from the live Notion
+  pages, so the owner never has to write a context message, then answers
+  questions and records new things there. Covers the documental side (Ficha,
+  matrícula, IPTU/TLP, ITBI, financiamento Caixa, condomínio, contas, seguros,
+  documents and tasks), the projects (floor plan and measurements, decoração,
+  paint colours, 3D visualization in FreeCAD/Blender) and the shopping lists
+  (Radar de Compras, price alerts, lava e seca). Use whenever the user mentions
+  the apartment, "meu apartamento", "apê", "apto 502", "Sargento Wolf",
+  "endereço/CEP para entrega", "matrícula", "escritura", "IPTU", "ITBI",
+  "financiamento", "parcela", "amortização", "condomínio", "seguro",
+  "planta", "medidas do cômodo", "cabe na sala?", "decoração", "ideia de
+  decoração", "tinta", "cor da parede", "móvel", "render", "Blender",
+  "lista de compras do apê", "o que falta comprar", "radar de compras",
+  "alerta de preço", "lava e seca", "como estão as ofertas", or says
+  "vamos trabalhar no apartamento", "como está o apê", "o que falta no
+  apartamento", "adiciona ... no apartamento", or runs /apartamento-502.
 ---
 
-# Apartamento 502 (Notion lookup)
+# Apartamento 502
 
 ## Overview
 
-Fetches apartment facts from the user's Notion workspace and answers with **only what Notion says**. The skill itself contains **no apartment facts**, only a map of where each kind of information lives (`references/notion-map.md`). Anything the agent "remembers" from earlier chats, memory files, or this skill must be re-read from Notion before it is stated.
+Everything about the apartment lives in Notion, under the page **Apartamento**
+(and the shared **Compras** page). Notion is the single source of truth; the
+local folders only hold the floor plan model, the 3D scene and photos.
 
-Non-goals: browsing the web for apartment data, paying bills, filing government requests, or editing iCloud files. Those can follow from an answer, but only after the user asks.
+This skill is a **router**, not a copy of the data. It holds no apartment
+facts, only where each kind of information lives
+(`references/notion-map.md`), how to load it, and the owner's rules. Anything
+recalled from earlier chats, memory files or this skill must be re-read from
+Notion before it is stated.
 
-## Dependencies
+Talk to the owner in Brazilian Portuguese, short and direct. Notion content is
+written in Portuguese too.
 
-- Notion MCP (`notion-fetch`, `notion-query-data-sources`, `notion-search`; `notion-update-page` / `notion-create-pages` only for write-back).
-- Optional for write-back of files: the `icloud:` rclone remote (see the user's iCloud memory) and Gmail MCP for source links.
+## Where things live
 
-## Quick Start
+| What | Where |
+| --- | --- |
+| Root page: Ficha (address, registry, taxes, financing, bills, contacts) + Painel (dated situation, timeline) | Notion › Apartamento |
+| To-dos | Notion › Tarefas do Apartamento (kanban) |
+| Documents, receipts, evidence | Notion › Documentos do Apartamento; originals in iCloud Drive `Documents/Apartamento 502/` |
+| Amortization plan | Notion › Apartamento › Plano de amortização |
+| Floor plan, room measurements, doors/windows, open survey items | Notion › Apartamento › Planta do apartamento |
+| Decoration ideas, paints, furniture to test | Notion › Planta do apartamento › Decoração (one row per idea) |
+| Shopping lists and price alerts | Notion › Compras › Radar de Compras & Alertas de Preço (filter `Contexto` = Apartamento) and the dossier pages under Compras (e.g. Radar Black Friday — Máquinas de Lavar, which holds the lava e seca buy plan at the top) |
+| Editable floor plan model | `~/Courses/planta-apartamento/ape_502.FCStd` (repo `igorbeduin/planta-ape-502`, `README.md` has wall codes P1…P39 and the area table) |
+| 3D scene and renders | `~/Courses/planta-apartamento/blender/ape_502.blend`, previews in `blender/previews/`; driven through the `blender` MCP |
+| Photos of the rooms (before/after painting) | `~/Courses/planta-apartamento/fotos/` (README maps original names) |
+| 3D documentation page | the private Artifact "Apê 502 em 3D" (find it with the Artifact `list` action; read it before republishing) |
 
-- "Qual o CEP do apartamento?" → Ficha › Endereço para entregas.
-- "Quanto é a parcela da Caixa e quando vence?" → Ficha › Financiamento.
-- "O ITBI está quitado? Me mostra o termo." → Documentos (Categoria ITBI) + ITBI table.
-- "O que ainda falta fazer no apartamento?" → Tarefas board (Status ≠ Concluído).
+Exact IDs and data-source URLs: `references/notion-map.md`.
 
 ## Workflow
 
-1. **Classify the question** and pick the Notion location from `references/notion-map.md` (Ficha table, Painel, a database, or the amortization plan page).
-2. **Read it live.** `notion-fetch` the Apartamento page for Ficha/Painel content; use `notion-query-data-sources` (SQL or rows mode) for databases. Never answer from memory or from this skill's text alone.
-3. **Answer only with what was read.**
-   - Quote values exactly as written in Notion (numbers, dates, codes).
-   - Say where it came from in one short phrase (e.g. "Ficha › Financiamento", "Documentos › Termo de Quitação do ITBI") and include the Notion link or the file/iCloud path when a document is involved.
-   - When a document row has an attached file or a `Link` (e-mail/portal), mention it.
-4. **If the information is missing or partial, say so explicitly.** Use a clear line such as "Isso não está registrado no Notion." Then:
-   - list exactly what is missing (e.g. "código de cliente da CAESB");
-   - suggest where the user can find it (bill, app, e-mail, contract), labeled as a suggestion, not as fact;
-   - offer to record it once the user provides it.
-   Do **not** fill gaps with estimates, web results, or recalled values. Rows with `Situação` = "Falta" or "Pendente de terceiros" and cells marked "ainda não registrado" count as missing.
-5. **If sources inside Notion disagree** (e.g. Ficha vs a document row), show both values with their locations and ask which is right before relying on either.
-6. **Write-back (only when the user provides new info or asks to update):**
-   - Facts that describe the apartment → edit the matching row of the Ficha tables (smallest `update_content` edit; fetch first).
-   - Documents, receipts, evidence → new row in **Documentos do Apartamento** (Situação, Categoria, Tipo, Data, iCloud path, Link, Notas; attach the file if ≤ 5 MB), and file the original in iCloud `Documents/Apartamento 502/<01–07 folder>` after confirming the write.
-   - Action items → card in **Tarefas do Apartamento**.
-   - Status changes → update the related task and the Painel "Situação"/timeline line.
-   - After writing, re-read the changed spot and confirm what was saved.
-7. **Reply in Brazilian Portuguese**, short and direct. If the user asks for a message to send to someone (seller, condo, bank), follow the user's drafting preferences (no colons in the message body).
+### 1. Load the context (always, at invocation, before answering)
 
-## Output contract
+Read live, in parallel where possible:
 
-- Answer first, then the source line, then (if any) the "não está no Notion" notice with what to fetch.
-- Never present a value that was not read from Notion in the current turn.
+1. `notion-fetch` the **Apartamento** page (Ficha + Painel + "Onde está cada
+   coisa"). Note the Painel date.
+2. `notion-fetch` the **Planta do apartamento** page (areas, measurements per
+   room, doors/windows, "Pendências da planta").
+3. Query the databases (SQL mode; if the SQL quota is hit, use `rows` mode with
+   filters):
+   - Tarefas: `Status` != 'Concluído', ordered by `date:Prazo:start`.
+   - Documentos: `Situação` IN ('Falta', 'Pendente de terceiros').
+   - Decoração: all rows with `Status` != 'Descartado' (Ideia, Testando,
+     Aprovado), with Ambiente, Tipo, Medidas, Preço, `Cabe?`.
+   - Radar de Compras: `Contexto` = 'Apartamento' AND `Situacao` = 'Monitorando',
+     with Meta, Menor Preco Hoje, Status do Alerta, Ultima Checagem.
+4. If the question is about the lava e seca or a specific purchase dossier,
+   also fetch that dossier page under **Compras** (the buy plan and triggers
+   are at its top).
+5. Do **not** open FreeCAD or Blender during loading. Only touch the local
+   model when the request needs it.
+
+### 2. Snapshot (when the owner gave no specific question, or asks "como está o apê?")
+
+Summarize in a few short blocks, dates as written in Notion:
+
+- **Situação** (Painel line and its date).
+- **Tarefas abertas** (title, status, prazo).
+- **Documentos faltando** (if any).
+- **Projetos**: open items of "Pendências da planta"; decoração in
+  Testando/Aprovado per room.
+- **Compras**: items being monitored, current price against the target, any
+  "Bateu a Meta"; the lava e seca deadline if still open.
+- End with **what is waiting on the owner** (decisions, measurements, buying).
+
+If the owner already asked something specific, answer it directly after
+loading; do not dump the snapshot.
+
+### 3. Route the request
+
+| The owner wants | Do this |
+| --- | --- |
+| A fact (CEP, matrícula, parcela, boleto, contato) | Answer from the Ficha/Painel/database read in step 1. Quote values exactly; add the source in one short phrase ("Ficha › Financiamento"). |
+| "Cabe?" / furniture or layout question | Use the room's measurements from Planta. State width × depth and what is on each wall (windows, doors). If the Decoração row exists, update `Medidas` and `Cabe?`. For a measurement that is not recorded, ask the owner to measure with a sketch marking each span by letter (see Owner rules). |
+| Add a decoration idea, paint, furniture | New row in Decoração (Ideia, Ambiente, Tipo, Status `Ideia`, Medidas, Preço, Link, Notas; attach images ≤ 5 MB). Check the room's measurements and set `Cabe?` only when verified. |
+| Add something to buy / track a price | New row in Radar de Compras with `Contexto` = Apartamento (Modelo, Codigo, Loja, Meta, Link da Oferta, Voltagem 220V when relevant). If it needs research, create or update a dossier page under Compras. |
+| "Como estão as ofertas?" (lava e seca) | Follow the buy plan at the top of the lava e seca dossier: Gmail price alerts since the last check, verify any hit live on the store page (220V, seller, coupon, total), compare against the trigger table, then update `Menor Preco Hoje`, `Status do Alerta` and `Ultima Checagem`. |
+| A new to-do | Card in Tarefas do Apartamento (Tarefa, Status, Categoria, Prazo, Notas). Every later action the owner must take becomes a card, never only a chat line. |
+| A new document or evidence | Row in Documentos (Situação, Categoria, Tipo, Data, iCloud, Link, Notas; attach if ≤ 5 MB, compress scans first) and file the original in iCloud `Documents/Apartamento 502/<01–07 folder>` via `~/.local/bin/rclone` to the `icloud:` remote, after the owner confirms. |
+| A status change (tax paid, task done) | Update the task card and the Painel "Situação" line with the new date and a Linha do tempo entry. |
+| Floor plan edits | FreeCAD via the FreeCADMCP addon's XML-RPC server (`http://localhost:9875`, `execute_code`, target document `ape_502`, units mm). Work on a branch in `igorbeduin/planta-ape-502`; then update the Planta page in Notion. |
+| 3D visualization, renders | `blender` MCP on `ape_502.blend`. Render headless with `nice`, low-res drafts first, and only when the owner is not using the machine (ask first). Update the "Apê 502 em 3D" Artifact at milestones. |
+| A message to someone (condomínio, banco, vendedor) | Draft only; follow the owner's drafting rules (no colons, casual). Never send for the owner. |
+
+After any write, re-read the changed spot and say what was saved, with the
+Notion link.
+
+## Owner rules (from past chats)
+
+- **Notion only.** Answer only with what was read from Notion in this turn.
+  Never fill a gap with estimates, web lookups or recalled values.
+- **Say what is missing.** If the information is not in Notion, write "Isso
+  não está registrado no Notion.", list exactly what is missing, suggest where
+  the owner can find it (labeled as a suggestion), and offer to record it.
+  `Falta` / `Pendente de terceiros` rows and "ainda não registrado" cells count
+  as missing.
+- **Conflicts:** if two Notion spots disagree, show both with their locations
+  and ask which is right before using either.
+- **Measurements with a drawing:** when asking the owner to measure, show an
+  ASCII sketch of the room with each span to measure marked a, b, c…, one room
+  at a time (window wall at the top, wall codes from the planta README).
+- **Small, targeted edits.** Fetch before editing; use `update_content` /
+  `insert_content` on the exact spot. Never `replace_content` on the
+  Apartamento or Planta pages (it wipes embedded databases and subpages).
+- **External actions need confirmation:** buying anything, sending messages,
+  iCloud writes, deleting Notion rows or files.
+- **Decisions go through the question tool** with a "do nothing" option.
 
 ## Common Mistakes
 
-1. Answering from conversation memory or a memory file without re-fetching Notion.
-2. Treating a "Falta" row or "ainda não registrado" cell as an answer.
-3. Filling a gap with a web lookup (e.g. guessing the CAESB code) instead of asking the user.
-4. Editing the page with a broad `replace_content` and wiping databases or subpages; use targeted `update_content` / `insert_content`.
-5. Forgetting to mirror a new document in both Notion (row + attachment) and iCloud.
-6. Reporting a stale situation; the Painel date line must reflect the latest change.
+1. Answering from this file, memory or an earlier turn without re-reading
+   Notion.
+2. Ignoring the Compras page because it is outside Apartamento: apartment
+   purchases live there, filtered by `Contexto` = Apartamento.
+3. Treating a Decoração idea as approved, or `Cabe?` as checked, without
+   reading its Status and the room's measurements.
+4. Rendering in Blender while the owner is working (the machine is weak) or
+   inside the GUI instead of headless.
+5. Forgetting to mirror a new document in both Notion and iCloud.
+6. Leaving the Painel date stale after a status change.
 
 ## Scope
 
-- **In:** read and answer from the Apartamento page and its databases; record new facts, documents, and tasks there.
-- **Out:** other properties or the user's general finances (other Notion areas), unless the user explicitly links them to the apartment.
+- **In:** everything about Apto 502 (documents, money, tasks, floor plan,
+  decoration, 3D, apartment purchases) and recording new facts there.
+- **Out:** other properties, the owner's general finances, and purchases whose
+  `Contexto` is not Apartamento, unless the owner links them to the apartment.
