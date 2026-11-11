@@ -44,7 +44,8 @@ comments are in Portuguese too (identifiers in English).
 | Architecture decisions | `docs/architecture/` (ADRs 001-016; 016 = security invariants) |
 | Deploy topology, URLs, secrets | `docs/deploy/README.md` |
 | Issue graph dashboard + agent clock | trama (`igorbeduin/trama`, `~/Coding/trama`, Worker `trama.beduinigor.workers.dev`, tab "Agente"); load the `trama` skill when the work touches it |
-| Production site | `gabi-archive.beduinigor.workers.dev` (the old `gabi-archive.pages.dev` serves a stale build; never judge regressions there, see #82) |
+| Production site | `gabi-archive.beduinigor.workers.dev`, the only entry point (the old static Pages project was deleted on 2026-11-11, #82) |
+| Static (SSG) reference for future tests | `docs/history/site-estatico-pages.md`, git tag and release `ssg-pages-final`, issue #69 |
 
 ## Workflow
 
@@ -136,7 +137,9 @@ gh api 'repos/igorbeduin/gabi.archive/issues?labels=needs-triage&state=open'    
    and the local session collide on the same issue).
 3. Reading comments with `gh issue view`: use the REST calls, which carry
    `author_association` (agent markers only count from `OWNER`).
-4. Judging the site on `gabi-archive.pages.dev` instead of production.
+4. Connecting Git to a Cloudflare Pages project of this repo, or leaving a
+   temporary static test deploy online after measuring (the old Git-connected
+   Pages build failed on every push and caused a false regression alarm).
 5. Editing on the main checkout instead of a worktree, or leaving a merged
    worktree/branch behind.
 6. Leaving a decision only in the chat instead of in the issue.
