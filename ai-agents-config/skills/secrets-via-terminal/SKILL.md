@@ -48,7 +48,12 @@ is no `jq` and no clipboard CLI; use `python3` for JSON.
    - Filter every command output that could echo the secret (`bw create`,
      `bw get item`) through `python3` printing only non-secret fields.
    - End with a clear success line the owner can recognise.
-   Run `bash -n` on it before launching.
+   - Put multi-line Python in a quoted heredoc
+     (`python3 <(cat <<'PY' … PY)`, stdin stays free for the `bw` pipe),
+     never inside `python3 -c '…'`, where nested quotes break.
+   - Add a `--self-test` mode that runs the parsing on fake JSON from stdin.
+   Run `bash -n` and the self-test (fake data, in the agent's Bash tool)
+   before launching: a crash in the owner's window wastes a vault unlock.
 4. **Open the terminal** with
    `scripts/open-terminal.sh <script> "<window title>"` (from this skill
    directory). It detaches the window, keeps it open until the owner presses
@@ -86,3 +91,6 @@ when they want a hard guarantee.
 5. Forgetting `bw lock` (the trap) or leaving `BW_SESSION` exported in a
    shell the agent controls.
 6. Asking the owner to paste the secret into the chat.
+7. Launching an untested script: on 2026-11-11 a `python3 -c '…'` with an
+   escaped quote inside an f-string crashed after the unlock (SyntaxError,
+   then `bw` EPIPE). Self-test with fake data first.
