@@ -23,7 +23,9 @@ shared vocabulary, never a box.
 
 ## 2. Neutral axes
 
-Describe what recurs on these axes **before** naming any style:
+Describe what recurs on these axes **before** naming any style. This holds
+even when the person asks "qual é o meu estilo?": answer with the axes and
+the draft card first; style names come only after the pairs (§3).
 
 | Axis | Poles |
 | --- | --- |

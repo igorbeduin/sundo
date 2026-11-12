@@ -92,7 +92,11 @@ room and at what time, and apply the Brasília sun rule in
 
 ### 5. Discover the style (no default style)
 
-Follow `references/style-discovery.md`:
+Follow `references/style-discovery.md`. **No style names before the pairs,
+even when the person asks "qual é o meu estilo?" directly:** the first reply
+gives the axis reading, the draft style DNA card and the pairs page, and says
+that names come after the pairs. Naming a style in that first reply anchors
+the person and fails this step.
 1. Collect 10–30 liked images, 3–5 disliked, 2–3 objects the person loves.
 2. Read them on neutral axes before naming any style.
 3. Run this-or-that pairs: images numbered on a private Artifact page, answers
@@ -125,10 +129,13 @@ against the NBR 15575-1 furniture programme in
 
 ### 8. Colour and materials
 
-Whole-home palette (60-30-10 only as a starting point); undertones checked
+If no style DNA card exists yet, offer the short style step (3–5 pairs) before
+proposing colours, and say which choice it would change. Whole-home palette
+(60-30-10 only as a starting point); undertones checked
 against fixed elements (floor, counters, joinery); paint as brand + colour
 name + code checked on the brand's site; a physical sample on the real wall,
-seen at midday and at night; finish by room and paint class by use; materials
+seen at midday and at night; finish by room (living rooms and bedrooms: matte
+or satin) and paint class by use; materials
 for the dry season and strong sun. Details: `references/color-and-materials.md`.
 
 ### 9. Lighting
