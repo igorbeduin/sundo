@@ -114,7 +114,8 @@ Rodrigues (see `sources.md`); other traits are common design vocabulary
 ## 7. Mixing styles
 
 One dominant language, one secondary and accents [rule of thumb]. No fixed
-ratio. Repetition of a colour, wood tone or metal across rooms ties a mix
+ratio (one designer's example: 65 % mid-century, 25 % contemporary, 10 %
+"something unexpected" [practitioner, video: cooper osinski]). Repetition of a colour, wood tone or metal across rooms ties a mix
 together. Vary pattern scale (large + medium + small) and keep solids as
 visual rest.
 

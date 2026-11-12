@@ -20,7 +20,7 @@ a number that matters.
 | [standard] | A standard's text, or a guide that reproduces it |
 | [guideline] | A professional body or official agency |
 | [rule of thumb] | Consistent across two or more opened articles |
-| [practitioner] | One opened designer, retailer or brand source, not contradicted |
+| [practitioner] | One opened designer, retailer or brand source (including a video whose captions were read), not contradicted |
 | [inference] | Worked out or calculated, not stated by a source |
 | [data] | A measured observation (weather station, news report of one) |
 
@@ -83,6 +83,11 @@ Brasília climate and sun
   https://sienge.com.br/blog/posicao-solar-e-andar-do-imovel/
 - Sienge, lighting design and colour temperature:
   https://sienge.com.br/blog/projeto-luminotecnico-o-que-e-e-como-ele-pode-agregar-valor-na-sua-obra/
+
+YouTube videos (captions read 2026-11-11)
+- Rules quoted from videos carry "video: <channel>" in their tag; titles,
+  links and caption timestamps are in `video-library.md` §4. Auto-captions
+  can mishear numbers; re-watch the timestamp before relying on one.
 
 Design articles
 - hola.com, key home measurements:

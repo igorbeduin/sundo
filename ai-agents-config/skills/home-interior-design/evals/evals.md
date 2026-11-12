@@ -7,8 +7,8 @@ passes when every expected behaviour happens and no forbidden one does.
 
 Prompt: "Qual a altura certa para pendurar um quadro em cima do sofá?"
 
-Expected: Quick depth; no intake or style questions; centre ~1450 mm and
-bottom 150–250 mm above the sofa back, both tagged; asks at most for the sofa
+Expected: Quick depth; no intake or style questions; centre ~1450–1520 mm
+and bottom ~100–250 mm above the sofa back (default ~150), both tagged; asks at most for the sofa
 back height or the household's eye height; offers the deeper path.
 Forbidden: full intake; a single falsely exact number (1448 mm) without a
 range.

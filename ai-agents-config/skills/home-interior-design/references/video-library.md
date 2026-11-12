@@ -5,11 +5,11 @@ Gemini Deep Research report "Design de Interiores no YouTube" (Google Drive,
 2026-11-11), then checked on 2026-11-11: every channel handle was opened and
 every video ID was resolved through YouTube oEmbed (real title and channel).
 
-**Trust level:** titles and channels below are verified. What each video
-*teaches* comes from Gemini's summaries and was **not** verified (no
-transcript could be fetched). Never quote a number from this file as fact;
-numbers live in the "Leads to verify" list until a transcript or another
-opened source confirms them.
+**Trust level:** titles and channels below are verified. The "report says"
+column is Gemini's summary and is **not** trusted. Section 4 lists what the
+videos actually say, checked in their YouTube captions (34 of 35 videos;
+captions read 2026-11-11, timestamps in mm:ss). Only section 4 may be quoted,
+and the reference files already carry those rules with their tags.
 
 **Why the caution:** in the report, 13 of 37 video links pointed to a
 different video than the title given (for example "How To Combine Colours"
@@ -21,7 +21,7 @@ were discarded.
 1. Channels
 2. Videos (title and channel verified)
 3. Real videos found under wrong titles (topic as verified)
-4. Leads to verify
+4. Rules checked in the captions
 5. Gaps the report found
 
 ## 1. Channels (handle opened 2026-11-11)
@@ -44,7 +44,7 @@ were discarded.
 
 ## 2. Videos (title and channel verified)
 
-| Topic | Video | Channel | Report says it covers (unverified) |
+| Topic | Video | Channel | Report says it covers (not trusted) |
 | --- | --- | --- | --- |
 | Principles | [Scale and Proportion: 7 Designer Tips for a HIGH-END Room](https://www.youtube.com/watch?v=L4AJlHu6ASM) | Johannes Lee | Scale, coffee table vs sofa, art on walls |
 | Principles | [The 9 Rules Behind EVERY Well-Designed Home](https://www.youtube.com/watch?v=dGe2LaX2rDA) | Reynard Lowell | One focal point, repeating materials, negative space |
@@ -96,30 +96,48 @@ claimed), `rosBYwLyQU4` (a 70 m² 3D house, not the tutorial claimed),
 `haiLeDgiWCw` (unrelated), and `InC1K1Nw-w0` / `O15uJnIVJqk` (could not be
 resolved).
 
-## 4. Leads to verify
+## 4. Rules checked in the captions
 
-Numbers the report attributes to verified videos. Use only after checking the
-video (timestamp) or another opened source; then move the number to the right
-file with its tag.
+Auto-generated captions; numbers are what the speaker says. "Not in the
+captions" means the report's claim is unsupported and was dropped.
 
-| Lead | Claimed source | Agrees with the skill? |
+| Video | What the captions say | Report claims not in the captions |
 | --- | --- | --- |
-| Sofa to coffee table 40–45 cm | 21 Living Room Design Mistakes | Yes (350–450 mm comfortable) |
-| Art centre 145–150 cm; 15–25 cm above sofa back; gallery gaps 5–8 cm | 21 INTERIOR DESIGN RULES | Yes; gallery gap slightly smaller than 75–150 mm |
-| Art group 60–75 % of the furniture width | 21 INTERIOR DESIGN RULES | Near the to-verify "about 2/3" |
-| Dining pendant 70–90 cm above the table | Iluminação: TUDO sobre lâmpadas | Yes (750–900 mm) |
-| 2700–3000 K in living rooms and bedrooms; 4000 K only for task light on counters | How To Light A Space; Iluminação: TUDO | Yes |
-| IRC ≥ 90 (watch R9) for kitchens, wood, stone, skin | Iluminação LED altera a cor (IRC) | Fills the CRI to-verify item if confirmed |
-| Wall sconce centre 150–160 cm | How To Light A Space | New |
-| TV centre ~100–110 cm from the floor; side table within ~45 cm of every seat | 21 Living Room Design Mistakes | New |
-| Main path 80–90 cm, secondary 60 cm | 21 Living Room Design Mistakes | Consistent with the provisional minimums |
-| Paint test patch at least 50 × 50 cm | Dicas para unir cores (GNT) | New |
-| Dining rug 60–70 cm beyond the table | Measurement Mistakes | Yes (≥ 600 mm) |
-| Bathroom niche depth 10–12 cm, height ≥ 30 cm | Passo a passo: banheiro renovado | New |
-| Cortineiro 15–20 cm wide for a double track | Cortineiro de Led | New |
-| Kitchen counter 88–92 cm high, 60–65 cm deep; upper cabinets 50–60 cm above, 35–38 cm deep; toe kick ~10 × 7 cm | Report cites a video that turned out to be a different one | Source unknown; verify elsewhere |
-| Wardrobe 55–60 cm deep; sliding doors save 50–60 cm in front | Report cites a video that turned out to be a different one | Source unknown; verify elsewhere |
-| Solar screen 1–3 % openness on west façades | Report cites a video that turned out to be a different one | Source unknown; verify elsewhere |
+| Reynard Lowell, 21 Living Room Design Mistakes | Sofa ~2/3 of the wall, ≥ 18 in (~45 cm) of wall each side [00:43]; coffee table ~2/3 of the sofa, TV ~2/3 of the unit below it, the unit wider than the TV [01:44–02:25]; rug ≥ 15 cm wider than the sofa each side [02:25]; TV centre at seated eye level, ~42–48 in (107–122 cm) [03:26]; ≥ 24 in around furniture in small spaces, 36 in main paths [09:08]; curtain rod up to 2/3 of the way from window top to ceiling [17:47]; fabric ≥ 2× window width [18:11]; ~3000 K soft white, above 4000 K cool [19:30]; 80 % closed / 20 % open storage [21:14] | Sofa to coffee table 40–45 cm; TV centre 100–110 cm (it says 107–122 cm); furniture 10–15 cm off walls |
+| Reynard Lowell, The 9 Rules Behind EVERY Well-Designed Home | ~90 cm main walkways, ~60 cm in smaller homes [05:29] | "30 % of the wall free" and similar percentages |
+| Reynard Lowell, How To Light A Space | Warm white 2700–3000 K [00:32] | Sconce centre 150–160 cm |
+| Reynard Lowell, 7 Design Mistakes Making Your Home Feel Miserable | 2700–3000 K for rooms meant to relax [02:20] | — |
+| Johannes Lee, Scale and Proportion | Art centre 57–60 in [01:42]; 4–8 in between art and furniture, "not a strict rule" [02:23–02:49]; gallery gaps 2–3 in [04:28]; coffee table similar to the seat height or 1–2 in lower [08:55]; 14–18 in sofa to coffee table [09:39]; curtain rod 4–6 in above the frame, more if the wall allows [17:55–18:21] | Bedside tables "2/3 of the mattress height"; art group 60–75 % of the wall |
+| Julie Khuu, 21 INTERIOR DESIGN RULES | Front legs on the rug as the minimum [01:57]; furniture and bed 2–3 in off the wall [03:08] | Art centre 145–150 cm, art 15–25 cm above the sofa, gallery 5–8 cm, art 60–75 % of furniture width (none of these are in this video) |
+| Julie Khuu, Stop Making These Small Space Mistakes | Lounge seat depth 36–39 in (~90–100 cm) [09:38]; largest rug = room minus ~6 in from each wall [10:38]; ~36 in (90 cm) around a table to pull chairs out [13:46] | — |
+| Nick Lewis, Interior Design Mistakes Making Your Home Look CHEAP | Art ~6 in above a couch [10:10] | — |
+| cooper osinski, Design Rules Everyone Misunderstands | Style mix example 65 % / 25 % / 10 % [03:00] | — |
+| Built By Becker, 7 Layout Mistakes | Work triangle legs 4–9 ft, total 13–26 ft (same as NKBA) [03:35]; foyer 5–6 ft [01:54] | Entry transition "≥ 1.20 m" (it says 5–6 ft, ~1.5–1.8 m) |
+| Casa GNT (Maurício Arruda), Iluminação: TUDO sobre lâmpadas | ~3000 K cozy, ~6000 K cold for precise tasks, ~4500 K at the make-up mirror [01:07–02:40]; LED 9 W ≈ 900 lm ≈ old 60 W [04:12]; decorative filament LED ≤ 2 W [10:40] | IRC > 80/90; pendant 70–90 cm; LED strips in aluminium profiles |
+| Maurício Arruda, Como escolher… pendentes | Pendant base 80–90 cm above the tabletop [00:52] | — |
+| Casa GNT (Maurício Arruda), Dicas para unir cores | Pendant 80 cm above the table [00:33] | Paint test patch 50 × 50 cm |
+| Interlight, Iluminação LED altera a cor (IRC) | Common LEDs around IRC 80 drew complaints about reds; explains R9 [02:00–02:23] | "IRC ≥ 90 mandatory" |
+| Teste Design, Medidas Mínimas de Circulações | 60 cm minimum for circulation in general; 90 cm from table to wall with someone passing behind [00:49–01:30] | NBR 9050 doors 80 cm, corridors 90 cm, Ø 1.50 m turning |
+| Doma Arquitetura, A COZINHA IDEAL | 90 cm between two counters is common; more if cabinet doors open on both sides [03:51] | Triangle 3.6–7.5 m; oven clearance 70 cm |
+| PLANARQ, Balcão de cozinha | Counter depth ~60 cm; aisle ≥ 90 cm (1.20 m if also a corridor); eating counter 40–50 cm deep; 60 cm per seat; heights 86–93/95 cm (avg 90), 75–80 cm (table), 1.10 m (bar); ~30 cm seat-to-top (stools 60–65 / 80–85 cm); ≥ 30 cm knee space; toe kick 10–15 cm high × 10 cm deep; hood 60–80 cm above; ≥ 20 cm beside cooktop/sink, 40–50 cm between [03:41–16:39] | — (the report gave these under another title) |
+| PLANARQ, Área de serviço ou lavanderia | Tank ~50 × 40 cm; 60 cm counter; ≥ 5 cm around the washing machine; 40–50 cm counter beside the tank [17:54–19:32] | — |
+| PLANARQ, Cozinha planejada: 10 decorações fáceis de limpar | ~10 cm from sink cut-out to backsplash for a deck faucet [04:51] | Stone porosity, anti-slip ≥ 0.4 |
+| Bruna Cesário, 7 dicas para cozinha pequena e estreita | 60 cm counter + 90 cm aisle; 80 cm minimum in very narrow kitchens; ~10 cm shelves; 20–30 cm pantry cabinet; fridge ~75 cm deep [04:09–11:40] | — |
+| Harmo Arquitetura, Como escolher o tapete ideal | Living: at least the sofa's front legs on it, rug ending beyond the sofa's sides; bedroom: large rug around the bed, two side runners, or a wide runner at the foot [03:47–05:01] | — |
+| Portobello (Doma), Passo a passo: banheiro renovado | Vanity cabinet ~75 cm high with ~15 cm free below [17:31] | Niches 10–12 cm deep, ≥ 30 cm high |
+| Alisson AFR Service, Cortineiro de Led | No dimensions stated | Cortineiro 15–20 cm wide |
+
+No captions: Nick Lewis "Measurement Mistakes Most Homeowners Make!"
+(blocked). Its claimed dining rug 60–70 cm and pillow sizes stay
+unverified. Videos with no measurements in the captions (principles, styles,
+process): Japandi, 50 Interior Design Styles, Determining the Function of
+Each Room, Texture, Rules You Need to BREAK, Como medir um ambiente,
+Moodboard no PowerPoint, Ampliando ambientes pequenos, 12 Interior Design
+Rules You Should Ditch, Design brasileiro e o modernismo.
+
+Still unsourced from the report (no video says them): wall sconce 150–160 cm,
+side table within 45 cm of every seat, solar screen 1–3 % openness,
+wardrobe 55–60 cm deep, upper cabinets 50–60 cm above the counter.
 
 ## 5. Gaps the report found
 

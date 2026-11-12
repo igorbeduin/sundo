@@ -59,8 +59,12 @@ Put social and rest areas on dimmers or several switchable circuits.
 ## Colour temperature and quality
 
 - 2700–3000 K in living rooms and bedrooms; cooler light is acceptable in
-  kitchen, laundry and work areas [rule of thumb, Sienge]. Avoid 6500 K in
-  living areas.
+  kitchen, laundry and work areas [rule of thumb, Sienge; videos: Reynard
+  Lowell ×3; Maurício Arruda (~3000 K cozy, ~6000 K only where precision
+  matters)]. Avoid 6500 K in living areas.
+- Make-up mirror: ~4500 K [practitioner, video: Maurício Arruda].
+- Decorative filament LEDs: low power (≤ 2 W) to avoid glare [practitioner,
+  video: Maurício Arruda].
 - Keep one colour temperature per room unless there is a reason.
 - Colour rendering: see To verify.
 
@@ -85,6 +89,7 @@ Pendants over tables and islands: `sizing-rules.md`.
 ## To verify
 
 - A colour rendering (CRI/IRC) threshold such as "≥ 90 at mirrors, kitchen
-  and art" (no opened source yet).
+  and art" (no opened source yet; the Interlight video only says common LEDs
+  around IRC 80 render reds poorly and explains the R9 index).
 - Whether the published NBR 15575-1:2021 keeps the Table E.5 values (the 2021
   draft only renumbers it to E.3).

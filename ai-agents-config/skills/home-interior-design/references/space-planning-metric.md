@@ -8,7 +8,7 @@ sources: `sources.md`.
 1. How to report a clearance
 2. Clearance table
 3. Furniture fit
-4. Kitchen and bath
+4. Kitchen, laundry and bath
 5. Accessibility (NBR 9050)
 6. NBR 15575-1 housing rules
 7. Bodies
@@ -26,15 +26,17 @@ say so and state the trade-off; generous only when it costs nothing else.
 
 | Clearance | Minimum | Comfortable | Generous | Sources |
 | --- | --- | --- | --- | --- |
-| Main path (corridor, through a room) | 900 mm | 900–1200 mm | ≥ 1200 mm | NBR 9050:2020 corridor min 0.90 / recommended 1.20 [standard, via Sienge]; NKBA walkway ≥ 914 mm [guideline] |
-| Between furniture, or furniture and wall (e.g. bed side) | ~500 mm **provisional** (see To verify 1) | ≥ 600 mm | 750–900 mm | hola.com [practitioner] |
-| Sofa to coffee table | 300 mm | 350–450 mm | ~500 mm (deep sofas) | Hernest; Castlery [practitioner] |
-| Behind a dining seat | 813 mm (no one passes) | 914 mm (edge past) | 1118 mm (walk past) | NKBA [guideline] |
-| Kitchen work aisle | Brazilian min: to obtain | 1067 mm (one cook) | 1219 mm (two or more) | NKBA [guideline] |
-| Kitchen walkway | — | 914 mm | — | NKBA [guideline] |
+| Main path (corridor, through a room) | 900 mm | 900–1200 mm | ≥ 1200 mm | NBR 9050:2020 corridor min 0.90 / recommended 1.20 [standard, via Sienge]; NKBA walkway ≥ 914 mm [guideline]; ~90 cm main walkways [rule of thumb, videos: Reynard Lowell ×2] |
+| Secondary path, around furniture | 600 mm | 600–900 mm | — | ~60 cm in small homes / 24 in around furniture [rule of thumb, videos: Reynard Lowell ×2; Teste Design "60 cm minimum for circulation in general"] |
+| Between furniture, or furniture and wall (e.g. bed side) | ~500 mm **provisional** (see To verify 1) | ≥ 600 mm | 750–900 mm | hola.com [practitioner]; 600 as above |
+| Sofa to coffee table | 300 mm | 350–450 mm | ~500 mm (deep sofas) | Hernest; Castlery; 14–18 in (video: Johannes Lee) [rule of thumb] |
+| Behind a dining seat | 813 mm (no one passes) | ~900 mm (edge past) | 1118 mm (walk past) | NKBA 813 / 914 / 1118 [guideline]; 90 cm around the table to pull chairs out (videos: Julie Khuu; Teste Design) [rule of thumb] |
+| Kitchen aisle between counters | 800 mm (one cook, narrow kitchen) | 900 mm | 1067–1219 mm (one / two or more cooks) | 80 cm min, 90 cm recommended (video: Bruna Cesário); 90 cm common (videos: Doma Arquitetura; PLANARQ) [rule of thumb]; NKBA [guideline] |
+| Kitchen walkway | — | 914 mm | 1200 mm when it is also a corridor | NKBA [guideline]; 1.20 m with a corridor (video: PLANARQ) [practitioner] |
 
 The 600 mm dining figure seen in Portuguese blogs (chair against a wall) is
-unverified; see To verify.
+unverified; see To verify. Video timestamps for every video rule are in
+`video-library.md`.
 
 ## 3. Furniture fit
 
@@ -44,14 +46,37 @@ unverified; see To verify.
 - Measure the bed frame, not the mattress; the sofa seat, not the arm.
 - Leave the door swing and the window/curtain zone free.
 
-## 4. Kitchen and bath
+## 4. Kitchen, laundry and bath
 
 - Work triangle (sink, cooktop, fridge): total ≤ 7.9 m, each leg 1.2–2.7 m,
-  no major traffic through it [guideline, NKBA].
+  no major traffic through it [guideline, NKBA; same values in feet in the
+  video by Built By Becker].
 - Sink landing areas: 610 mm on one side, 457 mm on the other [guideline,
-  NKBA].
-- Width per seated diner at a counter or table: ≥ 610 mm [guideline, NKBA].
-- Brazilian counter heights: see To verify 4.
+  NKBA]. At least ~200 mm beside a cooktop or sink, 400–500 mm of work
+  surface between them [practitioner, video: PLANARQ].
+- Counter depth ~600 mm [rule of thumb, videos: PLANARQ; Bruna Cesário].
+- Counter height 860–930 mm, about 900 mm on average, adjusted to the main
+  user's height [rule of thumb, video: PLANARQ (86–93/95 cm); Decorfácil
+  (85–93 cm)].
+- Breakfast bar: 750–800 mm (table height, normal chairs), ~900 mm (counter
+  height) or ~1100 mm (bar height) [practitioner, video: PLANARQ]; about
+  300 mm between stool seat and counter top (stools ~600–650 mm for a 900 mm
+  counter, ~800–850 mm for 1100 mm); ≥ 300 mm knee space; eating surface
+  ≥ 400 mm deep [practitioner, video: PLANARQ].
+- Width per seated person at a counter or table: ~600 mm [rule of thumb,
+  NKBA ≥ 610 mm; video: PLANARQ 60 cm].
+- Toe kick (sóculo) under counters 100–150 mm high, ~100 mm deep
+  [practitioner, video: PLANARQ].
+- Range hood height: follow the manufacturer (video: PLANARQ mentions
+  600–800 mm above the counter) [practitioner].
+- Narrow kitchens: shelves of ~100 mm deep do not block the aisle; a
+  200–300 mm deep cabinet on the opposite wall works as a pantry
+  [practitioner, video: Bruna Cesário].
+- Laundry: tank ~500 × 400 mm; ≥ 50 mm free on each side and behind the
+  washing machine; 400–500 mm of counter beside the tank [practitioner,
+  video: PLANARQ "Área de serviço"].
+- Deck-mounted faucet: ~100 mm from the sink cut-out to the backsplash
+  [practitioner, video: PLANARQ "Cozinha planejada"].
 
 ## 5. Accessibility (NBR 9050:2020, corrected 2021)
 
@@ -103,10 +128,6 @@ designing for an average person; reject the community skill's single
    minimum (MCMV specification, seen in search results only) is provisional.
 2. NBR 9050:2020 360° turning rule (the 2015 slides from Unicamp show
    Ø 1.50 m; Sienge says 2020 changed it).
-3. Secondary path 600–900 mm and occasional squeeze point 450 mm (from the
-   curiositech community skill, uncited).
-4. Brazilian counter heights: sink counter 85–93 cm by main user, snack bar
-   ~105 cm, table-height counter 70–75 cm (Decorfácil only).
-5. Brazilian minimum kitchen aisle.
-6. Dining seat to wall 600 mm when the chair is against a wall (Portuguese
+3. Occasional squeeze point 450 mm (curiositech community skill, uncited).
+4. Dining seat to wall 600 mm when the chair is against a wall (Portuguese
    blogs, not opened).
