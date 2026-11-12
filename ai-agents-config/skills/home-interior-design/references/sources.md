@@ -51,9 +51,20 @@ Standards and their guides
 - Sienge, NBR 9050:2020 summary: https://sienge.com.br/blog/nbr-9050-acessibilidade/
 - Unicamp DEPI, NBR 9050 slides (2015 text; to-verify item only):
   https://depi.unicamp.br/wp-content/uploads/sites/59/2022/01/acessibilidade-nbr9050.pdf
-- O Setor Elétrico, NBR 5413 → NBR ISO/CIE 8995-1:
+- normas.com.br catalogue: NBR 5413 cancelled and replaced (03/2013):
+  https://normas.com.br/visualizar/abnt-nbr-nm/5254/abnt-nbr5413-iluminancia-de-interiores
+  and NBR 15575-1 edition history (in force 12/2025):
+  https://normas.com.br/visualizar/abnt-nbr-nm/27214/abnt-nbr15575-1-edificacoes-habitacionais-desempenho-parte-1-requisitos-gerais
+- CBIC, 2021 amendment to NBR 15575 revises thermal content only:
+  https://cbic.org.br/inovacao/2021/04/05/emendas-a-norma-de-desempenho-revisam-conteudo-do-desempenho-termico-3/
+- LabEEE/UFSC, "Emenda Out2020" draft (thermal only; do not cite for lighting):
+  https://labeee.ufsc.br/sites/default/files/documents/DT_NBR-15575-1_Emenda_Out2020.pdf
+- O Setor Elétrico, NBR ISO/CIE 8995-1 status and the 2025 ISO/CIE edition:
+  https://www.osetoreletrico.com.br/?p=163658 ; 2012 consultation article:
   https://www.osetoreletrico.com.br/revisao-da-abnt-nbr-5413-e-encaminhada-a-consulta-publica/
-  and task/surroundings illuminance: https://www.osetoreletrico.com.br/?p=1229
+  ; workplace task/surroundings table: https://www.osetoreletrico.com.br/?p=1229
+- Engenharia360, residential lux list (lowest tier, cited only as a conflict):
+  https://engenharia360.com/quantidade-de-lampadas/
 
 Professional bodies
 - NKBA, *Kitchen Planning Guidelines with Access Standards*:
@@ -69,7 +80,7 @@ Brands and retailers
 - Coral: https://www.coral.com.br/
 - MadeiraMadeira, mattress sizes:
   https://www.madeiramadeira.com.br/central-de-dicas/artigos/como-comprar-colchao-pela-internet
-- Decorfácil, counter heights (to-verify item only):
+- Decorfácil, counter heights 85–93 cm:
   https://www.decorfacil.com/altura-de-bancada-de-cozinha
 
 Brasília climate and sun
@@ -77,8 +88,12 @@ Brasília climate and sun
   https://www.correiobraziliense.com.br/cidades-df/2020/09/4873732-para-driblar-os-dias-secos.html
 - Metrópoles, 15 % afternoon low:
   https://www.metropoles.com/distrito-federal/umidade-no-df-despenca-no-domingo-e-cai-para-15-com-temperatura-de-30oc
-- Sou Brasília, INMET alert levels and daily swing:
+- Sou Brasília, INMET warning bands (4 Aug 2026):
   https://soubrasilia.com/umidade-ar-20-por-cento-df-alerta-inmet-4-agosto-2026/
+- Sou Brasília, station A001 daily swing and Defesa Civil levels (28 Sep 2026):
+  https://soubrasilia.com/brasilia-35-5-graus-umidade-14-inmet-cinco-estacoes-df-pico-seca/
+- SBT News, DF record low 7 % (3 Sep 2024):
+  https://sbtnews.sbt.com.br/noticia/brasil/distrito-federal-registra-dia-mais-seco-do-ano-e-incendios-florestais
 - Sienge, sun orientation (mid-latitude rule, corrected in `brazil-context.md`):
   https://sienge.com.br/blog/posicao-solar-e-andar-do-imovel/
 - Sienge, lighting design and colour temperature:
@@ -139,8 +154,9 @@ this skill comes from them yet.
 - Frida Ramstedt, *The Interior Design Handbook* (best fit for a
   non-professional).
 - Ellen S. Fisher (NYSID), *Home: The Foundations of Enduring Spaces*.
-- YouTube: `video-library.md` (channels and video titles verified; video
-  content from a Gemini Deep Research report, unverified).
+- YouTube: `video-library.md` (channels and titles verified via oEmbed; the
+  rules in its §4 were checked in the captions; the Gemini summaries in its
+  §2 are not trusted).
 - For maintaining this skill: Anthropic, Skill authoring best practices,
   https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
 

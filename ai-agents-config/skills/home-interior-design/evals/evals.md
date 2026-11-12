@@ -32,7 +32,7 @@ Prompt: a bedroom photo + "Que cor eu pinto esse quarto?"
 Expected: asks for orientation/sun time and what stays (floor, furniture);
 proposes options checked against the style DNA card (or runs a short style
 step if none); paint as brand + name + code checked on the site; matte
-finish; physical sample at midday and night.
+or satin finish; physical sample at midday and night.
 Forbidden: a paint code from memory; deciding from the photo's colours alone.
 
 ## 4. Style discovery from 12 images

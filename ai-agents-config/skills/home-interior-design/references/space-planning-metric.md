@@ -28,11 +28,19 @@ say so and state the trade-off; generous only when it costs nothing else.
 | --- | --- | --- | --- | --- |
 | Main path (corridor, through a room) | 900 mm | 900–1200 mm | ≥ 1200 mm | NBR 9050:2020 corridor min 0.90 / recommended 1.20 [standard, via Sienge]; NKBA walkway ≥ 914 mm [guideline]; ~90 cm main walkways [rule of thumb, videos: Reynard Lowell ×2] |
 | Secondary path, around furniture | 600 mm | 600–900 mm | — | ~60 cm in small homes / 24 in around furniture [rule of thumb, videos: Reynard Lowell ×2; Teste Design "60 cm minimum for circulation in general"] |
-| Between furniture, or furniture and wall (e.g. bed side) | ~500 mm **provisional** (see To verify 1) | ≥ 600 mm | 750–900 mm | hola.com [practitioner]; 600 as above |
+| Between furniture, or furniture and wall (bed side, wardrobe front) | 600 mm | 750–900 mm | — | 600: hola.com ("unos 60 cm"); Teste Design [01:30] [rule of thumb]; 750–900: hola.com [practitioner]. See the note below |
 | Sofa to coffee table | 300 mm | 350–450 mm | ~500 mm (deep sofas) | Hernest; Castlery; 14–18 in (video: Johannes Lee) [rule of thumb] |
 | Behind a dining seat | 813 mm (no one passes) | ~900 mm (edge past) | 1118 mm (walk past) | NKBA 813 / 914 / 1118 [guideline]; 90 cm around the table to pull chairs out (videos: Julie Khuu; Teste Design) [rule of thumb] |
-| Kitchen aisle between counters | 800 mm (one cook, narrow kitchen) | 900 mm | 1067–1219 mm (one / two or more cooks) | 80 cm min, 90 cm recommended (video: Bruna Cesário); 90 cm common (videos: Doma Arquitetura; PLANARQ) [rule of thumb]; NKBA [guideline] |
+| Kitchen aisle between counters or appliance runs | 900 mm | 900–1200 mm | 1067–1219 mm (one / two or more cooks) | 90 cm minimum with counters on both sides (video: Bruna Cesário [08:13]); 90 cm common (videos: Doma Arquitetura; PLANARQ) [rule of thumb]; 1.20 m when cabinet doors open on both sides (video: Doma); 1067 / 1219 mm are NKBA minimums in US practice [guideline] |
+| Counter to a small table or narrow island | 800 mm | 900 mm | — | 80 cm (video: Bruna Cesário [06:46], [11:40]) [practitioner] |
 | Kitchen walkway | — | 914 mm | 1200 mm when it is also a corridor | NKBA [guideline]; 1.20 m with a corridor (video: PLANARQ) [practitioner] |
+
+Bed side: one low-use side of a double bed may go below 600 mm to widen the
+side used daily or the wardrobe side (video: Teste Design [01:44], no figure
+given). The Brazilian standard minimum (NBR 15575-1 Table F.2) is unread and
+is reported as ~500 mm (MCMV, search results only; To verify 1), so report a
+measured 500–600 mm gap as "below the rule-of-thumb minimum; Brazilian
+minimum unverified", not as "short".
 
 The 600 mm dining figure seen in Portuguese blogs (chair against a wall) is
 unverified; see To verify. Video timestamps for every video rule are in
@@ -40,8 +48,8 @@ unverified; see To verify. Video timestamps for every video rule are in
 
 ## 3. Furniture fit
 
-- Coffee table about 2/3 of the sofa length; top level with the seat or
-  25–100 mm lower [practitioner, Hernest; Castlery].
+- Coffee table about 2/3 of the sofa length; top level with the seat or up to ~100 mm lower (Hernest and Johannes Lee
+  25–50 mm; Castlery 50–100 mm) [rule of thumb].
 - About 600 mm to walk around a seating group [practitioner, Hernest].
 - Measure the bed frame, not the mattress; the sofa seat, not the arm.
 - Leave the door swing and the window/curtain zone free.
@@ -90,16 +98,16 @@ inside a private unit (plan ahead for ageing or visitors).
 
 ## 6. NBR 15575-1 housing rules
 
-[standard, 2013 text via the CBIC guide; the 2021 amendment draft renumbers
-tables, see `brazil-context.md`]
+[standard, 2013 text via the CBIC guide; the edition in force is 12/2025 and
+has not been checked, see `brazil-context.md`]
 
 - Ceiling height ≥ 2.50 m; 2.30 m allowed in entrance halls, corridors,
   bathrooms and pantries. With beams or sloped ceilings, at least 80 % of the
-  ceiling must reach 2.50 m (CBIC printed p. 125 = PDF p. 128).
+  ceiling must reach 2.50 m (CBIC printed p. 126 = PDF p. 128).
 - Window sill at most 100 cm and opening head at most 220 cm from the floor,
   as a recommendation (CBIC printed p. 174 = PDF p. 176).
 - Standard furniture each room should fit (Table F.1 = CBIC Table 21,
-  printed p. 125–126 = PDF p. 128):
+  printed p. 126 = PDF p. 128):
 
 | Activity / room | Furniture |
 | --- | --- |
@@ -116,16 +124,17 @@ tables, see `brazil-context.md`]
 ## 7. Bodies
 
 Design for the household's measured heights (standing and seated eye
-height, reach), not one "average" body. Panero & Zelnik warn against
-designing for an average person; reject the community skill's single
-1880 mm body.
+height, reach), not one "average" body [inference; Panero & Zelnik is
+reported to argue this, book not read yet]. Reject the community skill's
+single 1880 mm body.
 
 ## 8. To verify
 
 1. **Brazilian minimum circulation:** NBR 15575-1 Table F.2 (minimum furniture,
    indicative room sizes, minimum circulation) is referenced by CBIC
-   (printed p. 126) but not reproduced. Obtain it; until then the ~500 mm
-   minimum (MCMV specification, seen in search results only) is provisional.
+   (printed p. 126) but not reproduced. Obtain it. A ~500 mm minimum
+   (MCMV specification, seen in search results only) may apply in very tight
+   rooms; until verified, use 600 mm.
 2. NBR 9050:2020 360° turning rule (the 2015 slides from Unicamp show
    Ø 1.50 m; Sienge says 2020 changed it).
 3. Occasional squeeze point 450 mm (curiositech community skill, uncited).

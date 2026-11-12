@@ -7,7 +7,7 @@ every video ID was resolved through YouTube oEmbed (real title and channel).
 
 **Trust level:** titles and channels below are verified. The "report says"
 column is Gemini's summary and is **not** trusted. Section 4 lists what the
-videos actually say, checked in their YouTube captions (34 of 35 videos;
+videos actually say, checked in their YouTube captions (34 of 36 videos;
 captions read 2026-11-11, timestamps in mm:ss). Only section 4 may be quoted,
 and the reference files already carry those rules with their tags.
 
@@ -112,9 +112,9 @@ captions" means the report's claim is unsupported and was dropped.
 | Julie Khuu, Stop Making These Small Space Mistakes | Lounge seat depth 36–39 in (~90–100 cm) [09:38]; largest rug = room minus ~6 in from each wall [10:38]; ~36 in (90 cm) around a table to pull chairs out [13:46] | — |
 | Nick Lewis, Interior Design Mistakes Making Your Home Look CHEAP | Art ~6 in above a couch [10:10] | — |
 | cooper osinski, Design Rules Everyone Misunderstands | Style mix example 65 % / 25 % / 10 % [03:00] | — |
-| Built By Becker, 7 Layout Mistakes | Work triangle legs 4–9 ft, total 13–26 ft (same as NKBA) [03:35]; foyer 5–6 ft [01:54] | Entry transition "≥ 1.20 m" (it says 5–6 ft, ~1.5–1.8 m) |
-| Casa GNT (Maurício Arruda), Iluminação: TUDO sobre lâmpadas | ~3000 K cozy, ~6000 K cold for precise tasks, ~4500 K at the make-up mirror [01:07–02:40]; LED 9 W ≈ 900 lm ≈ old 60 W [04:12]; decorative filament LED ≤ 2 W [10:40] | IRC > 80/90; pendant 70–90 cm; LED strips in aluminium profiles |
-| Maurício Arruda, Como escolher… pendentes | Pendant base 80–90 cm above the tabletop [00:52] | — |
+| Built By Becker, 7 Layout Mistakes | Work triangle legs 4–9 ft (as NKBA), total 13–26 ft (NKBA gives only ≤ 26 ft) [03:35]; foyer 5–6 ft [01:54] | Entry transition "≥ 1.20 m" (it says 5–6 ft, ~1.5–1.8 m) |
+| Casa GNT (Maurício Arruda), Iluminação: TUDO sobre lâmpadas | ~3000 K cozy, ~6000 K cold for precise tasks, ~4500 K at the make-up mirror [01:07–02:40]; LED 9 W ≈ 900 lm ≈ old 60 W [04:12]; IRC 80–100 "the most faithful" [04:31]; decorative filament LED ≤ 2 W [10:40] | "IRC ≥ 90" as a rule; pendant 70–90 cm; LED strips in aluminium profiles |
+| Maurício Arruda, Como escolher… pendentes | Pendant base 80–90 cm above the tabletop [00:52]; filament bulbs "2 ou 4 watts" [02:16] | — |
 | Casa GNT (Maurício Arruda), Dicas para unir cores | Pendant 80 cm above the table [00:33] | Paint test patch 50 × 50 cm |
 | Interlight, Iluminação LED altera a cor (IRC) | Common LEDs around IRC 80 drew complaints about reds; explains R9 [02:00–02:23] | "IRC ≥ 90 mandatory" |
 | Teste Design, Medidas Mínimas de Circulações | 60 cm minimum for circulation in general; 90 cm from table to wall with someone passing behind [00:49–01:30] | NBR 9050 doors 80 cm, corridors 90 cm, Ø 1.50 m turning |
@@ -122,13 +122,14 @@ captions" means the report's claim is unsupported and was dropped.
 | PLANARQ, Balcão de cozinha | Counter depth ~60 cm; aisle ≥ 90 cm (1.20 m if also a corridor); eating counter 40–50 cm deep; 60 cm per seat; heights 86–93/95 cm (avg 90), 75–80 cm (table), 1.10 m (bar); ~30 cm seat-to-top (stools 60–65 / 80–85 cm); ≥ 30 cm knee space; toe kick 10–15 cm high × 10 cm deep; hood 60–80 cm above; ≥ 20 cm beside cooktop/sink, 40–50 cm between [03:41–16:39] | — (the report gave these under another title) |
 | PLANARQ, Área de serviço ou lavanderia | Tank ~50 × 40 cm; 60 cm counter; ≥ 5 cm around the washing machine; 40–50 cm counter beside the tank [17:54–19:32] | — |
 | PLANARQ, Cozinha planejada: 10 decorações fáceis de limpar | ~10 cm from sink cut-out to backsplash for a deck faucet [04:51] | Stone porosity, anti-slip ≥ 0.4 |
-| Bruna Cesário, 7 dicas para cozinha pequena e estreita | 60 cm counter + 90 cm aisle; 80 cm minimum in very narrow kitchens; ~10 cm shelves; 20–30 cm pantry cabinet; fridge ~75 cm deep [04:09–11:40] | — |
+| Bruna Cesário, 7 dicas para cozinha pequena e estreita | 60 cm counter + 90 cm aisle; "90 cm no mínimo" with counters on both sides [08:13]; 80 cm only to a table or small island [06:46], [11:40]; ~10 cm shelves; 20–30 cm pantry cabinet; fridge ~75 cm deep [04:09–11:40] | — |
 | Harmo Arquitetura, Como escolher o tapete ideal | Living: at least the sofa's front legs on it, rug ending beyond the sofa's sides; bedroom: large rug around the bed, two side runners, or a wide runner at the foot [03:47–05:01] | — |
 | Portobello (Doma), Passo a passo: banheiro renovado | Vanity cabinet ~75 cm high with ~15 cm free below [17:31] | Niches 10–12 cm deep, ≥ 30 cm high |
 | Alisson AFR Service, Cortineiro de Led | No dimensions stated | Cortineiro 15–20 cm wide |
 
 No captions: Nick Lewis "Measurement Mistakes Most Homeowners Make!"
-(blocked). Its claimed dining rug 60–70 cm and pillow sizes stay
+(blocked) and La-Z-Boy "The Right Way to Measure Your Room for Furniture"
+(not read). Its claimed dining rug 60–70 cm and pillow sizes stay
 unverified. Videos with no measurements in the captions (principles, styles,
 process): Japandi, 50 Interior Design Styles, Determining the Function of
 Each Room, Texture, Rules You Need to BREAK, Como medir um ambiente,

@@ -9,19 +9,19 @@ Always adapt to the measured room and the household's eye heights.
   legs on; or none, with a small rug floating in front) [rule of thumb,
   Ruggable; Homemade Lovely; videos: Harmo Arquitetura; Julie Khuu].
 - The rug ends beyond the sofa's sides: at least ~150 mm wider than the sofa
-  on each side [rule of thumb, video: Reynard Lowell (15 cm); video: Harmo
-  Arquitetura (ends after the sofa's sides)].
+  on each side [rule of thumb, Planner 5D; videos: Reynard Lowell (15 cm);
+  Johannes Lee (6–12 in); Harmo Arquitetura (ends after the sofa's sides)].
 - Bare floor between rug edge and wall: 200–460 mm in normal rooms, up to
-  ~900 mm in large rooms [rule of thumb, Homemade Lovely; Ruggable]. Largest
-  sensible rug: the room minus ~150 mm on every side [practitioner, video:
-  Julie Khuu].
+  ~900 mm in large rooms [rule of thumb, Homemade Lovely; Ruggable]. Upper
+  bound: never larger than the room minus ~150 mm on every side
+  [practitioner, video: Julie Khuu]; 200 mm or more is the usual border.
 - **Dining:** ≥ 600 mm beyond the table edge on every side so chairs stay on
-  the rug when pulled out; measure an extending table with the leaf in. Round
-  table: rug diameter ≈ table diameter + ~1200 mm [rule of thumb, Ruggable
-  UK; hola.com].
+  the rug when pulled out [rule of thumb, Ruggable UK; hola.com]; measure an
+  extending table with the leaf in [inference]. Round table: rug diameter ≈
+  table diameter + ~1200 mm [practitioner, Ruggable UK].
 - **Bedroom:** 450–600 mm beyond the sides (and foot) of the bed, or under the
   lower two-thirds of the bed with the bedside tables off the rug [rule of
-  thumb, Spoak; Designer Trapped; Homemade Lovely]. Alternatives when the
+  thumb, Spoak; Designer Trapped]. Alternatives when the
   sides are tight: two runners along the sides, or a wide runner across the
   foot of the bed [practitioner, video: Harmo Arquitetura].
 - When torn between two sizes, the larger one usually reads better [rule of
@@ -33,12 +33,16 @@ Always adapt to the measured room and the household's eye heights.
 
 - Centre of a single piece or of a group at ~1450–1520 mm from the floor
   (57–60″) [rule of thumb, Framebridge; Hunker; hola.com; video: Johannes
-  Lee]. Adjust to the household's
-  measured standing eye height (lower for shorter people) [inference].
+  Lee]. Adjust to the household's measured standing eye height (lower for
+  shorter people) [practitioner, video: Johannes Lee "adjust it according to
+  your own eye level"].
+- Width of the piece or group: about 2/3 to 3/4 of the furniture below,
+  never less than half [rule of thumb, Fine Art America; video: Johannes
+  Lee].
 - Bottom edge 100–250 mm above the furniture below; ~150 mm is a safe
   default [rule of thumb, Framebridge; Hunker; Fine Art America; videos:
   Johannes Lee (4–8 in, "not a strict rule"); Nick Lewis (~6 in)].
-- Gallery wall: gaps 50–150 mm (smaller frames, smaller gaps); treat the
+- Gallery wall: gaps 50–150 mm; treat the
   group as one block centred at the same height [rule of thumb, Hunker;
   video: Johannes Lee (2–3 in)].
 - Hallways are viewed standing and moving: centre may go higher [practitioner,
@@ -50,8 +54,9 @@ Always adapt to the measured room and the household's eye heights.
   fixture with a ~2.40 m ceiling; raise for higher ceilings (~75 mm per extra
   300 mm of ceiling) [rule of thumb, Studio McGee; Kylie M; videos: Maurício
   Arruda (80–90 cm; 80 cm)].
-- Fixture width: between half and two-thirds of the table width
-  [rule of thumb, hola.com; Kylie M].
+- Fixture width: at least half the table width [rule of thumb, hola.com;
+  Kylie M], up to about two-thirds [practitioner, hola.com], and ending at
+  least ~300 mm inside the table edge [practitioner, Kylie M].
 - Over an island: 760–910 mm above the counter, ~760 mm between pendants,
   ≥ 150 mm from the counter ends [practitioner, Studio McGee].
 - Check ceiling height first: Brazilian minimum is 2.50 m
@@ -61,7 +66,8 @@ Always adapt to the measured room and the household's eye heights.
 
 - Viewing distance 1.2–1.6 × the screen diagonal: ~1.2× for an immersive
   ~40° field (THX), ~1.6× for the commonly quoted 30° (often attributed to
-  SMPTE, which never directly recommended it) [rule of thumb, Wikipedia].
+  SMPTE, though no direct SMPTE recommendation has been found) [rule of
+  thumb, Wikipedia; hola.com].
 - 55″ (~140 cm diagonal) → ~1.7–2.2 m; 65″ → ~2.0–2.6 m [inference].
 - Screen centre at seated eye height, typically ~1070–1220 mm from the floor
   (42–48 in) [practitioner, video: Reynard Lowell]; check with the
@@ -71,8 +77,8 @@ Always adapt to the measured room and the household's eye heights.
 
 ## Sofa, coffee table and wall
 
-- Coffee table about 2/3 of the sofa length; its top level with the seat or
-  25–50 mm lower [rule of thumb, Hernest; Castlery; video: Johannes Lee].
+- Coffee table about 2/3 of the sofa length; its top level with the seat or up to ~100 mm lower (Hernest and Johannes Lee
+  25–50 mm; Castlery 50–100 mm) [rule of thumb].
 - Sofa about 2/3 of the wall behind it, leaving ≥ ~450 mm of wall on each
   side when possible [practitioner, video: Reynard Lowell].
 - Lounge seating: seat depth ~900–1000 mm feels "loungey" [practitioner,
@@ -84,8 +90,13 @@ Always adapt to the measured room and the household's eye heights.
   way between the frame and the ceiling) to make windows look taller [rule
   of thumb, hola.com; videos: Johannes Lee (4–6 in, more if the wall allows);
   Reynard Lowell (2/3 of the way)].
-- Total fabric width at least 2× the window width (a 2 m window needs ~4 m of
-  fabric, or two 2 m panels) [practitioner, video: Reynard Lowell].
+- Rod or track extending ~150–300 mm beyond each side of the frame, so the
+  open curtain clears the glass [rule of thumb, hola.com; video: Johannes
+  Lee (6–12 in)].
+- Total fabric width about 2× the width it covers: 2× the window width
+  (Reynard Lowell; a 2 m window needs ~4 m of fabric) or 2× the rod width
+  (Johannes Lee) [rule of thumb, videos].
+- Hem at the floor or ~10–15 mm above it [practitioner, video: Johannes Lee ("half an inch")].
 - With a cortineiro, the rod or track goes inside it.
 
 ## Beds and bedside tables
@@ -99,17 +110,18 @@ Always adapt to the measured room and the household's eye heights.
 | --- | --- |
 | Solteiro | 78 × 188 or 88 × 188 |
 | Solteirão | 96 × 188 |
+| Viúva | 128 × 188 |
 | Casal | 138 × 188 |
 | Queen | 158 × 198 |
-| King | 186 × 198 (some brands 193 × 203) |
+| King | 193 × 203 or 186 × 198 — both are sold as "King" |
 
-US sizes (twin, full, queen, king in inches) do not apply.
+Size names are not standardised: MadeiraMadeira's size guide calls
+193 × 203 "Super King", while product listings on the same site sell both
+193 × 203 and 186 × 198 as "King", and one listing's title and spec table
+disagree [practitioner, MadeiraMadeira guide and product pages]. Always read
+the listed cm, check the spec table against the title, and measure the bed
+frame. US sizes (twin, full, queen, king in inches) do not apply.
 
 ## To verify
 
-- Curtains extending 200–300 mm beyond each side of the frame (single source,
-  hola.com); length to the floor or 10–20 mm above (no opened source).
-- Art width about 2/3 of the furniture below, never less than half (single
-  source, Fine Art America).
-- Viúva (128 × 188) and Super King (193 × 203) mattress names: reported by one
-  member, not seen on the MadeiraMadeira page by another.
+None open. Re-check brand-specific sizes (rugs, mattresses) at the store.

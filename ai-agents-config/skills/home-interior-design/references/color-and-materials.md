@@ -25,15 +25,19 @@ Tags and sources: `sources.md`.
 
 ## Finishes by room
 
-[rule of thumb, Correio Braziliense]
+[practitioner, Correio Braziliense, unless tagged otherwise]
 
 | Where | Finish |
 | --- | --- |
-| Living rooms, bedrooms | Matte (hides wall flaws, deepens dark colours) |
+| Living rooms, bedrooms | Matte or satin (acetinado); matte hides wall flaws and deepens dark colours |
 | Ceilings | Matte |
-| Kitchens, bathrooms, corridors, children's rooms (walls that get scrubbed) | Eggshell or satin (acetinado) |
+| Kitchens | Satin (acetinado) |
+| Corridors, halls | A subtle sheen (satin) |
+| Bathrooms | A moisture- and mould-resistant product; satin is common [inference] |
+| Children's rooms, walls that get scrubbed | Satin and a premium or better class [inference] |
 
-Satin on uneven walls shows flaws: the wall needs more preparation.
+Semi-gloss (semibrilho) on uneven walls shows flaws: the wall needs extra
+filler and sanding.
 
 ## Paint classes (NBR 15079)
 
@@ -70,6 +74,6 @@ class in the 2019 revision of NBR 15079.
 
 ## To verify
 
-- LRV bands (white 82–94, off-white 73–81, light 55–72, medium 20–40,
-  dark 2–10; single source, Kylie M).
+- LRV bands (white 82–94, off-white 73–81, light 55–72, light-medium 40–55,
+  medium 20–40, medium-dark 10–20, dark 2–10; single source, Kylie M).
 - Whether Suvinil and Coral publish LRV per colour.

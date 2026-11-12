@@ -88,7 +88,7 @@ already chose, never to steer.
 
 | Style | Typical traits |
 | --- | --- |
-| Brazilian modernism | Solid Brazilian woods (freijó, jacarandá, imbuia), cane and leather, low generous seating, sculptural wood forms, openness to garden and light. Designers: Sergio Rodrigues (Mole armchair), Joaquim Tenreiro, José Zanine Caldas, Lina Bo Bardi. |
+| Brazilian modernism | Solid Brazilian woods (jacarandá; also freijó and imbuia), cane (palhinha) and leather, low generous seating, sculptural wood forms, openness to garden and light. Designers: Sergio Rodrigues (Mole armchair), Joaquim Tenreiro, José Zanine Caldas, Lina Bo Bardi. |
 | Tropical / biophilic | Plants as structure, natural fibres, shade and cross ventilation, greens and earth tones, indoor-outdoor continuity. |
 | Contemporary | Current, clean lines, neutral base with one strong element, mixed materials. |
 | Minimalist | Few objects, hidden storage, monochrome or tight palette, negative space. |
@@ -107,13 +107,14 @@ already chose, never to steer.
 | Transitional | Classic silhouettes with simplified detail, neutral palette. |
 | Vintage / retro | Pieces from one or more past decades, colour of their era, patina. |
 
-Source for the Brazilian designers and woods: Elle Decoration on Sergio
-Rodrigues (see `sources.md`); other traits are common design vocabulary
-[rule of thumb].
+Source for the Brazilian designers, the Mole armchair, jacarandá and cane:
+Elle Decoration on Sergio Rodrigues (see `sources.md`). Freijó, imbuia,
+leather and the other traits are common design vocabulary [inference, not
+sourced].
 
 ## 7. Mixing styles
 
-One dominant language, one secondary and accents [rule of thumb]. No fixed
+One dominant language, one secondary and accents [inference]. No fixed
 ratio (one designer's example: 65 % mid-century, 25 % contemporary, 10 %
 "something unexpected" [practitioner, video: cooper osinski]). Repetition of a colour, wood tone or metal across rooms ties a mix
 together. Vary pattern scale (large + medium + small) and keep solids as
