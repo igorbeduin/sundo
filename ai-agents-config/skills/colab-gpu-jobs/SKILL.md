@@ -1,0 +1,120 @@
+---
+name: colab-gpu-jobs
+description: >-
+  Runs heavy GPU jobs on the owner's Google Colab (Colab Pro, included in
+  Google AI Pro) from the terminal with the `colab` CLI: checks the
+  compute-unit balance, handles the oauth2 login through the owner's terminal
+  window, starts a GPU VM (L4 by default), uploads inputs, runs the job in the
+  background with a sentinel file, fetches the results, always stops the VM
+  and reports the units spent. First recipe: Blender Cycles renders on the GPU
+  (OptiX, OIDN denoiser). Use when the user mentions Google Colab, Colab Pro,
+  "usar meu colab", "roda no Colab", "renderizar no Colab", "render na GPU",
+  "render pesado", GPU render, Blender render on GPU, compute units,
+  "unidades de computação", a job too heavy for the laptop, or when a render
+  or other long CPU/GPU job is about to run locally on the owner's weak
+  machine.
+---
+
+# Colab GPU Jobs
+
+## Overview
+
+The owner's laptop is weak (a Cycles render that takes ~7 min there takes
+~24 s on a Colab L4). The owner has Colab Pro through Google AI Pro
+(600 compute units per cycle). This skill runs a job on a rented Colab VM with
+the `google-colab-cli` (`colab`), keeps cost under control and brings the
+results back. Proven end to end on 2026-11-12 (16 Blender renders on an L4,
+0.3 units).
+
+Before a long local render or other heavy job, ask the owner whether to run it
+on Colab instead. Quick work (Workbench previews, plan views, small scripts)
+stays local.
+
+Files in this skill (paths relative to this directory):
+
+| File | Role |
+| :--- | :--- |
+| `scripts/colab-login.sh` | oauth2 login in the owner's window, code read hidden |
+| `scripts/colab-job.sh` | `start` / `status` / `finish` / `stop` for background jobs |
+| `scripts/remote/*.py` | sent to the VM kernel by `colab-job.sh` (start, status, zip) |
+| `scripts/blender/setup_blender.py` | installs Blender on the VM |
+| `scripts/blender/render_jobs.py` | renders a JSON list of shots with Cycles on the GPU |
+| `references/colab-cli.md` | CLI facts, auth, gotchas, GPU choice |
+| `references/blender-render.md` | Blender recipe, timings, pitfalls |
+| `references/example-ape-502.md` | a real `jobs.json` (apartment renders) |
+
+## Rules
+
+1. Always pass `--auth=oauth2` before the subcommand
+   (`colab --auth=oauth2 <cmd>`). There is no `gcloud` here, so the default
+   `adc` fails. The scripts do this for you (`COLAB_AUTH`).
+2. Always name the session (`-s <name>`) and always stop it at the end, also
+   after errors and timeouts. Idle VMs burn units.
+3. Check `colab --auth=oauth2 usage` before and after; tell the owner the
+   units spent.
+4. Never block on a long `colab exec`; start the job in the background and
+   poll the sentinel file (`colab-job.sh`).
+5. Never `pkill -f '<pattern>'` locally with a pattern that is also in your
+   own command line: it killed the agent's own shell twice. Stop a background
+   task with `TaskStop` or kill by PID.
+6. Never put the owner's e-mail or tokens in files, logs or chat.
+
+## Workflow
+
+1. **Check auth and balance (free, read-only).**
+   `colab --auth=oauth2 usage` (`~/.local/bin/colab` if not on `PATH`).
+   It prints the balance, the usage rate and active assignments. If it fails
+   with an auth error, go to step 2; if a session is already active, ask the
+   owner before touching it (it may be someone else's work).
+2. **Login, only when needed.** Use the `owner-terminal` skill:
+   `~/.config/ai-agents/ai-agents-config/skills/owner-terminal/scripts/open-terminal.sh <this-skill>/scripts/colab-login.sh "Login do Google Colab" <scratchpad>/owner`.
+   Then tell the owner, as plain final text: open the link, choose the Google
+   AI Pro account, **tick every permission box** (Colab, Google Drive, Google
+   Cloud, or "Selecionar tudo"; unchecked boxes fail with "Scope has changed
+   ... openid userinfo.profile userinfo.email"), copy the code and paste it in
+   the window (it stays hidden), wait for `PRONTO`. Wait for
+   `<scratchpad>/owner/colab-login.exit` in a background command, then verify
+   with `colab --auth=oauth2 sessions` and `usage`. The token is cached in the
+   OS keyring, so later runs need no login.
+3. **Plan and estimate.** Pick the GPU (`L4` by default, see
+   `references/colab-cli.md`), estimate time and units from the measured
+   numbers, and tell the owner before a job that will cost more than a few
+   units.
+4. **Create the session.** `colab --auth=oauth2 new -s <name> --gpu L4`.
+   Use exact GPU names; an unknown one silently becomes an A100.
+5. **Set up and upload.** `colab --auth=oauth2 upload -s <name> <local> /content/<file>`
+   for each input. Setup scripts run with
+   `colab --auth=oauth2 exec -s <name> --timeout 900 -f <script.py>` (the
+   default `--timeout` is 30 s without output). For Blender:
+   `BLENDER_VERSION` must match the local version (`--env BLENDER_VERSION=5.2.0`
+   with `scripts/blender/setup_blender.py`); see `references/blender-render.md`.
+6. **Start the job in the background.**
+   `scripts/colab-job.sh start -s <name> -j <job> -- <command> [args...]`
+   (output in `/content/<job>.log`, exit code in `/content/<job>.done`).
+7. **Finish: poll, fetch, stop.** In a background Bash command
+   (`run_in_background`):
+   `scripts/colab-job.sh finish -s <name> -j <job> -o <local-dir> --results /content/out --max-wait <s> --interval 30`.
+   It polls `STATUS=` lines (never a log word), zips `--results` on the VM,
+   downloads and unzips into `<local-dir>` (plus `<job>.log`), stops the VM
+   in a trap and prints the balance. Exit codes: 0 ok, 3 job failed,
+   4 timeout, 5 poll errors, 6 download failed. Check the log on non-zero.
+8. **Confirm it stopped and report.** `colab --auth=oauth2 sessions` must
+   list no session of yours. Tell the owner, in Portuguese, what ran, how long,
+   where the results are and the units spent (balance before minus after).
+   When the result is visual, open the images on screen for the owner.
+
+## Common Mistakes
+
+1. Omitting `--auth=oauth2` (ADC error) or putting it after the subcommand.
+2. Forgetting `colab stop` after a failure: the VM keeps billing.
+3. Polling with a fragile regex over `colab exec` output and missing the
+   end of the job: use `colab-job.sh` (exact `STATUS=` line, sentinel file,
+   max wait).
+4. Running Blender setup with the default 30 s exec timeout: the download
+   alone takes ~26 s.
+5. Using the OptiX denoiser on the VM (fails); use OpenImageDenoise.
+6. Bare `colab ssh` with no session: it creates a billable runtime.
+7. Uploading a `.blend` whose textures are external files: they are missing
+   on the VM (pack them first, see `references/blender-render.md`).
+8. Starting a long local render without asking, on a machine that is ~15x
+   slower than an L4.
