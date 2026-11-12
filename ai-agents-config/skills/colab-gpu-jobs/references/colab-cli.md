@@ -68,7 +68,9 @@ A `400` on `new` with an accelerator means no entitlement for it; try `T4`.
   with `usage` before and after each job and report the difference.
 - Measured: 16 Cycles renders (1600x900, 512 samples) on an L4, setup
   included, cost 0.3 units.
-- Idle VMs keep billing until `stop`; `colab-job.sh finish` stops in a trap.
+- Idle VMs keep billing until `stop`; `colab-job.sh finish` always stops at a
+  normal end, but keeps the VM when interrupted while the job runs (exit 8;
+  see "Interrupted finish" in `SKILL.md`).
 
 ## Recovery
 

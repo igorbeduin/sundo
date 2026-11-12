@@ -58,6 +58,15 @@ Files in this skill (paths relative to this directory):
    own command line: it killed the agent's own shell twice. Stop a background
    task with `TaskStop` or kill by PID.
 6. Never put the owner's e-mail or tokens in files, logs or chat.
+7. Never run `colab-job.sh status`, a raw `colab exec` or any other `colab`
+   command on a session while `finish` is polling it: concurrent execs on one
+   kernel hung for minutes (issue #29). Read the `finish` output instead.
+   `colab-job.sh` enforces this with a per-session lock: `status` then prints
+   finish's last poll from its status file, and `start`/`stop` exit 7.
+8. Never kill `finish` to "unblock" it. Every `colab` call has a local
+   timeout, so it cannot hang forever. If you must end it early, send
+   `kill -TERM <pid>` (the pid is on the first line of its output; see
+   Interrupted finish below), not `TaskStop`, which may not let it clean up.
 
 ## Workflow
 
@@ -96,12 +105,34 @@ Files in this skill (paths relative to this directory):
    `scripts/colab-job.sh finish -s <name> -j <job> -o <local-dir> --results /content/out --max-wait <s> --interval 30`.
    It polls `STATUS=` lines (never a log word), zips `--results` on the VM,
    downloads and unzips into `<local-dir>` (plus `<job>.log`), stops the VM
-   in a trap and prints the balance. Exit codes: 0 ok, 3 job failed,
-   4 timeout, 5 poll errors, 6 download failed. Check the log on non-zero.
+   and prints the balance. Exit codes: 0 ok, 3 job failed, 4 timeout,
+   5 poll errors, 6 download failed, 7 session busy, 8 interrupted while the
+   job was running. A normal end (0, 3, 4, 5, 6) always stops the VM. Each
+   `colab` call is bounded by a local `timeout` (`COLAB_CALL_TIMEOUT`, 120 s;
+   a timed-out poll counts as a poll error). Check the log on non-zero.
 8. **Confirm it stopped and report.** `colab --auth=oauth2 sessions` must
    list no session of yours. Tell the owner, in Portuguese, what ran, how long,
    where the results are and the units spent (balance before minus after).
    When the result is visual, open the images on screen for the owner.
+
+## Interrupted finish
+
+`finish` traps SIGTERM, SIGINT and SIGHUP (a background process may ignore
+SIGINT, so use `kill -TERM <pid>`). It never stops a VM before its results are
+safe:
+
+- Job already done (`READY`, `DEAD`, `MISSING`, checked once more within
+  `COLAB_INTERRUPT_TIMEOUT`, 60 s): it packs and downloads, then stops the VM.
+- Job still running or state unknown: it fetches nothing, **keeps the VM**,
+  prints `VM KEPT` with the exact resume and stop commands, and exits 8. Pass
+  `--stop-on-interrupt` (or `COLAB_STOP_ON_INTERRUPT=1`) to stop it instead.
+- A second signal, or an unexpected exit, also keeps the VM and prints the
+  same commands.
+
+To resume, run the printed `colab-job.sh finish ...` again in the background
+(the job keeps running on the VM meanwhile). If the owner does not want the
+results, run the printed `colab-job.sh stop -s <name>`. Either way, a kept VM
+bills until it is stopped, so never leave exit 8 unhandled.
 
 ## Common Mistakes
 
@@ -118,3 +149,8 @@ Files in this skill (paths relative to this directory):
    on the VM (pack them first, see `references/blender-render.md`).
 8. Starting a long local render without asking, on a machine that is ~15x
    slower than an L4.
+9. Calling `status` (or `colab exec`) while `finish` polls the same session,
+   then killing `finish` to unblock it: on 2026-11-12 the old trap stopped the
+   VM before the download and 16 renders were lost. Read the `finish` output.
+10. Ending the turn after a `finish` exit 8 without resuming or stopping:
+    the VM keeps billing.
