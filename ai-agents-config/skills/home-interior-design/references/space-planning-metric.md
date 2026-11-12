@@ -53,6 +53,19 @@ unverified; see To verify. Video timestamps for every video rule are in
 - About 600 mm to walk around a seating group [practitioner, Hernest].
 - Measure the bed frame, not the mattress; the sofa seat, not the arm.
 - Leave the door swing and the window/curtain zone free.
+- **Delivery path before recommending large pieces** (sofa, bed frame,
+  headboard, wardrobe, tall bookcase, big table top): check the building's
+  elevator door (clear width x height) and cabin (inside width, depth,
+  height), stair turns if any, and the flat's entrance and room doors. A
+  rigid piece passes a door on its side when its smallest dimension is at
+  most the door's clear width minus ~40 mm (hands, blankets, packaging), and
+  its length must fit the cabin height or diagonal [inference]. When a
+  dimension of the path is unknown, say "medir a cabine/porta" next to the
+  item and prefer modular, knock-down or flat-pack pieces [inference].
+- **Side tables where the sofa ends have no floor** (a path or other
+  furniture right beside the arm): a C-shaped table whose base slides under
+  the sofa and whose top sits over the seat, a few cm above the arm (e.g.
+  top 0.64 m over a 0.62 m arm) [inference].
 
 ## 4. Kitchen, laundry and bath
 

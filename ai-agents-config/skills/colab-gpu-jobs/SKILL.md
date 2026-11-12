@@ -21,7 +21,9 @@ description: >-
 
 The owner's laptop is weak (a Cycles render that takes ~7 min there takes
 ~24 s on a Colab L4). The owner has Colab Pro through Google AI Pro
-(600 compute units per cycle). This skill runs a job on a rented Colab VM with
+(200 compute units a month; each grant expires after 90 days, so the balance
+plateaus near 600). The account runs **at most 2 GPU sessions at once**,
+shared by every agent and chat. This skill runs a job on a rented Colab VM with
 the `google-colab-cli` (`colab`), keeps cost under control and brings the
 results back. Proven end to end on 2026-11-12 (16 Blender renders on an L4,
 0.3 units).
@@ -39,8 +41,8 @@ Files in this skill (paths relative to this directory):
 | `scripts/remote/*.py` | sent to the VM kernel by `colab-job.sh` (start, status, zip) |
 | `scripts/blender/setup_blender.py` | installs Blender on the VM |
 | `scripts/blender/render_jobs.py` | renders a JSON list of shots with Cycles on the GPU |
-| `references/colab-cli.md` | CLI facts, auth, gotchas, GPU choice |
-| `references/blender-render.md` | Blender recipe, timings, pitfalls |
+| `references/colab-cli.md` | CLI facts, auth, GPU choice, cost and units, 2-session cap, recovery |
+| `references/blender-render.md` | Blender recipe, timings, variants, pitfalls, scene preparation lessons |
 | `references/example-ape-502.md` | a real `jobs.json` (apartment renders) |
 
 ## Rules
@@ -63,6 +65,12 @@ Files in this skill (paths relative to this directory):
    kernel hung for minutes (issue #29). Read the `finish` output instead.
    `colab-job.sh` enforces this with a per-session lock: `status` then prints
    finish's last poll from its status file, and `start`/`stop` exit 7.
+9. Plan for at most 2 GPU sessions in total across all agents (the account
+   cap). A third `new` fails with "Allocation refused (precondition failed)
+   ... too many active sessions"; retry it every 60 s instead of giving up
+   (a slot came back after 5 to 16 min on 2026-11-12). Split a batch across
+   2 sessions only when it exceeds ~20 min of GPU: setup costs ~1.5 min per
+   session and waiting for a slot usually costs more than it saves.
 8. Never kill `finish` to "unblock" it. Every `colab` call has a local
    timeout, so it cannot hang forever. If you must end it early, send
    `kill -TERM <pid>` (the pid is on the first line of its output; see
@@ -87,16 +95,22 @@ Files in this skill (paths relative to this directory):
    OS keyring, so later runs need no login.
 3. **Plan and estimate.** Pick the GPU (`L4` by default, see
    `references/colab-cli.md`), estimate time and units from the measured
-   numbers, and tell the owner before a job that will cost more than a few
-   units.
+   numbers (L4 ~1.94 units/h), check `Active assignments` in `usage` (rule 9)
+   and tell the owner before a job that will cost more than a few units.
 4. **Create the session.** `colab --auth=oauth2 new -s <name> --gpu L4`.
-   Use exact GPU names; an unknown one silently becomes an A100.
+   Use exact GPU names; an unknown one silently becomes an A100. When the
+   account is at its cap, loop `new` every 60 s in a background command.
 5. **Set up and upload.** `colab --auth=oauth2 upload -s <name> <local> /content/<file>`
    for each input. Setup scripts run with
    `colab --auth=oauth2 exec -s <name> --timeout 900 -f <script.py>` (the
    default `--timeout` is 30 s without output). For Blender:
    `BLENDER_VERSION` must match the local version (`--env BLENDER_VERSION=5.2.0`
    with `scripts/blender/setup_blender.py`); see `references/blender-render.md`.
+   The first exec right after `new` sometimes dies with "RuntimeError:
+   Connection was lost" and the CLI then hangs while the kernel is fine: wrap
+   it in a short local `timeout` (~240 s for a ~40 s setup), and on failure
+   retry it until the output shows the expected marker (`BLENDER_BIN=`);
+   test the output, not `$?`, when piping through `tail`.
 6. **Start the job in the background.**
    `scripts/colab-job.sh start -s <name> -j <job> -- <command> [args...]`
    (output in `/content/<job>.log`, exit code in `/content/<job>.done`).
@@ -110,9 +124,15 @@ Files in this skill (paths relative to this directory):
    job was running. A normal end (0, 3, 4, 5, 6) always stops the VM. Each
    `colab` call is bounded by a local `timeout` (`COLAB_CALL_TIMEOUT`, 120 s;
    a timed-out poll counts as a poll error). Check the log on non-zero.
+   For long batches pass `--keep-vm`: on 2026-11-12 the pack step hung on one
+   VM and, without it, the VM stopped and 8 renders were lost. With the VM
+   kept, fetch file by file (`colab ls` / `colab download`, which work even
+   when `exec` is wedged), then `colab-job.sh stop -s <name>`.
 8. **Confirm it stopped and report.** `colab --auth=oauth2 sessions` must
    list no session of yours. Tell the owner, in Portuguese, what ran, how long,
-   where the results are and the units spent (balance before minus after).
+   where the results are and the units spent (balance before minus after,
+   valid only when no other agent had a session meanwhile; otherwise
+   VM minutes x 1.94/h).
    When the result is visual, open the images on screen for the owner.
 
 ## Interrupted finish
@@ -154,3 +174,7 @@ bills until it is stopped, so never leave exit 8 unhandled.
    VM before the download and 16 renders were lost. Read the `finish` output.
 10. Ending the turn after a `finish` exit 8 without resuming or stopping:
     the VM keeps billing.
+11. Starting 3 or more GPU sessions in parallel (several agents each asking
+    for 2 or 3): most `new` calls are refused and agents wait for slots.
+12. Waiting on a setup `exec` that printed "Connection was lost": it will
+    not exit by itself; kill it by PID and retry (Workflow step 5).
