@@ -7,8 +7,14 @@ Proven on 2026-11-12: Blender 5.2.0 LTS, NVIDIA L4, Cycles with OptiX.
 | What | Time / cost |
 | :--- | :--- |
 | Download + extract Blender 5.2.0 on the VM | ~26 s |
-| 1600x900, 512 samples, adaptive 0.01, OIDN | ~24 s per image |
+| `new` -> setup -> upload (0.8 MB packed `.blend`) -> job started | ~1.5 min |
+| 1600x900, 512 samples, adaptive 0.01, OIDN, daylight interior | 21-29 s per image |
+| Same at night (3 point/spot lights, emissive shades, translucent curtains) | 28-34 s per image |
+| 945x1680 portrait | ~25 s by day, ~30 s at night |
+| Scene load before the first shot | ~1 min |
+| 9 images + setup in one session | ~10 min wall clock |
 | 16 images, setup included | 0.3 compute units |
+| L4 while assigned | ~1.94 compute units/hour |
 | Same kind of image (smaller) on the owner's laptop CPU | ~7 min |
 
 Workbench renders (plans, quick previews) are faster locally: no upload, no
@@ -44,6 +50,20 @@ VM start.
 8. The log has `DEVICE OPTIX [...]`, one `T <name> <seconds>s` per shot and
    `RENDER_OK <count>`.
 
+## Variants in one `.blend`
+
+For day/night, colour or material variants, keep one `.blend` and switch in a
+custom render script (or a per-shot hook): tag objects with a custom property
+(for example a role name) and swap their material per shot; tag emissive
+materials with another custom property and set Emission Strength to 0 for day
+shots, restoring it at night (emissive lamp shades otherwise glow by day).
+Pick the cameras for a variant from a Workbench preview first: a camera that
+does not see the swapped piece wastes a whole batch.
+
+To split a batch across 2 sessions, give the script a shard argument
+(`<part> <nparts>`, render shot i when i % nparts == part) or pass shot names
+after `jobs.json`; see "Launching several sessions" in `colab-cli.md`.
+
 ## jobs.json
 
 See the header of `scripts/blender/render_jobs.py` for every key. Shots set
@@ -68,5 +88,77 @@ example a ceiling hidden in the viewport). A real file is in
   (installed by `setup_blender.py`).
 - `collection.all_objects` yielded `None` in background mode in a local test;
   the script walks `objects` and `children` instead.
+- Flatpak Blender (local): it sees only `$HOME` unless given
+  `--filesystem=<dir>` for each scratch dir outside it, and its `/tmp` is
+  private (the Blender MCP `look` fails on files there). `--python <relative
+  path>` resolves against `/app/blender`, so always pass an absolute path.
 - Release URL pattern:
   `https://download.blender.org/release/Blender<major.minor>/blender-<version>-linux-x64.tar.xz`.
+
+## Scene preparation lessons
+
+Generic lessons from the 2026-11-12 interior renders (FreeCAD model ->
+Blender -> Cycles on an L4). Check any change with a ~320 px local Cycles test
+(~25 s on the laptop CPU at 48 samples) before sending a batch to Colab.
+
+### Saving and packing
+
+- New materials with zero users are dropped on save: set
+  `mat.use_fake_user = True` when a script creates materials that are only
+  assigned later (variants).
+- Posters and art: draw them with PIL as PNGs, map them on a plane with
+  explicit UVs (loop order bottom-left, bottom-right, top-right, top-left
+  gives a normal toward the viewer when right x up equals the room-facing
+  normal), then `bpy.ops.file.pack_all()` before saving the copy for Colab.
+
+### Geometry
+
+- Coplanar overlapping walls imported from FreeCAD render black strips in
+  Cycles. Boolean-union the walls (exact solver) into one object; per-face
+  materials survive when the slot order matches.
+- Wall faces of a unioned wall mesh may sit a few mm inside the nominal room
+  coordinates. An overlay panel (accent paint, wallpaper) placed at the
+  nominal plane ended up inside the wall and was invisible in the renders:
+  place overlays 2-5 mm in front of the measured face (`scene.ray_cast` from
+  inside the room gives the real face position).
+- Probe the real geometry with `scene.ray_cast` (furniture hidden) before
+  placing furniture or curtain tracks near mouldings, reveals and door leaves.
+
+### Materials and light
+
+- Architectural glass: mix Transparent BSDF with Glossy by Fresnel (no
+  refraction) and turn caustics off: about 3x faster interiors with daylight
+  still correct.
+- Dim rooms need 512 samples with adaptive threshold 0.01 to avoid blotches.
+- Night look that reads as lamp light (AgX): world background strength
+  ~0.015; point lights ~20 W (small table lamp), ~45 W (arc lamp or desk
+  spot, 95 deg cone, blend 0.6), 50-70 W (paper lantern or floor globe), warm
+  colour ~(1.0, 0.62, 0.32). Exposure 0.5 worked in a large light room; a small
+  room with dark walls needed 0.8 at night and 1.3 by day (world 1.0).
+- Emissive shades: strength ~0.4-0.6 and let the light inside do the
+  lighting; 1.2 at exposure 0.8 rendered as a flat white disc.
+
+### Soft furnishings and plants
+
+- Cushions: a plain cube with Subdivision 2 becomes a ball. Instead, a bmesh
+  cube, `subdivide_edges(cuts=4, use_grid_fill=True)`, thickness scaled by
+  `max(0.08, 1 - 0.85 * e**3)` with `e = max(|2y|, |2z|)`, then Subdivision 1
+  (render 2).
+- Open linen curtains: one vertical strip mesh (2 rows of vertices) with
+  `y = yc + 0.03 * sin(2 * pi * x / 0.065)`, smooth shading, material Mix
+  (Principled roughness 0.9, sheen 0.5 + Translucent) factor 0.35. No
+  Solidify needed.
+- Plants: many flattened UV spheres (10x6 segments) placed with one matrix
+  per leaf and merged into ONE mesh object per plant (34-70 leaves). Clamp
+  each leaf tip inside the room (reflect the azimuth when it crosses a wall),
+  or leaves poke through walls and windows.
+- Bed dressing: a headboard must rise clearly above the pillows to read in an
+  eye-level view; 50 cm standing shams on a 60 cm mattress hid a 110 cm
+  headboard, 42 cm shams with a 120 cm headboard left ~15 cm visible.
+
+### Cameras
+
+- Photo-matched camera: solve pose and focal length from wall corners and
+  wall-floor / wall-ceiling lines (Gauss-Newton with numpy in Blender's
+  Python), then overlay the edges of a Workbench render on the photo to verify
+  the geometry. This also validates model measurements against the photo.

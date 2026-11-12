@@ -74,6 +74,12 @@ Always adapt to the measured room and the household's eye heights.
   household's seated eye height. Avoid a window behind the viewer or opposite
   the screen (glare). The TV unit is wider than the TV [practitioner, same
   video].
+- Check what is left between the sideboard and the screen's lower edge
+  (centre height minus half the screen height; a 16:9 screen is ~0.49x its
+  diagonal tall, so a 65″ is ~0.81 m): a 65″ centred at 1.10 m over a 0.62 m
+  sideboard leaves only ~6–8 cm, so lamps, turntables or speakers on the
+  sideboard under the screen do not fit [inference]. Plan them elsewhere or
+  choose a lower unit.
 
 ## Sofa, coffee table and wall
 
@@ -103,6 +109,11 @@ Always adapt to the measured room and the household's eye heights.
 
 - Bedside table top roughly level with the mattress top, ~600–700 mm high
   [practitioner, hola.com].
+- A headboard must rise clearly above the pillows to be seen: on a ~60 cm
+  mattress, 50 cm standing shams hid a 110 cm headboard in an eye-level
+  render, while 42 cm shams with a 120 cm headboard left ~15 cm visible
+  [inference, render test]. Raise the art above it to match (centre
+  ~1.55–1.60 m instead of 1.45–1.52 m) [inference].
 - Brazilian mattress sizes [practitioner, MadeiraMadeira; sizes vary by
   brand, always measure the frame]:
 
