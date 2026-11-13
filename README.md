@@ -12,7 +12,7 @@ Clone the repository, run `./setup.sh` once (and again after you add tools or mo
 
 Sundo centralizes three kinds of agent configuration:
 
-- **Rules** — behavioral instructions for agents (question UX, link validation, diagrams, shell token savings, etc.).
+- **Rules** — behavioral instructions for agents (question UX, link validation, diagrams, etc.).
 - **Skills** — reusable `SKILL.md` packages with optional scripts, following the open Agent Skills layout.
 - **MCP servers** — JSON definitions merged from `ai-agents-config/mcp_config.json` into each tool’s MCP file.
 
@@ -43,7 +43,6 @@ sundo/
     │   ├── sundo-hub-first.md
     │   ├── mermaid-diagrams.md
     │   ├── respond-in-portuguese.md
-    │   ├── rtk-token-killer.md
     │   ├── times-in-local-brt.md
     │   └── web-link-validation.md
     └── skills/

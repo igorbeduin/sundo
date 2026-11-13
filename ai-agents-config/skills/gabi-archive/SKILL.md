@@ -67,7 +67,7 @@ Run these and summarize in a few lines, times in BRT:
 cd ~/Coding/gabi.archive
 gh api 'repos/igorbeduin/gabi.archive/issues?labels=agent-mode&state=open' \
   --jq '.[] | {number, mode: (.body|split("\n")[0])}'      # remote | local | paused
-rtk proxy npm run -s agent:next-issue                       # next, skipped (with reason), locked
+npm run -s agent:next-issue                                 # next, skipped (with reason), locked
 gh api 'repos/igorbeduin/gabi.archive/pulls?state=open' --jq '.[] | {number,title}'
 gh api 'repos/igorbeduin/gabi.archive/issues?labels=ready-for-human&state=open' --jq '.[] | {number,title}'
 gh api 'repos/igorbeduin/gabi.archive/issues?labels=needs-info&state=open'      --jq '.[] | {number,title}'
@@ -120,7 +120,7 @@ gh api 'repos/igorbeduin/gabi.archive/issues?labels=needs-triage&state=open'    
   (the deploy).
 - **`Refs #N`, not `Closes #N`**, when acceptance can only be measured in
   production after deploy. Never plan on force-pushing a published branch.
-- **Verification output:** run checks via `rtk proxy <cmd>; echo "exit=$?"` and
+- **Verification output:** run checks with `; echo "exit=$?"` and
   judge by the exit line, never by a background task's exit code or empty
   output. Do not run local CI while reviewer subagents build or test in the same
   worktree. `biome check --write --unsafe` only on files you just wrote.
