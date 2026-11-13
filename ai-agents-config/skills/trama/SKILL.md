@@ -64,7 +64,7 @@ comments are in Portuguese too (identifiers in English).
 cd ~/Coding/trama
 gh api 'repos/igorbeduin/trama/issues?labels=agent-mode&state=open' \
   --jq '.[] | {number, mode: (.body|split("\n")[0])}'          # remote | local | paused
-rtk proxy npm run -s agent:next-issue                           # next, skipped (with reason), locked
+npm run -s agent:next-issue                                     # next, skipped (with reason), locked
 gh api 'repos/igorbeduin/trama/pulls?state=open' --jq '.[] | {number,title}'
 gh api 'repos/igorbeduin/trama/issues?labels=ready-for-human&state=open' --jq '.[] | {number,title}'
 gh api 'repos/igorbeduin/trama/issues?labels=needs-info&state=open'      --jq '.[] | {number,title}'
@@ -124,7 +124,7 @@ gh api 'repos/igorbeduin/trama/issues?labels=agent-lote&state=open'      --jq '.
   after deploy (e.g. clock ticks via `wrangler tail`). Read "Aceite" and the
   decision comments before writing the commit. Force push is denied: never plan
   on rewriting a pushed lote branch.
-- **Verification:** `rtk proxy <cmd>; echo "exit=$?"`, judge by the exit line,
+- **Verification:** `<cmd>; echo "exit=$?"`, judge by the exit line,
   never by a background task's exit code. Start local CI only after the
   round's reviewers finish (they share `dist/` and `node_modules`).
   `biome check --write --unsafe` only on files you just wrote (it once removed
@@ -142,6 +142,5 @@ gh api 'repos/igorbeduin/trama/issues?labels=agent-lote&state=open'      --jq '.
 3. Treating an agent recommendation, the ADR 010 text or an issue body as an
    owner decision.
 4. Forgetting that a clock or routine change affects gabi.archive too.
-5. Running local CI while reviewers build in the same worktree, or trusting an
-   RTK summary as proof that tests passed.
+5. Running local CI while reviewers build in the same worktree.
 6. Leaving a decision only in the chat instead of in the issue.
