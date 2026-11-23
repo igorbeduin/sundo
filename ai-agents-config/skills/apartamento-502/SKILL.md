@@ -56,8 +56,8 @@ written in Portuguese too.
 | Editable floor plan model | `~/Courses/planta-apartamento/ape_502.FCStd` (repo `igorbeduin/planta-ape-502`, `README.md` has wall codes P1…P39 and the area table) |
 | 3D scene and renders | `~/Courses/planta-apartamento/blender/ape_502.blend`, previews in `blender/previews/`; driven through the `blender` MCP |
 | Photos of the rooms (before/after painting) | `~/Courses/planta-apartamento/fotos/` (README maps original names) |
-| 3D documentation page | the private Artifact "Apê 502 em 3D" |
-| Decisions page (owner picks options, choices saved in its db) | the private Artifact "Decisões do Apê 502" |
+| Design decisions (owner answers in `Escolha` / `Nota do dono`) | Notion › Planta do apartamento › Decisões do Apê 502 (database); an Artifact with the same name is only a viewer |
+| 3D notebook (calibration, finishes, rounds, decision log, what is left) | Notion › Planta do apartamento › Apê 502 em 3D (page); an Artifact with the same name is only a viewer |
 | Sources and URLs of every page | `~/Courses/planta-apartamento/blender/artifacts/` (`README.md` lists them) |
 | How renders, studies and the pages are run | `references/visualization-workflow.md` |
 
@@ -85,6 +85,8 @@ Read live, in parallel where possible:
    - Documentos: `Situação` IN ('Falta', 'Pendente de terceiros').
    - Decoração: all rows with `Status` != 'Descartado' (Ideia, Testando,
      Aprovado), with Ambiente, Tipo, Medidas, Preço, `Cabe?`.
+   - Decisões do Apê 502: rows with `Situação` = 'Aberta' (and any that
+     already have an `Escolha` or `Nota do dono`).
    - Lista de compras: `Status` IN ('Quero comprar', 'Pesquisando'), with
      Cômodo, Prioridade, Preço estimado, Medidas.
    - Radar de Compras: `Contexto` = 'Apartamento' AND `Situacao` = 'Monitorando',
@@ -131,7 +133,7 @@ loading; do not dump the snapshot.
 | A status change (tax paid, task done) | Update the task card and the Painel "Situação" line with the new date and a Linha do tempo entry. |
 | Floor plan edits | FreeCAD via the FreeCADMCP addon's XML-RPC server (`http://localhost:9875`, `execute_code`, target document `ape_502`, units mm). Work on a branch in `igorbeduin/planta-ape-502`; then update the Planta page in Notion. |
 | 3D visualization, renders, layout/colour/furniture studies, either page | Load `references/visualization-workflow.md` and follow it: work copies and a master backup, renders on Colab through `colab-gpu-jobs` (never on the laptop), a background subagent for long rounds, then its update checklist (master, report, Notion Decoração, Decisões do Apê 502, Apê 502 em 3D, Drive, memory). |
-| "What did I choose?" / continue the decisions | Read the `escolhas` collection of "Decisões do Apê 502" with `ArtifactData` and act on every `nota` before asking anything. |
+| "What did I choose?" / continue the decisions | Query the Notion database "Decisões do Apê 502" (open rows with `Escolha` or `Nota do dono` filled) and act on every answer and note before asking anything. |
 | A message to someone (condomínio, banco, vendedor) | Draft only; follow the owner's drafting rules (no colons, casual). Never send for the owner. |
 
 After any write, re-read the changed spot and say what was saved, with the
