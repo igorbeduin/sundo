@@ -10,7 +10,7 @@ Where each kind of information lives. This file holds **locations only**, never 
 | Plano de amortização — quitar em 10 anos (subpage) | `40d2916085e181b58f78d5ac00a43c24` |
 | Planta do apartamento (subpage: areas, measurements per room, doors/windows, "Pendências da planta", Decoração database) | `4142916085e1815fa584dac524212cbd` · https://app.notion.com/p/4142916085e1815fa584dac524212cbd |
 | Compras (top-level page shared with non-apartment purchases; holds the Radar database and the purchase dossiers) | `40e2916085e181ac9730f1c4cc1e061f` · https://app.notion.com/p/40e2916085e181ac9730f1c4cc1e061f |
-| Radar Black Friday — Máquinas de Lavar (LG & Samsung) (dossier under Compras; lava e seca buy plan and triggers at the top) | `40e2916085e181788069ded39f080a88` |
+| Radar Black Friday — Máquinas de Lavar (LG, Samsung & Hisense) (dossier under Compras; lava e seca buy plan and triggers at the top) | `40e2916085e181788069ded39f080a88` |
 
 New dossier pages may appear under Compras; fetch the Compras page to list them.
 
