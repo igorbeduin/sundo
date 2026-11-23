@@ -7,14 +7,17 @@ description: >-
   questions and records new things there. Covers the documental side (Ficha,
   matrícula, IPTU/TLP, ITBI, financiamento Caixa, condomínio, contas, seguros,
   documents and tasks), the projects (floor plan and measurements, decoração,
-  paint colours, 3D visualization in FreeCAD/Blender) and the shopping lists
+  paint colours, 3D visualization in FreeCAD/Blender with renders on Colab, and
+  the two tracking pages "Apê 502 em 3D" and "Decisões do Apê 502") and the shopping lists
   (Radar de Compras, price alerts, lava e seca). Use whenever the user mentions
   the apartment, "meu apartamento", "apê", "apto 502", "Sargento Wolf",
   "endereço/CEP para entrega", "matrícula", "escritura", "IPTU", "ITBI",
   "financiamento", "parcela", "amortização", "condomínio", "seguro",
   "boleto", "comprovante", "contrato", "o que diz a escritura",
   "planta", "medidas do cômodo", "cabe na sala?", "decoração", "ideia de
-  decoração", "tinta", "cor da parede", "móvel", "render", "Blender",
+  decoração", "tinta", "cor da parede", "móvel", "render", "renders", "Blender", "Colab",
+  "página de decisões", "Decisões do Apê 502", "Apê 502 em 3D", "atualiza o
+  artifact", "simulação na sala", "testa no 3D", "galeria em tela cheia",
   "lista de compras do apê", "o que falta comprar", "radar de compras",
   "alerta de preço", "lava e seca", "como estão as ofertas", or says
   "vamos trabalhar no apartamento", "como está o apê", "o que falta no
@@ -53,7 +56,10 @@ written in Portuguese too.
 | Editable floor plan model | `~/Courses/planta-apartamento/ape_502.FCStd` (repo `igorbeduin/planta-ape-502`, `README.md` has wall codes P1…P39 and the area table) |
 | 3D scene and renders | `~/Courses/planta-apartamento/blender/ape_502.blend`, previews in `blender/previews/`; driven through the `blender` MCP |
 | Photos of the rooms (before/after painting) | `~/Courses/planta-apartamento/fotos/` (README maps original names) |
-| 3D documentation page | the private Artifact "Apê 502 em 3D" (find it with the Artifact `list` action; read it before republishing) |
+| 3D documentation page | the private Artifact "Apê 502 em 3D" |
+| Decisions page (owner picks options, choices saved in its db) | the private Artifact "Decisões do Apê 502" |
+| Sources and URLs of every page | `~/Courses/planta-apartamento/blender/artifacts/` (`README.md` lists them) |
+| How renders, studies and the pages are run | `references/visualization-workflow.md` |
 
 Exact IDs and data-source URLs: `references/notion-map.md`.
 
@@ -124,7 +130,8 @@ loading; do not dump the snapshot.
 | A new document or evidence | Row in Documentos (Situação, Categoria, Tipo, Data, iCloud, Link, Notas; attach if ≤ 5 MB, compress scans first) and file the original in iCloud `Documents/Apartamento 502/<numbered folder>` via `~/.local/bin/rclone` to the `icloud:` remote, after the owner confirms. |
 | A status change (tax paid, task done) | Update the task card and the Painel "Situação" line with the new date and a Linha do tempo entry. |
 | Floor plan edits | FreeCAD via the FreeCADMCP addon's XML-RPC server (`http://localhost:9875`, `execute_code`, target document `ape_502`, units mm). Work on a branch in `igorbeduin/planta-ape-502`; then update the Planta page in Notion. |
-| 3D visualization, renders | `blender` MCP on `ape_502.blend`. Render headless with `nice`, low-res drafts first, and only when the owner is not using the machine (ask first). Update the "Apê 502 em 3D" Artifact at milestones. |
+| 3D visualization, renders, layout/colour/furniture studies, either page | Load `references/visualization-workflow.md` and follow it: work copies and a master backup, renders on Colab through `colab-gpu-jobs` (never on the laptop), a background subagent for long rounds, then its update checklist (master, report, Notion Decoração, Decisões do Apê 502, Apê 502 em 3D, Drive, memory). |
+| "What did I choose?" / continue the decisions | Read the `escolhas` collection of "Decisões do Apê 502" with `ArtifactData` and act on every `nota` before asking anything. |
 | A message to someone (condomínio, banco, vendedor) | Draft only; follow the owner's drafting rules (no colons, casual). Never send for the owner. |
 
 After any write, re-read the changed spot and say what was saved, with the
@@ -171,10 +178,13 @@ Notion link.
    da Meta") are wrong for an item with no target.
 4. Treating a Decoração idea as approved, or `Cabe?` as checked, without
    reading its Status and the room's measurements.
-5. Rendering in Blender while the owner is working (the machine is weak) or
-   inside the GUI instead of headless.
+5. Rendering on the laptop instead of Colab, or editing a page from a
+   scratchpad copy that the next session will not find (sources live in
+   `blender/artifacts/`).
 6. Forgetting to mirror a new document in both Notion and iCloud.
 7. Leaving the Painel date stale after a status change.
+8. Ending a render round without the update checklist: a page, Notion or
+   Drive left showing the previous state.
 
 ## Scope
 
