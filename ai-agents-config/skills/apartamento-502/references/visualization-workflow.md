@@ -1,9 +1,17 @@
 # Visualization workflow: renders, studies and the two tracking pages
 
 How the 3D visualization work on the apartment is run: Blender renders on
-Colab, layout/colour/furniture studies, and the two pages the owner follows,
-"Apê 502 em 3D" and "Decisões do Apê 502". Load this file whenever a request
+Colab, layout/colour/furniture studies, and the two places the owner follows,
+"Decisões do Apê 502" and "Apê 502 em 3D". Load this file whenever a request
 touches renders, a decoration study, a furniture test in 3D, or either page.
+
+**Notion is the primary place for both** (owner decision, 2026-11-23, so that
+any AI with a Notion connector and the owner on the phone can read them): the
+database "Decisões do Apê 502" and the page "Apê 502 em 3D", both children of
+Planta do apartamento (IDs in `notion-map.md`). The Artifacts with the same
+names are **viewers only** (full-screen galleries, interactive cards): update
+them after Notion, never instead of it, and never read the owner's choices
+from them anymore.
 
 Facts about the apartment (measurements, decided items, prices) stay in Notion
 and in each round's `RELATORIO.md`; this file only says where they are and how
@@ -27,16 +35,35 @@ Edit the copy under `blender/artifacts/` (or copy it back there right after).
 
 ## 2. The pages
 
-All pages are private Artifacts. Their URLs are in
-`blender/artifacts/README.md`. Before republishing a page that this session
+The two Notion places are described first; the viewers and study pages are
+private Artifacts whose URLs are in `blender/artifacts/README.md`. Before
+republishing an Artifact that this session
 has not published yet, `Artifact` `read` it (or publish with `url` and merge
 the live version the refusal returns: compare a few distinctive strings with
 the local source; if the live page has content the source lacks, merge it in
 first).
 
-### "Decisões do Apê 502" (folder `decisoes/`, file `decidir.html`)
+### "Decisões do Apê 502" in Notion (primary)
 
-The page where the owner chooses. It declares the `db` capability.
+One row per question. The owner answers by setting `Escolha` (one shared
+select; pick or create the value prefixed with the question, e.g. "Mesa da
+sala · …") and optionally `Nota do dono`. On every invocation that touches
+decisions, query the rows with `Situação` = 'Aberta' and non-empty `Escolha`
+or `Nota do dono`: for each answer, set `Situação` = 'Decidida' and
+`Decidido em`, act on the note, and run the update checklist (section 4).
+A new question is a new row: title = the question, `Cômodo`, `Situação`
+'Aberta', `Recomendada`, the body with the why, each option (render and plan
+uploaded with the Notion file-upload tools, pros and cons with every number as
+text, extra angles as file names plus the Drive folder), and an
+instruction callout at the top. When a question is superseded, set
+`Situação` = 'Substituída' and link the new row; never delete rows. Link the
+matching Decoração row in `Linha da Decoração`.
+
+### "Decisões do Apê 502" Artifact viewer (folder `decisoes/`, file `decidir.html`)
+
+The visual viewer of the same questions. It declares the `db` capability; its
+`escolhas` collection holds choices made before 2026-11-23 (already copied to
+Notion).
 
 - **Questions** are the entries of the JS array `const D=[ … ]`. Each entry:
   `id`, `room` (`sala`, `escritorio`, `quarto`), `short`, `q` (the question,
@@ -51,19 +78,25 @@ The page where the owner chooses. It declares the `db` capability.
   points to `img/v4x_<angles>_<k>.jpg`; use `extra` for new rounds.
 - **Already decided** is an HTML table ("Já decidido") above the questions;
   each room also has a lead paragraph. Keep both in sync with Notion.
-- **Owner choices** live in the db collection `escolhas`, one document per
-  question `id`, fields `opcao` (the option `v`), `rotulo`, `nota` (free text
-  the owner typed, often new requests) and `em`. Read it with `ArtifactData`
-  `list` before asking the owner anything the page may already answer, and
-  act on every `nota`. When a decision changes outside the page (a purchase,
-  a chat answer), `update` the document with its `if_version`.
+- **Legacy choices** are in the db collection `escolhas` (one document per
+  question `id`: `opcao`, `rotulo`, `nota`, `em`). Notion is now where the
+  owner answers; if the owner still picks something on the viewer, copy it to
+  the Notion row and say so.
 - A full-screen viewer is built in (click, ← →, swipe, "Tela cheia"). Keep it
   when editing.
 - After replacing a question, check the array still parses (extract
   `const D=[…]` and `eval` it with `node`) and that every referenced image
   exists before publishing.
 
-### "Apê 502 em 3D" (folder `ape-502-em-3d/`, file `ape-502-acabamentos.html`)
+### "Apê 502 em 3D" in Notion (primary)
+
+Same sections as the viewer below, as Notion blocks: a callout on top, tables
+for calibration and finishes, one section per room with the current round
+first and older rounds in toggles, the decision log as a table (data, item,
+por quê) and "O que falta" as a to-do list. Update it with targeted edits
+(`update_content` / `insert_content`), never `replace_content`.
+
+### "Apê 502 em 3D" Artifact viewer (folder `ape-502-em-3d/`, file `ape-502-acabamentos.html`)
 
 The project notebook: calibration against photos, finishes table, per-room
 versions, proposals, decision log, what is left.
@@ -172,13 +205,17 @@ Do all that applies, in this order, then give the owner the links:
    for options, `Aprovado` for decided or bought items with price and link,
    `Descartado` with the reason for dropped ones); update `Notas` of rows the
    decision affects, keeping their history (prepend the dated change).
-4. **Decisões do Apê 502**: replace or add the question, update the room lead
-   and the "Já decidido" table, update the `escolhas` document when a
-   decision was made outside the page.
-5. **Apê 502 em 3D**: new room block, decision log entry, checklist, version.
-6. **Drive**: new master (previous one as `ape_502_anterior.blend`) and the
+4. **Decisões do Apê 502 in Notion**: add or update the question row (or
+   mark it Decidida / Substituída), with images and every number as text.
+5. **Apê 502 em 3D in Notion**: the room section, a decision log row, the
+   "O que falta" list.
+6. **Viewers** (Artifacts with the same names, plus any gallery): only when
+   the round produced images the owner will browse; replace the question,
+   the room lead and the "Já decidido" table; new room block, log entry,
+   checklist and version on the 3D viewer.
+7. **Drive**: new master (previous one as `ape_502_anterior.blend`) and the
    round's `renders_web/`, plans and report under `Renders/`.
-7. **Memory**: one dated line in the project's visualization memory note
+8. **Memory**: one dated line in the project's visualization memory note
    (what was decided, what is pending for the owner).
 
 ## 5. Owner preferences for this work
@@ -194,6 +231,6 @@ Do all that applies, in this order, then give the owner the links:
   options.
 - When the owner asks for periodic status ("a cada 5/10 minutos"), give a
   percentage or time estimate at that interval until the round ends.
-- Decisions go to the decisions page (visual, with renders) before being
+- Decisions go to the Notion decisions database (with renders) before being
   asked in chat; when asking in chat, use the question tool with a "do
   nothing" option.
