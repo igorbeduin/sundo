@@ -1,8 +1,14 @@
 # Alert platforms: recipes and quirks
 
-All three sites are used through the owner's logged-in Chrome via the
-`chrome-devtools` MCP. Open work in a new background tab and close it at the
-end; never touch the owner's other tabs. Learned on 2026-11-17.
+Prefer the host tool's built-in browser (e.g., Antigravity's `browser` subagent
+or another agent/IDE's embedded browser) for all browsing and live price checks.
+Fall back to `chrome-devtools` MCP (attached to the owner's logged-in Chrome)
+only when the host has no built-in browser or when a step strictly requires the
+owner's logged-in Chrome session (such as managing alerts on Pelando, Promobit,
+or Buscapé when not signed in on the built-in browser). When using
+`chrome-devtools` MCP, open work in a new background tab and close it at the
+end; never touch the owner's other tabs. Never use the Claude in Chrome
+extension. Learned on 2026-11-17; updated 2026-11-24.
 
 ## Gmail senders
 

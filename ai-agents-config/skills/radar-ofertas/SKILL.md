@@ -43,10 +43,17 @@ for example `apartamento-502` with `home-interior-design`).
 - Notion MCP (`notion-fetch`, `notion-query-data-sources`, `notion-update-page`,
   `notion-create-pages`, `notion-update-data-source`).
 - Gmail MCP (`search_threads`, `get_thread`).
-- `chrome-devtools` MCP, attached to the owner's logged-in Chrome (Pelando,
-  Promobit, Buscapé, stores). Never the Claude in Chrome extension. If the
-  chrome-devtools tools are missing, say so and continue with Notion + Gmail +
-  web fetch only, marking prices as not verified live.
+- **Built-in browser first, `chrome-devtools` MCP as fallback:** always prefer
+  the native built-in browser of the host tool where this skill is running
+  (e.g., Antigravity's `browser` subagent, or another IDE/agent's embedded
+  browser) for browsing and live price checks. Use `chrome-devtools` MCP
+  (attached to the owner's logged-in Chrome) only as a fallback when the host
+  has no built-in browser, or when a step strictly requires the owner's
+  existing logged-in Chrome session (e.g., managing alerts on Pelando,
+  Promobit, or Buscapé, or viewing login-gated pages). Never use the Claude in
+  Chrome extension. If neither a built-in browser nor `chrome-devtools` MCP is
+  available, say so and continue with Notion + Gmail + web fetch only, marking
+  prices as not verified live.
 - `references/radar-notion.md`: database IDs, columns, value semantics, buy
   plan pages. Read it at the start of every run.
 - `references/platforms.md`: how to search, create, edit and delete alerts on
@@ -67,8 +74,10 @@ for example `apartamento-502` with `home-interior-design`).
    `from:(alertas@promobit.com.br OR notificacoes@pelando.com.br OR alerta-de-preco@pravc.buscape.com.br)`.
    Open each thread and extract product, price, store, link, date. Skip
    Buscapé messages that only confirm an alert was created or changed. Then
-   open Pelando › Meus alertas › "Promoções de alertas" in Chrome and read the
-   non-expired posts (see `references/platforms.md`).
+   open Pelando › Meus alertas › "Promoções de alertas" in the browser (prefer
+   the host's built-in browser; fall back to `chrome-devtools` MCP only if a
+   built-in browser is unavailable or not logged in) and read the non-expired
+   posts (see `references/platforms.md`).
 4. **Match hits to rows.** A hit counts only if the exact model matches the
    row's `Codigo` (or the row's kit composition). Watch for look-alike codes
    from other markets or years and for different variants (voltage, color,
@@ -163,7 +172,9 @@ for example `apartamento-502` with `home-interior-design`).
    or keeping a category that hides the product (see platforms).
 6. Concluding that alerts vanished from a partially loaded page; reload and
    count again.
-7. Using the Claude in Chrome extension instead of chrome-devtools.
+7. Controlling the owner's Chrome via `chrome-devtools` MCP when the host tool
+   has a built-in browser available (or using the Claude in Chrome extension,
+   which is never allowed).
 
 ## Scope
 
