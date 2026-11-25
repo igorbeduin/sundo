@@ -12,11 +12,12 @@ extension. Learned on 2026-11-17; updated 2026-11-24.
 
 ## Gmail senders
 
-| Platform | Alert sender | Ignore |
+| Platform | Alert sender | Coupon / promo sources & ignore rules |
 | --- | --- | --- |
-| Promobit | `alertas@promobit.com.br` | `news@insider.promobit.com.br` (newsletter) |
+| Promobit | `alertas@promobit.com.br` | Scan `news@insider.promobit.com.br` for store coupon roundups (Magalu, Amazon, ML, etc.) during status checks; ignore generic non-coupon promos |
 | Pelando | `notificacoes@pelando.com.br` | — |
-| Buscapé | `alerta-de-preco@pravc.buscape.com.br` | `buscape@ofertas.buscape.com.br` (newsletter); alert "criado/alterado" confirmations |
+| Buscapé | `alerta-de-preco@pravc.buscape.com.br` | Ignore alert "criado/alterado" confirmations; scan `buscape@ofertas.buscape.com.br` only for store coupons/cashback campaigns |
+| Direct stores | — | Search recent store emails `(cupom OR cupons OR "OFF" OR "código") newer_than:5d` for personal or seasonal codes (Magalu, Amazon, ML, KaBuM!, Fast Shop, LG, Samsung) |
 
 ## Pelando
 
@@ -101,3 +102,33 @@ extension. Learned on 2026-11-17; updated 2026-11-24.
   retailer) and the model code in the title.
 - Store pages (LG, Samsung): price block plus "No PIX (x% de desconto)";
   "Avise-me quando chegar" means out of stock.
+
+## Coupons and eligibility checks
+
+Always verify whether a store coupon applies to the specific product listing
+before discounting it from the price:
+
+- **Magalu:** seasonal codes (e.g., `INFLU200BLACK`, `INFLU300BLACK`) require
+  **"Vendido e entregue por Magalu"** (marketplace sellers are excluded), have
+  minimum-order thresholds and activation caps, and may not stack with every
+  promo. For appliances in the DF, also confirm the Magalu-sold SKU is **220V**
+  before applying the coupon.
+- **Amazon:** check the product page for an on-page coupon checkbox
+  (`couponBadge` / `promoPriceBlockMessage`) first. Prime codes (e.g.,
+  `PRIME70OFF`, `25BF26PRIME`) require Amazon Prime and usually apply only to a
+  curated selection of items sold and delivered by Amazon, not every TV or
+  appliance.
+- **KaBuM!:** category coupons (e.g., TV codes like `LU5OFF`) apply only to
+  items **sold and delivered by KaBuM!**. Listings fulfilled by marketplace
+  sellers (such as Fast Shop inside KaBuM!) do not accept KaBuM! store coupons;
+  check `sellerName` and `promotionBanner` / `campaignBanners`.
+- **Mercado Livre:** percentage or fixed coupons (e.g., `OBRAPromobit`,
+  electronics/home campaign codes) are usually limited to curated product lists,
+  app-only, or MELI+ / Mercado Pago, and require a logged-in session to verify
+  at checkout.
+- **Fast Shop:** check app/first-purchase codes (e.g., `BEMVINDOAPP`) and
+  Buscapé cashback, verifying whether they stack on the target SKU.
+- **Reporting rule:** never mark `COMPRAR AGORA` on an untested coupon. When a
+  coupon could not be validated live (login wall or bot block), show the base
+  price and the conditional "if coupon applies" price side by side and mark it
+  unverified.

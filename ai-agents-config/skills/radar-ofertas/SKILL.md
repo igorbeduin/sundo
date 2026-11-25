@@ -69,34 +69,54 @@ for example `apartamento-502` with `home-interior-design`).
    When a dossier covers a monitored row (same Categoria or model codes), read
    the plan at its top: priorities, "compre se ≤" triggers, deadline. A
    dossier trigger overrides the row's `Meta Black Friday`. Note any deadline.
-3. **Collect alert hits.** Search Gmail since the oldest `Ultima Checagem`
-   among the rows (at least the last 3 days) with
-   `from:(alertas@promobit.com.br OR notificacoes@pelando.com.br OR alerta-de-preco@pravc.buscape.com.br)`.
-   Open each thread and extract product, price, store, link, date. Skip
-   Buscapé messages that only confirm an alert was created or changed. Then
-   open Pelando › Meus alertas › "Promoções de alertas" in the browser (prefer
-   the host's built-in browser; fall back to `chrome-devtools` MCP only if a
-   built-in browser is unavailable or not logged in) and read the non-expired
-   posts (see `references/platforms.md`).
+3. **Collect alert hits and active coupons.**
+   - **Alert hits:** Search Gmail since the oldest `Ultima Checagem` among the
+     rows (at least the last 3 days) with
+     `from:(alertas@promobit.com.br OR notificacoes@pelando.com.br OR alerta-de-preco@pravc.buscape.com.br)`.
+     Open each thread and extract product, price, store, link, date. Skip
+     Buscapé messages that only confirm an alert was created or changed. Then
+     open Pelando › Meus alertas › "Promoções de alertas" in the browser (prefer
+     the host's built-in browser; fall back to `chrome-devtools` MCP only if a
+     built-in browser is unavailable or not logged in) and read the non-expired
+     posts (see `references/platforms.md`).
+   - **Active coupons (Gmail + sites):** Search Gmail (last 5 days) for store
+     coupon newsletters and codes — including `news@insider.promobit.com.br`,
+     store emails (Magalu, Amazon, Mercado Livre, KaBuM!, Fast Shop, LG,
+     Samsung), and queries like
+     `(cupom OR cupons OR "OFF" OR "código") newer_than:5d`. Also check on-page
+     coupon boxes/banners on the store product pages and current store coupon
+     roundups (see `references/platforms.md`).
 4. **Match hits to rows.** A hit counts only if the exact model matches the
    row's `Codigo` (or the row's kit composition). Watch for look-alike codes
    from other markets or years and for different variants (voltage, color,
    size, kit vs. product alone).
-5. **Refresh each row's price.** For every monitored row, open its
-   `Link Buscape` (lowest price now) and run one quick search on Amazon and
-   Mercado Livre for the code. Keep the lowest trustworthy price: new
-   condition, Brazilian model code, official store or the retailer itself
-   (Amazon, Magalu, ML Full or official store, LG, Samsung, Fast Shop), Pix
-   price when shown.
+5. **Refresh each row's price and check coupon eligibility.** For every
+   monitored row, open its `Link Buscape` (lowest price now) and run one quick
+   search on Amazon and Mercado Livre for the code. Keep the lowest trustworthy
+   price: new condition, Brazilian model code, official store or the retailer
+   itself (Amazon, Magalu, ML Full or official store, LG, Samsung, Fast Shop),
+   Pix price when shown. For every candidate store coupon found in step 3,
+   **check whether it actually applies to that exact listing** before
+   subtracting it:
+   - First-party vs. marketplace seller (most Magalu, KaBuM!, and Amazon
+     coupons exclude third-party marketplace sellers, e.g., Fast Shop selling
+     inside KaBuM!).
+   - Minimum spend, category or curated-list restriction, Prime/app-only
+     requirement, and remaining activation cap.
+   - Never treat an untested or conditional coupon as a verified net price.
 6. **Verify anything at or near the target live.** For each row whose best
-   price (hit or refresh) is ≤ target × 1.10, open the store page and confirm:
-   price now, Pix or coupon actually applied, freight to the owner's region,
+   price (hit, refresh, or base price minus a potentially eligible coupon) is
+   ≤ target × 1.10, open the store page and confirm: price now, Pix or coupon
+   actually applied (including seller eligibility), freight to the owner's region,
    exact model code, voltage when it matters (appliances in the DF are 220 V),
    seller, stock. Do not add to cart.
 7. **Decide per row.**
    - **COMPRAR AGORA**: verified total ≤ target (or the dossier trigger), right
-     model, trusted seller.
-   - **PERTO**: verified total ≤ target × 1.10.
+     model, trusted seller, and any counted coupon confirmed eligible and
+     applied live.
+   - **PERTO**: verified total ≤ target × 1.10 (or base price would reach ≤
+     target with a plausible coupon that could not be tested live — label it
+     clearly as conditional, never `COMPRAR AGORA`).
    - **ESPERAR**: above that, or not verifiable.
    Rows in the same Categoria and Contexto are alternatives for one need (one
    TV, one washer, one soundbar): recommend at most one per need. A kit row
@@ -107,7 +127,9 @@ for example `apartamento-502` with `home-interior-design`).
    `Perto da Meta (Ficar de Olho)` or `Acima da Meta`) and `Ultima Checagem`
    (`dd/mm/aaaa (fontes conferidas)`). Nothing else.
 9. **Report.** Lead with the verdict ("nada bateu a meta" or "compre X agora").
-   Then one table per need: item, best verified price, where, target, gap,
+   Then one table per need, **ordered according to the priority list** from the
+   dossier or shopping list when one exists: item, best verified price, where,
+   applicable coupon (or why a store coupon does not apply), target, gap,
    verdict. Then hits that were false alarms and why. Every link must be one
    opened in this run. End with what is waiting on the owner (a decision, a
    deadline). Never buy or ask to buy through the agent.
@@ -175,6 +197,10 @@ for example `apartamento-502` with `home-interior-design`).
 7. Controlling the owner's Chrome via `chrome-devtools` MCP when the host tool
    has a built-in browser available (or using the Claude in Chrome extension,
    which is never allowed).
+8. Ignoring store coupon emails/newsletters or on-page coupon boxes — or
+   subtracting a store coupon without checking whether it applies to that exact
+   listing (first-party vs. marketplace seller, curated list, minimum spend,
+   Prime/app-only, or activation cap).
 
 ## Scope
 
