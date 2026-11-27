@@ -42,7 +42,7 @@ is written in Portuguese too.
 | --- | --- |
 | Summary, who the owner drew, the drawn person's sizes, pending checklist, tips posted by every member, timeline | Notion private page "Amigo oculto Raposada <year> (privado)" |
 | The drawn person's wish list (item, link, current and list price, store, size/color, priority, availability, source, dates, price history in Notas) | Database inside the private page ("Lista de desejos da <name>") |
-| The owner's own wish list, meant to be shared with whoever drew him | Notion page "Lista de desejos do Igor — Amigo oculto <year>" with the "Ideias de presente" database. Separate top-level page with no link back to the private one |
+| The owner's own wish list, meant to be shared with whoever drew him | Notion page "Lista de desejos do Igor — Amigo oculto <year>" with a plain Notion table "Ideias de presente" (Presente, Categoria, Preço, Link). Published to the web; separate top-level page with no link back to the private one |
 | Confirmations, tips, organizer messages | WhatsApp group "Amigo oculto Raposada <year>" (read through the owner's Chrome) |
 | The draw, members, wish lists on the site | Drawnames, through the group page link written in the private page |
 | Daily update of the drawn person's wish list | Local scheduled task (see `references/sources.md`), 09:04 every day until 25/12 |
@@ -60,8 +60,8 @@ parallel where possible:
    "Dicas já postadas no grupo", "Histórico").
 2. Query the drawn person's wish-list database (all rows, with Preço atual,
    Preço cheio, Disponibilidade, Prioridade, Última verificação, Notas).
-3. Query the owner's public "Ideias de presente" database only when the
-   question is about his own wish list.
+3. Fetch the owner's public wish-list page only when the question is about
+   his own wish list.
 4. `list_scheduled_tasks` and, if the owner asks about the daily check,
    `list_task_runs` for the task to report its last run.
 5. Do **not** open WhatsApp or Drawnames during loading. Only open them when
@@ -91,7 +91,7 @@ If the owner asked something specific, answer it directly after loading.
 | New tips in the group | Read the WhatsApp group (rules below), keep messages from the drawn person since the last check, add new rows (match by Link, or by name when there is no link), check each link's price and stock, update `Última verificação`. Also add a line for other members' tips to "Dicas já postadas no grupo" only if the owner asks. |
 | Add an idea for the drawn person | New row in the wish-list database (Fonte = WhatsApp or Drawnames as applicable; Prioridade `Ideia geral` unless the person said otherwise). Verify the link before saving. |
 | "Já comprei" | Ask which item and the price paid if not given; mark the checklist item done, write the purchase in the row's Notas (date, store, price) and a line in "Histórico". |
-| Change his own wish list | Edit the "Ideias de presente" database on the public page. Verify every link opens and shows the stated price. Never add anything about the drawn person or the private page there. |
+| Change his own wish list | Edit the plain table on the public page (`update_content` on the table rows; keep it a simple table, not a database, so visitors do not click into row pages). It is published to the web, so edits go live at once. Verify every link opens and shows the stated price. Never add anything about the drawn person or the private page there. |
 | Send something in the group (confirmation, his wish-list link) | Only when the owner explicitly asks to write it. Paste the exact text in the group composer, verify it, press Enter, then confirm it shows as sent and mark the checklist. Otherwise give a draft. |
 | Drawnames (draw, wish list on the site, anonymous question) | Use the group page link in the private page. If the site asks for a sign-in code, find it in Gmail (sender `drawnames@drawnames.com.br`) and show it to the owner; the owner types it. |
 | The daily check (status, change time, stop) | `list_scheduled_tasks` / `list_task_runs` / `update_scheduled_task`. Changes to the task need the owner's confirmation. |

@@ -11,7 +11,7 @@ values from Notion.
 | Private page "Amigo oculto Raposada 2026 (privado)" (summary, who was drawn, sizes, checklist, other members' tips, timeline, Drawnames links) | `4252916085e18122b3fbccdb716e65cd` · https://app.notion.com/p/4252916085e18122b3fbccdb716e65cd |
 | Drawn person's wish-list database (inside the private page) | database `4252916085e1817ca6f7fa4e281bb839` · data source `collection://42529160-85e1-81fb-8869-000b3329762e` |
 | Owner's public wish list "Lista de desejos do Igor — Amigo oculto 2026" | `4252916085e181379f2dd30c56bb8834` · https://app.notion.com/p/4252916085e181379f2dd30c56bb8834 |
-| "Ideias de presente" database (inside the public page) | database `4252916085e181929a80c1e9cd2b1a38` · data source `collection://42529160-85e1-81f4-bbfe-000b0c9571e3` |
+| Public link of the wish list (published to the web, no search indexing, no template duplication) | https://sudden-ptarmigan-525.notion.site/Lista-de-desejos-do-Igor-Amigo-oculto-2026-4252916085e181379f2dd30c56bb8834 |
 | WhatsApp group | "Amigo oculto Raposada 2026" on https://web.whatsapp.com/ |
 | Drawnames event | "Amigo Secreto de Natal 2026"; the owner's group page and drawn-name page links are in the private page (they carry personal tokens, so they stay out of this repo) |
 | Daily check task | local scheduled task whose title starts with "Amigo oculto" (find it with `list_scheduled_tasks`), 09:04 every day, stops being useful after 25/12/2026 |
@@ -24,10 +24,9 @@ values from Notion.
 Drawnames), `Sugerido em` (date), `Última verificação` (date), `Notas` (one
 dated line per price change).
 
-## "Ideias de presente" properties (owner's public list)
+## Owner's public wish list
 
-`Presente` (title), `Categoria` (Magic e RPG / Casa nova / Música /
-Acessórios), `Loja`, `Preço visto` (number, BRL), `Link` (url), `Detalhes`.
+A plain Notion table (not a database) under the heading "Ideias de presente", columns `Presente` (description), `Categoria`, `Preço` (written as `R\$ 0,00`), `Link` (markdown link "Ver na <store>").
 
 ## Reading the WhatsApp group
 
