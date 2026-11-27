@@ -46,6 +46,7 @@ sundo/
     │   ├── times-in-local-brt.md
     │   └── web-link-validation.md
     └── skills/
+        ├── aniversario/            # personal: birthday party plan (Notion) and invite/RSVP site
         ├── apartamento-502/        # personal: apartment facts via Notion
         ├── blind-council/          # multi-agent blind council for hard decisions
         ├── owner-terminal/         # owner steps in a window the agent cannot see (secrets, sudo, confirmed actions)
