@@ -45,6 +45,16 @@ try {
   await send("Page.navigate", { url });
   await Promise.race([loaded, sleep(15000)]);
   await send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => true)", awaitPromise: true });
+  // Lazy images far below the viewport never load in a beyond-viewport capture: force them.
+  await send("Runtime.evaluate", { awaitPromise: true, expression: `(async () => {
+    const imgs = [...document.images];
+    imgs.forEach((i) => { if (i.loading === "lazy") i.loading = "eager"; });
+    await Promise.race([
+      Promise.all(imgs.map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))),
+      new Promise((r) => setTimeout(r, 10000)),
+    ]);
+    return true;
+  })()` });
   await sleep(1200);
   const { result } = await send("Page.getLayoutMetrics");
   const height = Math.ceil(Math.min(result.cssContentSize.height, 16000));
