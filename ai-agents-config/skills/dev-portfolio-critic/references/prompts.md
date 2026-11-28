@@ -33,9 +33,11 @@ Context
 Unknowns
 {what cannot be judged from these inputs, e.g. "no live URL: performance n/a"}
 
-Rubric and catalog (read both fully before scoring)
+Rubric and catalog (read fully before scoring)
 - {skill_dir}/references/rubric.md
 - {skill_dir}/references/ai-slop.md
+- Landing pages only: {skill_dir}/references/scorecard.md and
+  {skill_dir}/references/sources.md
 
 Output
 Reply in English with exactly these sections:
@@ -49,7 +51,11 @@ Reply in English with exactly these sections:
 5. What works: only items with evidence; "none" is acceptable.
 6. Overall score, verdict (Pronto / Corrigir antes / Refazer) and the single
    biggest problem.
-7. Confidence 0–100 and what you could not check.
+7. Landing pages only. Scorecard: a JSON block with the eleven dimension
+   keys from scorecard.md (score 0–10 each) and the list of triggered gate
+   keys, per variant, followed by one line of evidence for every score of 7
+   or more and for every gate. Do not compute totals.
+8. Confidence 0–100 and what you could not check.
 ```
 
 ## Leak check (fresh `sonnet` subagent, brief only)

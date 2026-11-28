@@ -12,7 +12,9 @@ description: >-
   "seja brutal", "pode descer a lenha", "isso está com cara de IA?", "parece
   feito por IA?", "AI slop", "está genérico?", "esse design está bom?",
   "roast my resume", "review my portfolio", "critique my dev landing page",
-  or sends a CV, portfolio design or dev landing page for feedback.
+  "placar do portfólio", "nota de 0 a 100", "estamos melhorando?", or sends
+  a CV, portfolio design or dev landing page for feedback. Landing pages get a
+  versioned 0–100 scorecard with a per-round delta.
 ---
 
 # Dev Portfolio Critic
@@ -44,6 +46,10 @@ the person instead of the work.
 
 References:
 - Rubric, anchors, severities, verdicts: [`references/rubric.md`](references/rubric.md)
+- Scorecard 0–100 for landing pages (weights, gates, calibrations, version):
+  [`references/scorecard.md`](references/scorecard.md)
+- Sources behind the scorecard (16 videos, rules by dimension, disagreements):
+  [`references/sources.md`](references/sources.md)
 - AI slop catalog: [`references/ai-slop.md`](references/ai-slop.md)
 - Prompt templates: [`references/prompts.md`](references/prompts.md)
 
@@ -55,7 +61,8 @@ References:
   `pdftotext`, `python3`; it calls `scripts/fullpage.mjs` (Node >= 22, no
   packages) for true full-page shots through the DevTools Protocol, so
   `min-height: 100vh` layouts are not stretched.
-- `scripts/slop_scan.py`: Python 3 standard library only.
+- `scripts/slop_scan.py` and `scripts/scorecard.py`: Python 3 standard
+  library only.
 - Optional for live sites: the `chrome-devtools` MCP (`lighthouse_audit`,
   console messages). If it is not connected, mark those checks n/a.
 
@@ -202,12 +209,28 @@ contrast ratio from the colors, re-run a link. Drop or downgrade anything that
 does not hold and say so in the report. Never add a finding the reviewers did
 not produce without labeling it as yours.
 
-### 9. Delta (re-reviews only)
+### 9. Scorecard (landing pages)
+
+1. Take the judge's final scorecard JSON (eleven dimension scores and gate
+   keys per variant), apply any change from step 8, and save it as
+   `<YYYY-MM-DD-HHMM>-scores.json` with `"scale"` set to the version in
+   `scorecard.md`.
+2. Run `python3 -I scripts/scorecard.py <scores.json>` (with `--previous
+   <last scores.json>` on a re-review) and paste its result into the report.
+   Never compute totals by hand.
+3. If the project keeps a scoreboard (for igorbeduin.com, the Notion base
+   named in the `portfolio-igor` skill), add one row per variant per round:
+   dimension scores 0–10, total after gates, scale version, report path.
+4. Changing weights, gates or anchors means a new scale version in
+   `scorecard.md` with a "Changes from" note; never rewrite old rows.
+
+### 10. Delta (re-reviews only)
 
 Compare with the previous report: fixed, still broken, regressed, score
-changes. Do this only now, after the blind evaluation.
+changes, and the per-dimension scorecard delta. Do this only now, after the
+blind evaluation.
 
-### 10. Report and save
+### 11. Report and save
 
 1. Write the report (output contract below) in the user's language.
 2. Save it to
@@ -225,13 +248,16 @@ where, why it costs the person, and what to do. Harsh on the work, never on
 the person. Every claim backed by evidence; taste labeled as taste.
 
 1. **Veredito:** Pronto / Corrigir antes / Refazer · nota geral X/10 · one
-   sentence on why.
+   sentence on why. For landing pages, add the scorecard line: total/100,
+   band, gates, and the delta against the previous round; the verdict follows
+   the scorecard mapping.
 2. **Em 10 segundos o leitor acha que…** — and whether that is what the
    person wants.
 3. **O que mais está te custando** — top 3 problems, each with the fix.
 4. **Medidor de AI slop: X/10** — the tells, where they appear, and the
    authored alternative for this person.
-5. **Notas por dimensão** — table: dimension, score, one-line reason.
+5. **Notas por dimensão** — table: dimension, score, one-line reason. For
+   landing pages this is the scorecard table (score, weight, points, delta).
 6. **Achados** — Blocker → Major → Minor → Taste; each with location, what is
    wrong, why it matters, fix. For CVs, rewrite the 3 worst bullets as
    examples (using only facts the person gave; mark gaps as `[número real]`).
@@ -259,6 +285,10 @@ the person. Every claim backed by evidence; taste labeled as taste.
 10. **Spending the Figma MCP quota** when an export would do.
 11. **Generating images** as redesign examples; describe the fix or point to
     real references instead.
+12. **Counting projects instead of depth**: one flagship told in depth is a
+    valid choice (see the scorecard calibrations).
+13. **Editing the scorecard without a new version**, or computing totals by
+    hand; both break the series that shows whether rounds improve.
 
 ## Scope
 

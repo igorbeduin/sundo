@@ -23,10 +23,13 @@ Rules:
 2. A score is about the artifact as a reader experiences it, not about effort,
    intent or how hard the tech was.
 3. Unknown is not average: if a dimension cannot be judged from the input
-   (e.g. performance of a static mockup), write `n/a` and why.
-4. The overall score is **not** the mean. It is the score of the weakest
-   dimension that a reader hits in the first 10 seconds, raised by at most 1
-   point for strengths found later. First impressions gate everything.
+   (e.g. performance of a static mockup), write `n/a` and why. Scorecard
+   dimensions never take `n/a`; follow the stage rules in `scorecard.md`.
+4. CVs: the overall score is **not** the mean. It is the score of the
+   weakest dimension that a reader hits in the first 10 seconds, raised by at
+   most 1 point for strengths found later. First impressions gate everything.
+   Landing pages: the overall score is the scorecard total divided by 10
+   (`scorecard.md`), where the first screen carries the largest weight.
 
 ## Verdict (one per artifact)
 
@@ -77,36 +80,17 @@ Rules:
 
 ## Landing page / portfolio dimensions
 
-1. **First screen (5 seconds)** — who, what they do, for whom, one proof
-   point, one clear next action, all above the fold on desktop and mobile.
-2. **Point of view** — would you recognize the page with the name removed?
-   Is there one idea that belongs to this person?
-3. **Proof of work** — case studies with context, the person's role,
-   constraints, decisions, trade-offs and results; real screenshots, live
-   links or code. For people whose work is under NDA or closed systems:
-   anonymized case studies, diagrams, side projects, writing, or the
-   portfolio itself as proof.
-4. **Copy** — specific, short, in a human voice; every section earns its
-   place; no filler headings.
-5. **Visual craft** — typography (scale, measure, pairing), grid, spacing
-   rhythm, color, imagery, detail consistency; intentional deviations only.
-6. **Interaction and motion** — purposeful, fast, respects
-   `prefers-reduced-motion`, no scroll-jacking, no motion that hides content.
-7. **Responsiveness** — mobile is designed, not squeezed: tap targets, line
-   length, image crops, nav.
-8. **Performance and technical quality** (live only) — Lighthouse
-   Performance/Accessibility/Best Practices/SEO on mobile and desktop, page
-   weight, fonts, images, console errors, broken links, metadata and social
-   preview.
-9. **Accessibility** — contrast (WCAG 2.2 AA: 4.5:1 text, 3:1 large text and
-   UI), keyboard focus visible, semantic headings, alt text, language
-   attribute.
-10. **Conversion path** — contact is one obvious step away; email/CV/LinkedIn
-    links work; the call to action matches what the person wants
-    (job, freelance, collaboration).
-11. **Authenticity** — AI slop meter, scored inversely.
-12. **Consistency with the CV** — same titles, dates, claims and tone across
-    both.
+Landing pages and portfolio sites are scored with the 0–100 scorecard in
+`scorecard.md`: eleven weighted dimensions (first screen, flagship and proof,
+case narrative, positioning and offer, call to action, copy, visual craft,
+behaves like a site, mobile, performance/accessibility/SEO, authenticity),
+gates that cap the total, and a fixed mapping from total to verdict. Score
+each dimension with the anchors above. Accessibility checks to apply inside
+those dimensions: contrast (WCAG 2.2 AA: 4.5:1 text, 3:1 large text and UI),
+visible keyboard focus, semantic headings, alt text, language attribute,
+`prefers-reduced-motion`, no scroll-jacking. When a CV is reviewed together
+with the page, check that titles, dates and claims match across both (part
+of `copy`).
 
 ## Questions every review must answer
 
