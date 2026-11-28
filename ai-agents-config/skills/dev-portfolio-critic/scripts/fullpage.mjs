@@ -44,7 +44,11 @@ try {
   const loaded = once("Page.loadEventFired");
   await send("Page.navigate", { url });
   await Promise.race([loaded, sleep(15000)]);
-  await send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => true)", awaitPromise: true });
+  // fonts.ready resolves at once if no face started loading yet, so load every declared face.
+  await send("Runtime.evaluate", { awaitPromise: true, expression: `Promise.race([
+    Promise.all([...document.fonts].map((f) => f.load().catch(() => null))).then(() => document.fonts.ready),
+    new Promise((r) => setTimeout(r, 10000)),
+  ]).then(() => true)` });
   // Lazy images far below the viewport never load in a beyond-viewport capture: force them.
   await send("Runtime.evaluate", { awaitPromise: true, expression: `(async () => {
     const imgs = [...document.images];
