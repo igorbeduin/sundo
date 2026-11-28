@@ -16,6 +16,7 @@ cat > "$page" <<EOF
 <body><div class="g" id="g"></div><video id="v" src="$(basename -- "$video")" muted preload="auto" style="display:none"></video>
 <script>
 const v=document.getElementById('v'),g=document.getElementById('g'),n=$n;
+let ready; window.__captureReady=new Promise(r=>{ready=r;}); // fullpage.mjs waits for this
 v.addEventListener('loadedmetadata',async()=>{
   const d=v.duration;
   for(let k=0;k<n;k++){
@@ -25,7 +26,9 @@ v.addEventListener('loadedmetadata',async()=>{
     c.width=960;c.height=Math.round(960*v.videoHeight/v.videoWidth)||600; c.getContext('2d').drawImage(v,0,0,c.width,c.height);
     p.textContent='t = '+t.toFixed(1)+' s of '+d.toFixed(1)+' s'; w.append(p,c); g.append(w);
   }
+  ready();
 });
+v.addEventListener('error',()=>ready());
 </script></body></html>
 EOF
 node "$here/fullpage.mjs" "file://$page" "$out" 1480 900 0 >/dev/null

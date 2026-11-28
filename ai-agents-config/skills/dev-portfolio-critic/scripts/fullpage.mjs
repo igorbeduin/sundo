@@ -50,6 +50,11 @@ try {
     Promise.all([...document.fonts].map((f) => f.load().catch(() => null))).then(() => document.fonts.ready),
     new Promise((r) => setTimeout(r, 10000)),
   ]).then(() => true)` });
+  // A page may expose window.__captureReady (a Promise) to delay the capture until it finishes work.
+  await send("Runtime.evaluate", { awaitPromise: true, expression: `Promise.race([
+    Promise.resolve(window.__captureReady).catch(() => null),
+    new Promise((r) => setTimeout(r, 60000)),
+  ]).then(() => true)` });
   // Lazy images far below the viewport never load in a beyond-viewport capture: force them,
   // scroll the whole page once (also triggers scroll-based loaders), then wait and decode.
   await send("Runtime.evaluate", { awaitPromise: true, expression: `(async () => {
