@@ -52,7 +52,9 @@ References:
 - Agent tool with the `model` parameter (`fable`, `opus`, `sonnet`).
 - `blind-council` skill (its neutrality rules and sizing apply here).
 - `scripts/capture.sh`: Google Chrome/Chromium (headless), `pdftoppm`,
-  `pdftotext`, `python3`.
+  `pdftotext`, `python3`; it calls `scripts/fullpage.mjs` (Node >= 22, no
+  packages) for true full-page shots through the DevTools Protocol, so
+  `min-height: 100vh` layouts are not stretched.
 - `scripts/slop_scan.py`: Python 3 standard library only.
 - Optional for live sites: the `chrome-devtools` MCP (`lighthouse_audit`,
   console messages). If it is not connected, mark those checks n/a.
@@ -74,7 +76,11 @@ References:
   section): one fresh `fable` judge, no council. Rough cost US$0.5–1.
 
 Costs follow `blind-council/references/sizing.md`; image-heavy inputs cost
-more. Re-check prices there when in doubt.
+more. Re-check prices there when in doubt. Measured on 2026-11-28 (ten
+landing-page variants, 40 screenshots, Full mode): about 210–260K tokens per
+member per round and per judge, roughly US$7–9 in total and 35–40 minutes
+wall time (each round runs in parallel, 10–15 minutes). Many variants scale
+cost almost linearly; announce it.
 
 ## Workflow
 
@@ -101,8 +107,9 @@ Reviewers are subagents: they can only judge what exists on disk.
 
 1. Create a review directory:
    `<scratchpad>/dev-portfolio-critic/<target-slug>-<YYYYMMDD-HHMM>/`.
-2. Run `scripts/capture.sh <url|pdf|image> <review_dir>` for each artifact.
-   - URL: desktop and mobile first screen, tall shots, DOM, text, links.
+2. Run `scripts/capture.sh <url|html|pdf|image> <review_dir>` for each artifact.
+   - URL or local `.html`: desktop and mobile first screen, desktop and
+     mobile full page, DOM, text, links.
    - PDF: page PNGs, layout text, raw text (what an ATS sees). The script
      warns when the PDF has no extractable text.
    - Image: copied.
@@ -110,9 +117,20 @@ Reviewers are subagents: they can only judge what exists on disk.
    has a very small monthly call quota; use `get_screenshot` only when the
    user has no export, one call per frame, and save the result to the review
    directory.
-4. **Images pasted in chat** are not on disk; ask the user for the file path
+4. **Claude Design canvas** (a claude.ai artifact of type "Design"): read
+   `project/canvas.json` to map pages and artboards (a `#page-...` id in the
+   link is the viewer's own; match the request to the `pages` names), read
+   each artboard's `project/<name>.dc.html` and the `/_blob/<id>` assets it
+   uses (Artifact `read` with the asset id). Artboards with no `{{holes}}`,
+   `<sc-*>` or `<dc-import>` are static: rebuild each as plain HTML
+   (`<helmet>` contents into `<head>`, the rest of `<x-dc>` into `<body>`,
+   blobs pointed at the saved files) and capture it as a local `.html`.
+   Canvas titles and notes such as "chosen as base" are opinions and never
+   reach the brief.
+5. **Images pasted in chat** are not on disk; ask the user for the file path
    or an export.
-5. Open every captured PNG yourself and confirm it shows the real content
+6. Open every captured PNG yourself (for many variants a contact sheet of
+   first screens is enough) and confirm it shows the real content
    (not a blank page, cookie wall, loader or login). Recapture or note it.
    Do not form or write down an opinion of the design at this point.
 
@@ -139,8 +157,11 @@ Save every output into the review directory; reviewers read them.
 
 1. Fill the brief template in `references/prompts.md` with absolute paths to
    every file in the review directory, the context facts and the unknowns.
-2. Only facts go into Context. The user's own opinions ("I love the hero"),
-   your impressions, and the previous report never go in.
+2. Only facts go into Context. The user's own opinions ("I love the hero",
+   "they all look like X"), your impressions, and the previous report never
+   go in. An opinion the user gives mid-review is kept for the report: say
+   whether the reviewers reached it independently, and explain with evidence
+   what causes it (or why the evidence does not support it).
 3. Run the leak check with a fresh `sonnet` subagent (prompt in
    `blind-council/references/prompts.md`). Rewrite at most twice.
 

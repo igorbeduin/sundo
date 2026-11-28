@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Turn a review target into files that subagents can open.
 #   capture.sh <url|file.pdf|image> <out_dir>
-# URL   -> desktop/mobile first-screen PNGs, tall PNGs, rendered DOM, visible text
+# URL or local .html (rendered via file://)
+#       -> desktop/mobile first-screen PNGs, full-page PNGs (fullpage.mjs), rendered DOM, visible text
 # PDF   -> one PNG per page (150 dpi) + layout text
 # image -> copied as is
 set -euo pipefail
@@ -10,21 +11,29 @@ target="${1:?usage: capture.sh <url|file.pdf|image> <out_dir>}"
 out="${2:?usage: capture.sh <url|file.pdf|image> <out_dir>}"
 mkdir -p "$out"
 
+case "$target" in
+  *.html|*.htm) [ -f "$target" ] && target="file://$(realpath -- "$target")" ;;
+esac
+
 chrome_bin="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
 
 shot() { # name width height url
   "$chrome_bin" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
-    --virtual-time-budget=8000 --window-size="$2,$3" \
+    --allow-file-access-from-files --virtual-time-budget=8000 --window-size="$2,$3" \
     --screenshot="$out/$1.png" "$4" >/dev/null 2>&1 || echo "WARN: screenshot $1 failed" >&2
 }
 
 case "$target" in
-  http://*|https://*)
+  http://*|https://*|file://*)
     [ -n "$chrome_bin" ] || { echo "ERROR: no Chrome/Chromium found" >&2; exit 1; }
     shot desktop-first-screen 1440 900 "$target"
-    shot desktop-tall 1440 6000 "$target"
     shot mobile-first-screen 390 844 "$target"
-    shot mobile-tall 390 9000 "$target"
+    here="$(dirname -- "$(realpath -- "$0")")"
+    if command -v node >/dev/null && node "$here/fullpage.mjs" "$target" "$out/desktop-full.png" 1440 900 0 >/dev/null \
+       && node "$here/fullpage.mjs" "$target" "$out/mobile-full.png" 390 844 1 >/dev/null; then :; else
+      echo "WARN: fullpage.mjs failed; falling back to fixed tall windows" >&2
+      shot desktop-full 1440 6000 "$target"; shot mobile-full 390 9000 "$target"
+    fi
     "$chrome_bin" --headless=new --disable-gpu --virtual-time-budget=8000 \
       --dump-dom "$target" > "$out/dom.html" 2>/dev/null || echo "WARN: dump-dom failed" >&2
     python3 -I - "$out/dom.html" "$out/text.txt" "$out/links.txt" <<'PY'
@@ -54,7 +63,7 @@ PY
     {
       echo "url: $target"
       echo "captured: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-      echo "note: tall shots use a fixed window height, not true full-page; content below it is cut and empty space is padding."
+      echo "note: *-full.png are true full-page captures (realistic viewport, extended to document height); sticky/fixed elements appear once."
       echo "note: lazy-loaded or scroll-triggered content may be missing; animations are frozen at load."
     } > "$out/capture-notes.txt"
     ;;
