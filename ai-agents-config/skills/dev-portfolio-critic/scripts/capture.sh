@@ -26,12 +26,14 @@ shot() { # name width height url
 case "$target" in
   http://*|https://*|file://*)
     [ -n "$chrome_bin" ] || { echo "ERROR: no Chrome/Chromium found" >&2; exit 1; }
-    shot desktop-first-screen 1440 900 "$target"
-    shot mobile-first-screen 390 844 "$target"
     here="$(dirname -- "$(realpath -- "$0")")"
-    if command -v node >/dev/null && node "$here/fullpage.mjs" "$target" "$out/desktop-full.png" 1440 900 0 >/dev/null \
+    if command -v node >/dev/null \
+       && node "$here/fullpage.mjs" "$target" "$out/desktop-first-screen.png" 1440 900 0 screen >/dev/null \
+       && node "$here/fullpage.mjs" "$target" "$out/mobile-first-screen.png" 390 844 1 screen >/dev/null \
+       && node "$here/fullpage.mjs" "$target" "$out/desktop-full.png" 1440 900 0 >/dev/null \
        && node "$here/fullpage.mjs" "$target" "$out/mobile-full.png" 390 844 1 >/dev/null; then :; else
-      echo "WARN: fullpage.mjs failed; falling back to fixed tall windows" >&2
+      echo "WARN: fullpage.mjs failed; falling back to plain headless screenshots" >&2
+      shot desktop-first-screen 1440 900 "$target"; shot mobile-first-screen 390 844 "$target"
       shot desktop-full 1440 6000 "$target"; shot mobile-full 390 9000 "$target"
     fi
     "$chrome_bin" --headless=new --disable-gpu --virtual-time-budget=8000 \
@@ -63,8 +65,8 @@ PY
     {
       echo "url: $target"
       echo "captured: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-      echo "note: *-full.png are true full-page captures (realistic viewport, extended to document height); sticky/fixed elements appear once."
-      echo "note: lazy-loaded or scroll-triggered content may be missing; animations are frozen at load."
+      echo "note: all PNGs come from fullpage.mjs: realistic viewport, web fonts and lazy images loaded, page scrolled once; *-full.png extends to the document height, so sticky/fixed elements appear once."
+      echo "note: videos show their poster or first frame; animations are frozen; scroll-driven effects may not show."
     } > "$out/capture-notes.txt"
     ;;
   *.pdf|*.PDF)
