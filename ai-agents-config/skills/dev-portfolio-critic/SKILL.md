@@ -134,9 +134,12 @@ Reviewers are subagents: they can only judge what exists on disk.
    blobs pointed at the saved files) and capture it as a local `.html`.
    Canvas titles and notes such as "chosen as base" are opinions and never
    reach the brief.
-5. **Images pasted in chat** are not on disk; ask the user for the file path
+5. **Videos** in the page (hero loops, demos): run
+   `scripts/video_frames.sh <video> <review_dir>/video-frames.png` so reviewers
+   can see what plays in the first seconds; a screenshot shows one frame only.
+6. **Images pasted in chat** are not on disk; ask the user for the file path
    or an export.
-6. Open every captured PNG yourself (for many variants a contact sheet of
+7. Open every captured PNG yourself (for many variants a contact sheet of
    first screens is enough) and confirm it shows the real content
    (not a blank page, cookie wall, loader or login). Recapture or note it.
    Do not form or write down an opinion of the design at this point.
