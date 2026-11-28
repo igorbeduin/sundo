@@ -137,6 +137,9 @@ Reviewers are subagents: they can only judge what exists on disk.
 5. **Videos** in the page (hero loops, demos): run
    `scripts/video_frames.sh <video> <review_dir>/video-frames.png` so reviewers
    can see what plays in the first seconds; a screenshot shows one frame only.
+   For animated WebP or GIF use `scripts/anim_frames.py <file> <out.png>`.
+   A `<video loop>` restarts at 0 s even with a `#t=` fragment: check what the
+   start of the file shows, not only the first play.
 6. **Images pasted in chat** are not on disk; ask the user for the file path
    or an export.
 7. Open every captured PNG yourself (for many variants a contact sheet of
