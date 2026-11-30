@@ -50,6 +50,7 @@ sundo/
         ├── aniversario/            # personal: birthday party plan (Notion) and invite/RSVP site
         ├── apartamento-502/        # personal: apartment facts via Notion
         ├── blind-council/          # multi-agent blind council for hard decisions
+        ├── dev-portfolio-critic/   # harsh review of dev CVs and portfolio landing pages, AI-slop detection
         ├── owner-terminal/         # owner steps in a window the agent cannot see (secrets, sudo, confirmed actions)
         ├── radar-ofertas/          # personal: status of monitored price alerts and buy-now verdicts (Notion Radar)
         ├── sundo-linker/           # sync engine (skills + MCP + rules)
