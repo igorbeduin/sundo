@@ -30,6 +30,10 @@ Context
 - Facts the person stated about themselves: {only facts, e.g. "work was at
   companies with closed systems"; no opinions about the design}
 
+Verified facts
+{absolute path to facts.txt: checked claims with sources, for verifying what
+ the artifact says; omit the section when there is none}
+
 Unknowns
 {what cannot be judged from these inputs, e.g. "no live URL: performance n/a"}
 

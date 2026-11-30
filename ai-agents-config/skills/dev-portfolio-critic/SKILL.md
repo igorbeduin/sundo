@@ -51,6 +51,8 @@ References:
 - Sources behind the scorecard (16 videos, rules by dimension, disagreements):
   [`references/sources.md`](references/sources.md)
 - AI slop catalog: [`references/ai-slop.md`](references/ai-slop.md)
+- Verified facts ledger (format, rules, corrections):
+  [`references/facts.md`](references/facts.md)
 - Prompt templates: [`references/prompts.md`](references/prompts.md)
 
 ## Dependencies
@@ -62,7 +64,7 @@ References:
   packages) for true full-page shots through the DevTools Protocol, so
   `min-height: 100vh` layouts are not stretched.
 - `scripts/slop_scan.py` and `scripts/scorecard.py`: Python 3 standard
-  library only.
+  library only. `scripts/anim_frames.py` needs Pillow.
 - Optional for live sites: the `chrome-devtools` MCP (`lighthouse_audit`,
   console messages). If it is not connected, mark those checks n/a.
 
@@ -106,7 +108,8 @@ cost almost linearly; announce it.
 4. Pick the mode (see Modes).
 5. Look for a previous report for the same artifact in
    `~/.local/share/dev-portfolio-critic/reports/<target-slug>/`. If one
-   exists, this is a re-review: keep it for step 9 only.
+   exists, this is a re-review: keep it for step 10 only. The exception is
+   `facts.md` in that folder, the ledger of verified facts: read it now.
 
 ### 2. Capture into files
 
@@ -164,13 +167,16 @@ Save every output into the review directory; reviewers read them.
      save scores and the top failing audits to `lighthouse.txt`.
    - Metadata: `<title>`, meta description, `og:*`, `lang`, favicon from
      `dom.html`; save to `meta.txt`.
-3. Record what could not be checked in `unknowns.txt`.
+3. Build `facts.txt` from the ledger (`references/facts.md`): re-check the
+   entries that can change, then copy the claims that still hold, with their
+   sources. On a first review, start the ledger with the facts you verify.
+4. Record what could not be checked in `unknowns.txt`.
 
 ### 4. Brief and leak check
 
 1. Fill the brief template in `references/prompts.md` with absolute paths to
    every file in the review directory, the context facts and the unknowns.
-2. Only facts go into Context. The user's own opinions ("I love the hero",
+2. Only facts go into Context and `facts.txt`. The user's own opinions ("I love the hero",
    "they all look like X"), your impressions, and the previous report never
    go in. An opinion the user gives mid-review is kept for the report: say
    whether the reviewers reached it independently, and explain with evidence
@@ -212,7 +218,10 @@ judge also plays the role of the blind-council stress test.
 Before reporting, check every Blocker and Major in the judge's output against
 the files: open the screenshot region, re-read the text line, recompute a
 contrast ratio from the colors, re-run a link. Drop or downgrade anything that
-does not hold and say so in the report. Never add a finding the reviewers did
+does not hold and say so in the report. A finding that rests on a claim being
+unsourced is checked in the primary source, not in a subagent's summary.
+Then record in the facts ledger every fact settled here, and correct the
+entries that turned out wrong. Never add a finding the reviewers did
 not produce without labeling it as yours.
 
 ### 9. Scorecard (landing pages)
@@ -295,6 +304,10 @@ the person. Every claim backed by evidence; taste labeled as taste.
     valid choice (see the scorecard calibrations).
 13. **Editing the scorecard without a new version**, or computing totals by
     hand; both break the series that shows whether rounds improve.
+14. **Losing facts between rounds**: a claim checked in round 4 and missing
+    from `facts.txt` in round 5 becomes a false finding. Carry the ledger.
+15. **Writing down a subagent's "contradicted" without opening the source**,
+    or treating "not found in the repo" as invented.
 
 ## Scope
 
