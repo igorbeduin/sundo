@@ -12,18 +12,34 @@
 #   --name        step id; writes <dir>/<name>.exit (and <name>.log with --log)
 #   --explain     what this step does, shown before it runs
 #   --expect      a message that is normal and can be ignored (repeatable)
-#   --confirm     plan of a destructive or external action: printed, and the
-#                 command only runs if the owner types "sim"; otherwise the
-#                 step ends with exit 130 ("cancelado")
+#   --confirm     plan of a destructive or external action (required text,
+#                 never empty or starting with "--"): printed, and the command
+#                 only runs if the owner types "sim"; otherwise the step ends
+#                 with exit 130 ("cancelado")
 #   --log         tee the output to <dir>/<name>.log for the agent; only for
 #                 commands whose output holds no secret
 #   --cwd         directory to run the command in
-#   --self-test   check option parsing and exit (no window needed)
+#   --self-test   check option parsing and exit (no window needed); a bad
+#                 option (for example --confirm without a plan) exits 2
 set -uo pipefail
 
 name="" dir="" explain="" plan="" log=0 cwd="" self_test=0
 expects=()
+# An option that takes a value must get one: missing, empty or another option
+# ("--confirm -- git push" would take "--" as the plan and then fail on "git").
+bad_value() {
+  if [[ "$1" == --confirm ]]; then
+    echo "--confirm exige o texto do plano: --confirm \"<o que vai acontecer e por que é seguro>\" (recebido: ${2:-nada})" >&2
+  else
+    echo "$1 exige um valor (recebido: ${2:-nada})" >&2
+  fi
+  exit 2
+}
 while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --name|--result-dir|--explain|--expect|--confirm|--cwd)
+      [[ $# -ge 2 && -n "$2" && "$2" != --* ]] || bad_value "$1" "${2-}" ;;
+  esac
   case "$1" in
     --name) name="$2"; shift 2 ;;
     --result-dir) dir="$2"; shift 2 ;;
