@@ -69,7 +69,11 @@ JSON.
      `scripts/run-owner-step.sh`. It prints the explanation and the messages
      that are normal, optionally asks for a typed `sim`, runs the command and
      writes `<result-dir>/<name>.exit` (and `<name>.log` with `--log`). It
-     ends with `PRONTO` or `FALHOU`.
+     ends with `PRONTO` or `FALHOU`. `--confirm` always takes the plan text
+     (`--confirm "<what will happen and why it is safe>" -- <command>`); a
+     missing, empty or `--`-prefixed value is rejected with exit 2, as is any
+     other option left without its value. Run the same arguments with
+     `--self-test` first: it parses them and exits 2 on such a mistake.
    - Secret steps (patterns 1-4): write a script in the session scratchpad
      (it holds no secret, only names, IDs and URLs), with these rules:
      - `set -euo pipefail`; never `set -x`.
@@ -95,10 +99,20 @@ JSON.
    sudo prompt.
 3. **Open the terminal** with
    `scripts/open-terminal.sh <script> "<window title>" [script args...]`
-   (from this skill directory). It detaches the window, keeps it open until
-   the owner presses Enter, and confirms the process started. Never run the
-   script in the agent's own Bash tool: its output would enter the agent's
-   context, and a password prompt would fail there.
+   (from this skill directory). It detaches the window and keeps it open
+   until the owner presses Enter. The window's own shell writes a marker
+   before the script starts and the script's exit code when it ends, and
+   `open-terminal.sh` reads only those files (a process search would match
+   the agent's own shell, whose command line holds the script path):
+   - exit 0, `Terminal opened ... (step running)` or `(... finished with
+     exit=0)`: tell the owner what to do.
+   - exit 2, `no terminal window started the script`: no window exists; do
+     not send the owner to look for one. Check the display and the terminal.
+   - exit 3, `ended right away with exit=N`: the step died at once (a bad
+     option, a missing file); the window shows the error. Fix the call and
+     launch again; never report this as opened.
+   Never run the script in the agent's own Bash tool: its output would enter
+   the agent's context, and a password prompt would fail there.
 4. **Wait for the result when the work continues after the step.** Start a
    background command that waits for the exit file and then runs the rest,
    for example
@@ -169,7 +183,13 @@ rotating the secret afterwards when they want a hard guarantee.
    machine (`dpkg --configure -a`, package installs) without the owner's OK.
 10. Running a background job that competes with the owner's step (an E2E
     suite while `apt` runs in the window): timing-sensitive tests can flake.
-11. Writing a script that contains its own heredoc through an outer
+11. `--confirm` without the plan (`--confirm -- git push ...`): on
+    2026-12-02 the parser took `--` as the plan, the step died with
+    "opção desconhecida", and the old `open-terminal.sh` still printed
+    "Terminal opened" because its `pgrep -f` matched the agent's own shell.
+    Both are fixed; `scripts/test-owner-terminal.sh` (add `--live` to open
+    real windows) is the regression test after any change to these scripts.
+12. Writing a script that contains its own heredoc through an outer
     `<<'EOF'` in the agent's shell: the inner `EOF` line ends the outer one
     and the rest runs as commands in the agent's shell (happened on
     2026-11-11; nothing ran only because `$DIR` was empty). Write owner

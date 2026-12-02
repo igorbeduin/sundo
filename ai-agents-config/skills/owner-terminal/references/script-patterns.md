@@ -160,8 +160,10 @@ with "dpkg was interrupted, you must manually run 'sudo dpkg --configure -a'"):
 ## 7. Owner-confirmed action (denied to the agent, destructive or external)
 
 Only under the guardrail in `SKILL.md` ("Owner-confirmed actions"): the agent
-explained the denial, and the owner chose to run it. The `--confirm` plan
-lists every object and why it is safe; the command re-checks preconditions at
+explained the denial, and the owner chose to run it. The `--confirm` plan is
+required text right after the flag (never `--confirm -- <command>`: that is
+rejected with exit 2) and lists every object and why it is safe; check the
+call with `--self-test` first. The command re-checks preconditions at
 run time and runs only after the owner types `sim` (otherwise exit `130`,
 nothing done).
 
