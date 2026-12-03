@@ -11,8 +11,11 @@ description: >-
   mentions "meu portfólio", "portfolio", "meu site", "site pessoal",
   "igorbeduin.com", "página sobre mim", "case study", "referências de
   portfólio", "Lighthouse do meu site", "SEO do meu site", "me apresentar para
-  a Gabi", "currículo no site", or says "vamos trabalhar no portfólio", "como
-  está o portfólio", "o que falta no portfólio", or runs /portfolio-igor.
+  a Gabi", "currículo no site", "projetos de portfólio", "projetos do
+  portfólio", "todos os projetos de portfólio", "ondas do portfólio",
+  "primeira onda", "segunda onda", "terceira onda", or says "vamos trabalhar
+  no portfólio", "como está o portfólio", "o que falta no portfólio", or runs
+  /portfolio-igor.
 ---
 
 # Portfolio (igorbeduin.com)
@@ -45,6 +48,7 @@ languages are a product decision recorded in Notion.
 | --- | --- |
 | Project root, single source of truth (private) | Notion page "Portfólio dev — igorbeduin.com", `https://app.notion.com/p/4252916085e1819e8075c204a63eb5ea` |
 | Issue tracker (the owner chose Notion for EVERYTHING, not GitHub issues) | Notion database "Issues do portfólio", `collection://42529160-85e1-81da-bba0-000be9b5901a`. Fields: `Status` (Ideias / Triagem / A fazer / Fazendo / Em revisão / Aguardando Igor / Feito), `Tipo`, `Prioridade` (P0–P3), `Quem` (Agente / Igor), `Prazo`, `Link`, `Notas`, auto `ID` (PORT-N) |
+| Master index of portfolio projects & waves (real, technical, and 9 concept sites) | Notion database "Projetos do portfólio", `collection://42b29160-85e1-8118-9918-000b1c9f2e9c` (`https://app.notion.com/p/42b2916085e1817bb6e6e4af067fdc29`). Fields: `Projeto`, `Categoria` (`Real` / `Conceito` / `Projeto técnico`), `Onda` (`Carro-chefe` / `Onda 1` / `Onda 2` / `Onda 3`), `Status`, `Nicho`, `Skill`, `Prefixo`, `Repositório`, `Trama`, `Notion`, `Banco` (`collection://...`), `Notas` |
 | References (dev portfolios and technical sources, every link verified) | Notion database "Referências", `collection://42529160-85e1-819e-9f66-000bec87f7de`. Fields: `URL`, `Estilo`, `O que pegar`, `Risco de performance`, `Voto do Igor`, `Notas` |
 | Code checkout | `~/Coding/portfolio` (repo `igorbeduin/portfolio`, public by owner decision). Rules in its `AGENTS.md`, design in `DESIGN.md`, ADRs in `docs/architecture/` |
 | Wrapper folder | `~/Projects/portfolio/` (`repo` symlinks to the checkout; `assets-src/` holds raw captures, e.g. gabi.archive screenshots) |
@@ -80,6 +84,7 @@ languages are a product decision recorded in Notion.
 | The owner wants | Do this |
 | --- | --- |
 | Status | Step 2 only, then list what the owner can unblock. |
+| Batch action or query across portfolio projects / by wave ("todos os projetos de portfólio", "primeira onda") | Query the Notion database "Projetos do portfólio" (`collection://42b29160-85e1-8118-9918-000b1c9f2e9c`), filtering by `Onda` (`Carro-chefe`, `Onda 1`, `Onda 2`, `Onda 3`) and/or `Categoria` (`Real`, `Conceito`, `Projeto técnico`), then inspect or act across the returned `Repositório`, `Banco` (`collection://...`) and `Skill` entries. |
 | Work on the site | Orient. Pick or create the card, move it to `Fazendo`, work in a worktree `~/Coding/portfolio-<ID>` (PORT-N id), follow the repo's AGENTS.md, run its checks with `; echo "exit=$?"`, then move the card to `Em revisão` (or `Feito` once deployed and verified) with what changed and how it was verified in `Notas`. |
 | Content about Igor (bio, career, case studies) | Only facts with a source (see "Perfil do Igor" on the Notion page). Never invent employers, dates, metrics or clients. Anonymize closed-source work and get the owner's OK on every case-study text before it ships. |
 | References / inspiration | Add rows to "Referências" only after loading the URL yourself. Ask the owner to vote in `Voto do Igor`. |
