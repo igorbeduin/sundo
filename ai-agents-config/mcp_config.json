@@ -38,6 +38,10 @@
       "env": {
         "DISABLE_TELEMETRY": "true"
       }
+    },
+    "open-pencil": {
+      "command": "openpencil-mcp",
+      "args": []
     }
   }
 }
